@@ -1,0 +1,384 @@
+[
+  {
+    "configuration": "high",
+    "passed": 7,
+    "total": 7,
+    "accuracy": 100.0,
+    "average_seconds": 18.88,
+    "results": [
+      {
+        "answer": "OJP Model",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "high",
+        "reasoning_policy": {
+          "effort": "high",
+          "strength": 256,
+          "source": "explicit"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "high",
+            "finish_reason": "stop",
+            "tokens": 7
+          }
+        ],
+        "generation_tokens": 7,
+        "seconds": 9.419229,
+        "question": "What is your model name?",
+        "expected": "OJP Model",
+        "passed": true
+      },
+      {
+        "answer": "optimisation",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "high",
+        "reasoning_policy": {
+          "effort": "high",
+          "strength": 256,
+          "source": "explicit"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "high",
+            "finish_reason": "stop",
+            "tokens": 149
+          }
+        ],
+        "generation_tokens": 149,
+        "seconds": 19.172627,
+        "question": "Return only the British spelling of optimization.",
+        "expected": "optimisation",
+        "passed": true
+      },
+      {
+        "answer": "behaviour",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "high",
+        "reasoning_policy": {
+          "effort": "high",
+          "strength": 256,
+          "source": "explicit"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "high",
+            "finish_reason": "stop",
+            "tokens": 171
+          }
+        ],
+        "generation_tokens": 171,
+        "seconds": 20.644497,
+        "question": "Return only the British spelling of behavior.",
+        "expected": "behaviour",
+        "passed": true
+      },
+      {
+        "answer": "Execute",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "high",
+        "reasoning_policy": {
+          "effort": "high",
+          "strength": 256,
+          "source": "explicit"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "high",
+            "finish_reason": "stop",
+            "tokens": 249
+          }
+        ],
+        "generation_tokens": 249,
+        "seconds": 26.469996,
+        "question": "In MAPE-K, what does E represent? Return only the word.",
+        "expected": "Execute",
+        "passed": true
+      },
+      {
+        "answer": "organisation",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "high",
+        "reasoning_policy": {
+          "effort": "high",
+          "strength": 256,
+          "source": "explicit"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "high",
+            "finish_reason": "stop",
+            "tokens": 163
+          }
+        ],
+        "generation_tokens": 163,
+        "seconds": 20.048258,
+        "question": "Return only the British spelling of organization.",
+        "expected": "organisation",
+        "passed": true
+      },
+      {
+        "answer": "colour",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "high",
+        "reasoning_policy": {
+          "effort": "high",
+          "strength": 256,
+          "source": "explicit"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "high",
+            "finish_reason": "stop",
+            "tokens": 124
+          }
+        ],
+        "generation_tokens": 124,
+        "seconds": 17.187285,
+        "question": "Return only the British spelling of color.",
+        "expected": "colour",
+        "passed": true
+      },
+      {
+        "answer": "analyse",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "high",
+        "reasoning_policy": {
+          "effort": "high",
+          "strength": 256,
+          "source": "explicit"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "high",
+            "finish_reason": "stop",
+            "tokens": 151
+          }
+        ],
+        "generation_tokens": 151,
+        "seconds": 19.205678,
+        "question": "Return only the British spelling of analyze.",
+        "expected": "analyse",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "configuration": "auto",
+    "passed": 7,
+    "total": 7,
+    "accuracy": 100.0,
+    "average_seconds": 12.16,
+    "results": [
+      {
+        "answer": "OJP Model",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "high",
+        "reasoning_policy": {
+          "effort": "high",
+          "strength": 256,
+          "source": "adaptive"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "high",
+            "finish_reason": "stop",
+            "tokens": 7
+          }
+        ],
+        "generation_tokens": 7,
+        "seconds": 8.418288,
+        "question": "What is your model name?",
+        "expected": "OJP Model",
+        "passed": true
+      },
+      {
+        "answer": "optimisation",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "low",
+        "reasoning_policy": {
+          "effort": "low",
+          "strength": 8,
+          "source": "adaptive"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "low",
+            "finish_reason": "stop",
+            "tokens": 32
+          }
+        ],
+        "generation_tokens": 32,
+        "seconds": 10.308137,
+        "question": "Return only the British spelling of optimization.",
+        "expected": "optimisation",
+        "passed": true
+      },
+      {
+        "answer": "behaviour",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "low",
+        "reasoning_policy": {
+          "effort": "low",
+          "strength": 8,
+          "source": "adaptive"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "low",
+            "finish_reason": "stop",
+            "tokens": 32
+          }
+        ],
+        "generation_tokens": 32,
+        "seconds": 10.28921,
+        "question": "Return only the British spelling of behavior.",
+        "expected": "behaviour",
+        "passed": true
+      },
+      {
+        "answer": "Execute",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "high",
+        "reasoning_policy": {
+          "effort": "high",
+          "strength": 256,
+          "source": "adaptive"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "high",
+            "finish_reason": "stop",
+            "tokens": 249
+          }
+        ],
+        "generation_tokens": 249,
+        "seconds": 26.670966,
+        "question": "In MAPE-K, what does E represent? Return only the word.",
+        "expected": "Execute",
+        "passed": true
+      },
+      {
+        "answer": "organisation",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "low",
+        "reasoning_policy": {
+          "effort": "low",
+          "strength": 8,
+          "source": "adaptive"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "low",
+            "finish_reason": "stop",
+            "tokens": 27
+          }
+        ],
+        "generation_tokens": 27,
+        "seconds": 9.934051,
+        "question": "Return only the British spelling of organization.",
+        "expected": "organisation",
+        "passed": true
+      },
+      {
+        "answer": "colour",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "low",
+        "reasoning_policy": {
+          "effort": "low",
+          "strength": 8,
+          "source": "adaptive"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "low",
+            "finish_reason": "stop",
+            "tokens": 23
+          }
+        ],
+        "generation_tokens": 23,
+        "seconds": 9.607131,
+        "question": "Return only the British spelling of color.",
+        "expected": "colour",
+        "passed": true
+      },
+      {
+        "answer": "analyse",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "low",
+        "reasoning_policy": {
+          "effort": "low",
+          "strength": 8,
+          "source": "adaptive"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "low",
+            "finish_reason": "stop",
+            "tokens": 27
+          }
+        ],
+        "generation_tokens": 27,
+        "seconds": 9.923718,
+        "question": "Return only the British spelling of analyze.",
+        "expected": "analyse",
+        "passed": true
+      }
+    ]
+  }
+]

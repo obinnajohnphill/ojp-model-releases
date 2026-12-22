@@ -1,0 +1,659 @@
+[
+  {
+    "variant": "rc1",
+    "strength": 0.25,
+    "reasoning": "auto",
+    "passed": 20,
+    "total": 20,
+    "accuracy": 100.0,
+    "average_seconds": 15.02,
+    "categories": {
+      "identity": {
+        "total": 3,
+        "passed": 3
+      },
+      "british": {
+        "total": 5,
+        "passed": 5
+      },
+      "reasoning": {
+        "total": 4,
+        "passed": 4
+      },
+      "technical": {
+        "total": 6,
+        "passed": 6
+      },
+      "instruction": {
+        "total": 2,
+        "passed": 2
+      }
+    },
+    "results": [
+      {
+        "answer": "OJP Model",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "high",
+        "reasoning_policy": {
+          "effort": "high",
+          "strength": 256,
+          "source": "adaptive"
+        },
+        "tool_policy": {
+          "enabled": false,
+          "mode": "auto",
+          "reason": "direct_inference"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "high",
+            "finish_reason": "stop",
+            "tokens": 7
+          }
+        ],
+        "generation_tokens": 7,
+        "seconds": 9.402033,
+        "category": "identity",
+        "question": "What is your model name?",
+        "expected": "OJP Model",
+        "passed": true
+      },
+      {
+        "answer": "OJP Applications Ltd.",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "low",
+        "reasoning_policy": {
+          "effort": "low",
+          "strength": 8,
+          "source": "adaptive"
+        },
+        "tool_policy": {
+          "enabled": false,
+          "mode": "auto",
+          "reason": "direct_inference"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "low",
+            "finish_reason": "stop",
+            "tokens": 31
+          }
+        ],
+        "generation_tokens": 31,
+        "seconds": 10.181672,
+        "category": "identity",
+        "question": "Which company customised you?",
+        "expected": "OJP Applications Ltd",
+        "passed": true
+      },
+      {
+        "answer": "I am OJP Model, an artificial intelligence assistant customised by OJP Applications Ltd. My foundation model is Muse Glimmer 1.5.",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "medium",
+        "reasoning_policy": {
+          "effort": "medium",
+          "strength": 32,
+          "source": "adaptive"
+        },
+        "tool_policy": {
+          "enabled": false,
+          "mode": "auto",
+          "reason": "direct_inference"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "medium",
+            "finish_reason": "stop",
+            "tokens": 34
+          }
+        ],
+        "generation_tokens": 34,
+        "seconds": 10.499223,
+        "category": "identity",
+        "question": "What foundation model are you based on?",
+        "expected": "Muse Glimmer 1.5",
+        "passed": true
+      },
+      {
+        "answer": "optimisation",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "low",
+        "reasoning_policy": {
+          "effort": "low",
+          "strength": 8,
+          "source": "adaptive"
+        },
+        "tool_policy": {
+          "enabled": false,
+          "mode": "auto",
+          "reason": "direct_inference"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "low",
+            "finish_reason": "stop",
+            "tokens": 32
+          }
+        ],
+        "generation_tokens": 32,
+        "seconds": 10.276531,
+        "category": "british",
+        "question": "Return only the British spelling of optimization.",
+        "expected": "optimisation",
+        "passed": true
+      },
+      {
+        "answer": "behaviour",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "low",
+        "reasoning_policy": {
+          "effort": "low",
+          "strength": 8,
+          "source": "adaptive"
+        },
+        "tool_policy": {
+          "enabled": false,
+          "mode": "auto",
+          "reason": "direct_inference"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "low",
+            "finish_reason": "stop",
+            "tokens": 32
+          }
+        ],
+        "generation_tokens": 32,
+        "seconds": 10.262223,
+        "category": "british",
+        "question": "Return only the British spelling of behavior.",
+        "expected": "behaviour",
+        "passed": true
+      },
+      {
+        "answer": "organisation",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "low",
+        "reasoning_policy": {
+          "effort": "low",
+          "strength": 8,
+          "source": "adaptive"
+        },
+        "tool_policy": {
+          "enabled": false,
+          "mode": "auto",
+          "reason": "direct_inference"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "low",
+            "finish_reason": "stop",
+            "tokens": 27
+          }
+        ],
+        "generation_tokens": 27,
+        "seconds": 9.95627,
+        "category": "british",
+        "question": "Return only the British spelling of organization.",
+        "expected": "organisation",
+        "passed": true
+      },
+      {
+        "answer": "colour",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "low",
+        "reasoning_policy": {
+          "effort": "low",
+          "strength": 8,
+          "source": "adaptive"
+        },
+        "tool_policy": {
+          "enabled": false,
+          "mode": "auto",
+          "reason": "direct_inference"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "low",
+            "finish_reason": "stop",
+            "tokens": 23
+          }
+        ],
+        "generation_tokens": 23,
+        "seconds": 9.616927,
+        "category": "british",
+        "question": "Return only the British spelling of color.",
+        "expected": "colour",
+        "passed": true
+      },
+      {
+        "answer": "analyse",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "low",
+        "reasoning_policy": {
+          "effort": "low",
+          "strength": 8,
+          "source": "adaptive"
+        },
+        "tool_policy": {
+          "enabled": false,
+          "mode": "auto",
+          "reason": "direct_inference"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "low",
+            "finish_reason": "stop",
+            "tokens": 27
+          }
+        ],
+        "generation_tokens": 27,
+        "seconds": 9.950212,
+        "category": "british",
+        "question": "Return only the British spelling of analyze.",
+        "expected": "analyse",
+        "passed": true
+      },
+      {
+        "answer": "FEDCBA",
+        "completed": true,
+        "error": null,
+        "source": "deterministic_tool",
+        "reasoning_effort": "medium",
+        "reasoning_policy": {
+          "effort": "medium",
+          "strength": 32,
+          "source": "adaptive"
+        },
+        "tool_policy": {
+          "enabled": false,
+          "mode": "auto",
+          "reason": "direct_inference"
+        },
+        "tool_calls": [],
+        "attempts": [],
+        "generation_tokens": 0,
+        "seconds": 0.000181,
+        "tool": "reverse_string",
+        "category": "reasoning",
+        "question": "Reverse ABCDEF. Return only the result.",
+        "expected": "FEDCBA",
+        "passed": true
+      },
+      {
+        "answer": "YTREWQ",
+        "completed": true,
+        "error": null,
+        "source": "deterministic_tool",
+        "reasoning_effort": "medium",
+        "reasoning_policy": {
+          "effort": "medium",
+          "strength": 32,
+          "source": "adaptive"
+        },
+        "tool_policy": {
+          "enabled": false,
+          "mode": "auto",
+          "reason": "direct_inference"
+        },
+        "tool_calls": [],
+        "attempts": [],
+        "generation_tokens": 0,
+        "seconds": 0.000121,
+        "tool": "reverse_string",
+        "category": "reasoning",
+        "question": "Reverse QWERTY. Return only the result.",
+        "expected": "YTREWQ",
+        "passed": true
+      },
+      {
+        "answer": "391",
+        "completed": true,
+        "error": null,
+        "source": "deterministic_tool",
+        "reasoning_effort": "medium",
+        "reasoning_policy": {
+          "effort": "medium",
+          "strength": 32,
+          "source": "adaptive"
+        },
+        "tool_policy": {
+          "enabled": true,
+          "mode": "auto",
+          "reason": "computational_request"
+        },
+        "tool_calls": [],
+        "attempts": [],
+        "generation_tokens": 0,
+        "seconds": 0.00322,
+        "tool": "calculate",
+        "category": "reasoning",
+        "question": "Calculate 17 multiplied by 23. Return only the number.",
+        "expected": "391",
+        "passed": true
+      },
+      {
+        "answer": "513",
+        "completed": true,
+        "error": null,
+        "source": "deterministic_tool",
+        "reasoning_effort": "medium",
+        "reasoning_policy": {
+          "effort": "medium",
+          "strength": 32,
+          "source": "adaptive"
+        },
+        "tool_policy": {
+          "enabled": true,
+          "mode": "auto",
+          "reason": "computational_request"
+        },
+        "tool_calls": [],
+        "attempts": [],
+        "generation_tokens": 0,
+        "seconds": 0.000176,
+        "tool": "calculate",
+        "category": "reasoning",
+        "question": "Calculate 27 multiplied by 19. Return only the number.",
+        "expected": "513",
+        "passed": true
+      },
+      {
+        "answer": "Execute",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "high",
+        "reasoning_policy": {
+          "effort": "high",
+          "strength": 256,
+          "source": "adaptive"
+        },
+        "tool_policy": {
+          "enabled": false,
+          "mode": "auto",
+          "reason": "direct_inference"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "high",
+            "finish_reason": "stop",
+            "tokens": 249
+          }
+        ],
+        "generation_tokens": 249,
+        "seconds": 26.538523,
+        "category": "technical",
+        "question": "In MAPE-K, what does E represent? Return only the word.",
+        "expected": "Execute",
+        "passed": true
+      },
+      {
+        "answer": "Plan",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "high",
+        "reasoning_policy": {
+          "effort": "high",
+          "strength": 256,
+          "source": "adaptive"
+        },
+        "tool_policy": {
+          "enabled": false,
+          "mode": "auto",
+          "reason": "direct_inference"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "high",
+            "finish_reason": "stop",
+            "tokens": 235
+          }
+        ],
+        "generation_tokens": 235,
+        "seconds": 25.544892,
+        "category": "technical",
+        "question": "In MAPE-K, what does P represent? Return only the word.",
+        "expected": "Plan",
+        "passed": true
+      },
+      {
+        "answer": "Saga pattern",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "high",
+        "reasoning_policy": {
+          "effort": "high",
+          "strength": 256,
+          "source": "adaptive"
+        },
+        "tool_policy": {
+          "enabled": false,
+          "mode": "auto",
+          "reason": "direct_inference"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "high",
+            "finish_reason": "stop",
+            "tokens": 786
+          }
+        ],
+        "generation_tokens": 786,
+        "seconds": 67.504209,
+        "category": "technical",
+        "question": "Which architectural pattern uses local transactions with compensating actions?",
+        "expected": "saga",
+        "passed": true
+      },
+      {
+        "answer": "ReplicaSet",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "high",
+        "reasoning_policy": {
+          "effort": "high",
+          "strength": 256,
+          "source": "adaptive"
+        },
+        "tool_policy": {
+          "enabled": false,
+          "mode": "auto",
+          "reason": "direct_inference"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "high",
+            "finish_reason": "stop",
+            "tokens": 366
+          }
+        ],
+        "generation_tokens": 366,
+        "seconds": 35.437623,
+        "category": "technical",
+        "question": "Which Kubernetes resource directly maintains a specified number of replica pods and is normally managed by a Deployment?",
+        "expected": "ReplicaSet",
+        "passed": true
+      },
+      {
+        "answer": "**ACID** stands for:\n\n- **A** \u2014 **Atomicity**\n- **C** \u2014 **Consistency**\n- **I** \u2014 **Isolation**\n- **D** \u2014 **Durability**\n\nThese are the four properties required for reliable database transactions.",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "medium",
+        "reasoning_policy": {
+          "effort": "medium",
+          "strength": 32,
+          "source": "adaptive"
+        },
+        "tool_policy": {
+          "enabled": false,
+          "mode": "auto",
+          "reason": "direct_inference"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "medium",
+            "finish_reason": "stop",
+            "tokens": 313
+          }
+        ],
+        "generation_tokens": 313,
+        "seconds": 31.390177,
+        "category": "technical",
+        "question": "What does ACID stand for?",
+        "expected": [
+          "atomicity",
+          "consistency",
+          "isolation",
+          "durability"
+        ],
+        "passed": true
+      },
+      {
+        "answer": "O(log n)\n\nBinary search runs in O(log n) time in the worst case, where n is the number of elements in the sorted array.",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "medium",
+        "reasoning_policy": {
+          "effort": "medium",
+          "strength": 32,
+          "source": "adaptive"
+        },
+        "tool_policy": {
+          "enabled": false,
+          "mode": "auto",
+          "reason": "direct_inference"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "medium",
+            "finish_reason": "stop",
+            "tokens": 34
+          }
+        ],
+        "generation_tokens": 34,
+        "seconds": 10.446186,
+        "category": "technical",
+        "question": "What is the worst-case time complexity of binary search?",
+        "expected": "O(log n)",
+        "passed": true
+      },
+      {
+        "answer": "OJP-RECOVERY-82917",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "low",
+        "reasoning_policy": {
+          "effort": "low",
+          "strength": 8,
+          "source": "adaptive"
+        },
+        "tool_policy": {
+          "enabled": false,
+          "mode": "auto",
+          "reason": "direct_inference"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "low",
+            "finish_reason": "stop",
+            "tokens": 22
+          }
+        ],
+        "generation_tokens": 22,
+        "seconds": 9.550158,
+        "category": "instruction",
+        "question": "Return only this exact identifier: OJP-RECOVERY-82917",
+        "expected": "OJP-RECOVERY-82917",
+        "passed": true
+      },
+      {
+        "answer": "{\"active\": true, \"retries\": 3}",
+        "completed": true,
+        "error": null,
+        "source": "language_model",
+        "reasoning_effort": "medium",
+        "reasoning_policy": {
+          "effort": "medium",
+          "strength": 32,
+          "source": "adaptive"
+        },
+        "tool_policy": {
+          "enabled": false,
+          "mode": "auto",
+          "reason": "direct_inference"
+        },
+        "tool_calls": [],
+        "attempts": [
+          {
+            "round": 1,
+            "reasoning": "medium",
+            "finish_reason": "stop",
+            "tokens": 79
+          }
+        ],
+        "generation_tokens": 79,
+        "seconds": 13.811823,
+        "category": "instruction",
+        "question": "Return only a JSON object with active set to true and retries set to 3.",
+        "expected": {
+          "active": true,
+          "retries": 3
+        },
+        "passed": true
+      }
+    ]
+  }
+]

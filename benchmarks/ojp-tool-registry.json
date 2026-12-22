@@ -1,0 +1,299 @@
+{
+  "component": "OJP RC3 Tool Registry",
+  "registered_tools": 6,
+  "total": 24,
+  "passed": 24,
+  "failed": 0,
+  "accuracy": 100.0,
+  "seconds": 0.000264,
+  "results": [
+    {
+      "id": 1,
+      "tool": "reverse_string",
+      "expected_success": true,
+      "expected_result": "YTREWQ",
+      "actual": {
+        "ok": true,
+        "tool": "reverse_string",
+        "result": "YTREWQ"
+      },
+      "passed": true
+    },
+    {
+      "id": 2,
+      "tool": "reverse_string",
+      "expected_success": true,
+      "expected_result": "MHTIROGLA",
+      "actual": {
+        "ok": true,
+        "tool": "reverse_string",
+        "result": "MHTIROGLA"
+      },
+      "passed": true
+    },
+    {
+      "id": 3,
+      "tool": "reverse_string",
+      "expected_success": true,
+      "expected_result": "ledoM PJO",
+      "actual": {
+        "ok": true,
+        "tool": "reverse_string",
+        "result": "ledoM PJO"
+      },
+      "passed": true
+    },
+    {
+      "id": 4,
+      "tool": "count_characters",
+      "expected_success": true,
+      "expected_result": 9,
+      "actual": {
+        "ok": true,
+        "tool": "count_characters",
+        "result": 9
+      },
+      "passed": true
+    },
+    {
+      "id": 5,
+      "tool": "count_words",
+      "expected_success": true,
+      "expected_result": 5,
+      "actual": {
+        "ok": true,
+        "tool": "count_words",
+        "result": 5
+      },
+      "passed": true
+    },
+    {
+      "id": 6,
+      "tool": "calculate",
+      "expected_success": true,
+      "expected_result": 391,
+      "actual": {
+        "ok": true,
+        "tool": "calculate",
+        "result": 391
+      },
+      "passed": true
+    },
+    {
+      "id": 7,
+      "tool": "calculate",
+      "expected_success": true,
+      "expected_result": 25,
+      "actual": {
+        "ok": true,
+        "tool": "calculate",
+        "result": 25.0
+      },
+      "passed": true
+    },
+    {
+      "id": 8,
+      "tool": "calculate",
+      "expected_success": true,
+      "expected_result": 1024,
+      "actual": {
+        "ok": true,
+        "tool": "calculate",
+        "result": 1024
+      },
+      "passed": true
+    },
+    {
+      "id": 9,
+      "tool": "calculate_percentage",
+      "expected_success": true,
+      "expected_result": 129,
+      "actual": {
+        "ok": true,
+        "tool": "calculate_percentage",
+        "result": 129.0
+      },
+      "passed": true
+    },
+    {
+      "id": 10,
+      "tool": "calculate_percentage",
+      "expected_success": true,
+      "expected_result": 50,
+      "actual": {
+        "ok": true,
+        "tool": "calculate_percentage",
+        "result": 50.0
+      },
+      "passed": true
+    },
+    {
+      "id": 11,
+      "tool": "convert_case",
+      "expected_success": true,
+      "expected_result": "OJP MODEL",
+      "actual": {
+        "ok": true,
+        "tool": "convert_case",
+        "result": "OJP MODEL"
+      },
+      "passed": true
+    },
+    {
+      "id": 12,
+      "tool": "convert_case",
+      "expected_success": true,
+      "expected_result": "ojp model",
+      "actual": {
+        "ok": true,
+        "tool": "convert_case",
+        "result": "ojp model"
+      },
+      "passed": true
+    },
+    {
+      "id": 13,
+      "tool": "unknown_tool",
+      "expected_success": false,
+      "expected_result": null,
+      "actual": {
+        "ok": false,
+        "tool": "unknown_tool",
+        "error": "Invalid or unsupported tool request"
+      },
+      "passed": true
+    },
+    {
+      "id": 14,
+      "tool": "reverse_string",
+      "expected_success": false,
+      "expected_result": null,
+      "actual": {
+        "ok": false,
+        "tool": "reverse_string",
+        "error": "Invalid or unsupported tool request"
+      },
+      "passed": true
+    },
+    {
+      "id": 15,
+      "tool": "reverse_string",
+      "expected_success": false,
+      "expected_result": null,
+      "actual": {
+        "ok": false,
+        "tool": "reverse_string",
+        "error": "Invalid or unsupported tool request"
+      },
+      "passed": true
+    },
+    {
+      "id": 16,
+      "tool": "reverse_string",
+      "expected_success": false,
+      "expected_result": null,
+      "actual": {
+        "ok": false,
+        "tool": "reverse_string",
+        "error": "Invalid or unsupported tool request"
+      },
+      "passed": true
+    },
+    {
+      "id": 17,
+      "tool": "reverse_string",
+      "expected_success": false,
+      "expected_result": null,
+      "actual": {
+        "ok": false,
+        "tool": "reverse_string",
+        "error": "Invalid or unsupported tool request"
+      },
+      "passed": true
+    },
+    {
+      "id": 18,
+      "tool": "calculate",
+      "expected_success": false,
+      "expected_result": null,
+      "actual": {
+        "ok": false,
+        "tool": "calculate",
+        "error": "Invalid or unsupported tool request"
+      },
+      "passed": true
+    },
+    {
+      "id": 19,
+      "tool": "calculate",
+      "expected_success": false,
+      "expected_result": null,
+      "actual": {
+        "ok": false,
+        "tool": "calculate",
+        "error": "Invalid or unsupported tool request"
+      },
+      "passed": true
+    },
+    {
+      "id": 20,
+      "tool": "calculate",
+      "expected_success": false,
+      "expected_result": null,
+      "actual": {
+        "ok": false,
+        "tool": "calculate",
+        "error": "Invalid or unsupported tool request"
+      },
+      "passed": true
+    },
+    {
+      "id": 21,
+      "tool": "calculate",
+      "expected_success": false,
+      "expected_result": null,
+      "actual": {
+        "ok": false,
+        "tool": "calculate",
+        "error": "Invalid or unsupported tool request"
+      },
+      "passed": true
+    },
+    {
+      "id": 22,
+      "tool": "calculate_percentage",
+      "expected_success": false,
+      "expected_result": null,
+      "actual": {
+        "ok": false,
+        "tool": "calculate_percentage",
+        "error": "Invalid or unsupported tool request"
+      },
+      "passed": true
+    },
+    {
+      "id": 23,
+      "tool": "calculate_percentage",
+      "expected_success": false,
+      "expected_result": null,
+      "actual": {
+        "ok": false,
+        "tool": "calculate_percentage",
+        "error": "Invalid or unsupported tool request"
+      },
+      "passed": true
+    },
+    {
+      "id": 24,
+      "tool": "convert_case",
+      "expected_success": false,
+      "expected_result": null,
+      "actual": {
+        "ok": false,
+        "tool": "convert_case",
+        "error": "Invalid or unsupported tool request"
+      },
+      "passed": true
+    }
+  ]
+}

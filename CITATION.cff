@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: >-
+  If you use OJP Model v0.3.0-RC3 in research or technical writing, please cite
+  this experimental pre-release and acknowledge the upstream Muse Glimmer 1.5
+  foundation.
+title: "OJP Model v0.3.0-RC3: Initial Public Release"
+version: 0.3.0-rc3
+date-released: 2026-12-22
+type: software
+license: Apache-2.0
+repository-code: https://github.com/obinnajohnphill/ojp-model-releases
+url: https://github.com/obinnajohnphill/ojp-model-releases
+authors:
+  - name: OJP Applications Ltd
+    website: https://ojpapps.com/
+keywords:
+  - local inference
+  - Apple MLX
+  - LoRA
+  - experimental
+  - pre-release
+  - Muse Glimmer
+abstract: >-
+  Experimental public pre-release of OJP Model, a locally deployable AI model
+  customised and fine-tuned by OJP Applications Ltd on the Muse Glimmer 1.5
+  foundation. Includes the RC3 rank-4 LoRA adapter, MLX runtime, deterministic
+  computational engine, ATEM native tool protocol and internal evaluation
+  evidence. Not production-ready and not comprehensively independently validated.

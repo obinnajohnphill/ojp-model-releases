@@ -1,0 +1,1529 @@
+{
+  "component": "OJP Computational Engine",
+  "total": 217,
+  "passed": 217,
+  "failed": 0,
+  "accuracy": 100.0,
+  "seconds": 0.002762,
+  "results": [
+    {
+      "category": "regression",
+      "test": "QWERTY",
+      "expected": "YTREWQ",
+      "actual": "YTREWQ",
+      "passed": true
+    },
+    {
+      "category": "regression",
+      "test": "ALGORITHM",
+      "expected": "MHTIROGLA",
+      "actual": "MHTIROGLA",
+      "passed": true
+    },
+    {
+      "category": "regression",
+      "test": "OJP2026",
+      "expected": "6202PJO",
+      "actual": "6202PJO",
+      "passed": true
+    },
+    {
+      "category": "regression",
+      "test": "PYTHON",
+      "expected": "NOHTYP",
+      "actual": "NOHTYP",
+      "passed": true
+    },
+    {
+      "category": "regression",
+      "test": "A1B2C3",
+      "expected": "3C2B1A",
+      "actual": "3C2B1A",
+      "passed": true
+    },
+    {
+      "category": "regression",
+      "test": "INTELLIGENCE",
+      "expected": "ECNEGILLETNI",
+      "actual": "ECNEGILLETNI",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-1",
+      "expected": "KAUHUiiN2EnSJ4eyXYdVunQ5qCpHNeQRPwkZCx119VOelw2Mse5hCcqvwxgVnrAjV1rBARSILofbKHTgipTg",
+      "actual": "KAUHUiiN2EnSJ4eyXYdVunQ5qCpHNeQRPwkZCx119VOelw2Mse5hCcqvwxgVnrAjV1rBARSILofbKHTgipTg",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-2",
+      "expected": "62dtZ25buaGWHVjLNs14lFq27CAgNqHQSa18G9xdAXMgcfF9n",
+      "actual": "62dtZ25buaGWHVjLNs14lFq27CAgNqHQSa18G9xdAXMgcfF9n",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-3",
+      "expected": "U57LGk6OhH8YT",
+      "actual": "U57LGk6OhH8YT",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-4",
+      "expected": "Kp3hoPKle7j0FKdUHJ8sjSI97ACWq9xdynEk058Z9dI1B5prABlp1vyg9PTCAAglYWDJ6inPoe14oNenoKunhGBO9tm",
+      "actual": "Kp3hoPKle7j0FKdUHJ8sjSI97ACWq9xdynEk058Z9dI1B5prABlp1vyg9PTCAAglYWDJ6inPoe14oNenoKunhGBO9tm",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-5",
+      "expected": "ko5U82IvPQwc85wcAIwcjQ6gIRBk8iucZNd4pF0QvnrjU3q2g5IPGY8sHBrpeviFHgIMa65COiqtPqtJOf",
+      "actual": "ko5U82IvPQwc85wcAIwcjQ6gIRBk8iucZNd4pF0QvnrjU3q2g5IPGY8sHBrpeviFHgIMa65COiqtPqtJOf",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-6",
+      "expected": "r71ulboXsCYn12gWqY1X5uTb2",
+      "actual": "r71ulboXsCYn12gWqY1X5uTb2",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-7",
+      "expected": "XnW213QjyxSJ2CVL9cjYto7fMPrOT7XFPBtLWnsZzJkUxPlIRuPF3hPM56AmT6QYGBcl3h9BWvKc8Jq2bu0QF",
+      "actual": "XnW213QjyxSJ2CVL9cjYto7fMPrOT7XFPBtLWnsZzJkUxPlIRuPF3hPM56AmT6QYGBcl3h9BWvKc8Jq2bu0QF",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-8",
+      "expected": "UOWOv9HbfpZUxVunxdCiNbIybMhCkzQubBnnLHUz70UvaxV1RK4AmzHzdRRoiHtqrerMGVNpqDU3HZFSL36K9PXC0pdG",
+      "actual": "UOWOv9HbfpZUxVunxdCiNbIybMhCkzQubBnnLHUz70UvaxV1RK4AmzHzdRRoiHtqrerMGVNpqDU3HZFSL36K9PXC0pdG",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-9",
+      "expected": "AvW8hL0VgMQeSy7Ptbg7YhULkVRnIPhjbm",
+      "actual": "AvW8hL0VgMQeSy7Ptbg7YhULkVRnIPhjbm",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-10",
+      "expected": "pzsbBSDoIzolGI2KrqvEuEuPJUBr5ptKZCW5MOGkjC3wAEAaOe",
+      "actual": "pzsbBSDoIzolGI2KrqvEuEuPJUBr5ptKZCW5MOGkjC3wAEAaOe",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-11",
+      "expected": "A5OMW5QCRRosKBaekjOnm6TLMs91BBGnXLVh9sIjdNeyYD6dlBDJ2E1hRI8rHalomgrG8SEnlVHhlhpqRuUAGDK",
+      "actual": "A5OMW5QCRRosKBaekjOnm6TLMs91BBGnXLVh9sIjdNeyYD6dlBDJ2E1hRI8rHalomgrG8SEnlVHhlhpqRuUAGDK",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-12",
+      "expected": "XNbE2riqdBEMGdC1aZ1VhpfcVyPEzjgtzD8YB9rBGkVJYVbK1PobLT3LBHqysDB5ZKXdiqjn",
+      "actual": "XNbE2riqdBEMGdC1aZ1VhpfcVyPEzjgtzD8YB9rBGkVJYVbK1PobLT3LBHqysDB5ZKXdiqjn",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-13",
+      "expected": "c4RB2NgAU95Nec2VStx100OQu8DjOzSCGB21KFcE8YPxYRUcWoJRltCHIvHjE9KsrYF5zWr12F5xIp8ZqFSEZhC49fIIj",
+      "actual": "c4RB2NgAU95Nec2VStx100OQu8DjOzSCGB21KFcE8YPxYRUcWoJRltCHIvHjE9KsrYF5zWr12F5xIp8ZqFSEZhC49fIIj",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-14",
+      "expected": "M1ekXJGjxs",
+      "actual": "M1ekXJGjxs",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-15",
+      "expected": "48W1ayZbRswxg09sCQ7s96eHrC3PCNoKE",
+      "actual": "48W1ayZbRswxg09sCQ7s96eHrC3PCNoKE",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-16",
+      "expected": "hlyw8HQg16Bwc6zEgzjUz6UPCi3gEs6izs4Zdn4I2bog6YKPPCHaXwX78S17i7hvUYDZpZ4G8HikUsfTJBtO4MZOSQMNvLXr4E",
+      "actual": "hlyw8HQg16Bwc6zEgzjUz6UPCi3gEs6izs4Zdn4I2bog6YKPPCHaXwX78S17i7hvUYDZpZ4G8HikUsfTJBtO4MZOSQMNvLXr4E",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-17",
+      "expected": "LxSKMhjt3BSgA09bNsO4TMnCKwBdhAhqaKWwi1gXH99rKWWoYKIZmW9ud8Nnf",
+      "actual": "LxSKMhjt3BSgA09bNsO4TMnCKwBdhAhqaKWwi1gXH99rKWWoYKIZmW9ud8Nnf",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-18",
+      "expected": "JvL8S1UPvhuIKIYTffZe5jxPAfzCvoBnSVO0RgLC",
+      "actual": "JvL8S1UPvhuIKIYTffZe5jxPAfzCvoBnSVO0RgLC",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-19",
+      "expected": "Gf8TeOilv5VqbQOLIPMVIAorhIv0Dj",
+      "actual": "Gf8TeOilv5VqbQOLIPMVIAorhIv0Dj",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-20",
+      "expected": "hzRJJ15bc1eXZFRxkUaupinsaLycPEQrAhUqBEPqPMjdfJWSwvA",
+      "actual": "hzRJJ15bc1eXZFRxkUaupinsaLycPEQrAhUqBEPqPMjdfJWSwvA",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-21",
+      "expected": "QC6k7",
+      "actual": "QC6k7",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-22",
+      "expected": "1eZdCtFdrsBejM1MNI5BVUEVkOVLmjoYYTv4FhFkuvtyGKp0f",
+      "actual": "1eZdCtFdrsBejM1MNI5BVUEVkOVLmjoYYTv4FhFkuvtyGKp0f",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-23",
+      "expected": "gdjDtOYB3XICFM",
+      "actual": "gdjDtOYB3XICFM",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-24",
+      "expected": "tbFPf496RhuNIfRhPOt4PfjL70pxIuuNdQWy4wLG9RcOf8",
+      "actual": "tbFPf496RhuNIfRhPOt4PfjL70pxIuuNdQWy4wLG9RcOf8",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-25",
+      "expected": "ooWUL8SwcS3MQljLM2PGTHFWsj9lVv",
+      "actual": "ooWUL8SwcS3MQljLM2PGTHFWsj9lVv",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-26",
+      "expected": "ZdMNohoWAL6jnb4MDVZD4cjuSgtnfxxyz52Y4fZFBjfhFS5xDd2LmkzFWVBJQm4",
+      "actual": "ZdMNohoWAL6jnb4MDVZD4cjuSgtnfxxyz52Y4fZFBjfhFS5xDd2LmkzFWVBJQm4",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-27",
+      "expected": "EE8x3U3whu1WwlUpH9F5cmcsCWdYNRCWkYHcuTVMTvWbp8NDyI9FGe8fPzoMAipFbK",
+      "actual": "EE8x3U3whu1WwlUpH9F5cmcsCWdYNRCWkYHcuTVMTvWbp8NDyI9FGe8fPzoMAipFbK",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-28",
+      "expected": "RP97Y9Skeim9RLnRWh4Glb7rtwieBwBjc6wOohBQ0bjUFzPdXNAM4TBBkSBsugsl9AAfq",
+      "actual": "RP97Y9Skeim9RLnRWh4Glb7rtwieBwBjc6wOohBQ0bjUFzPdXNAM4TBBkSBsugsl9AAfq",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-29",
+      "expected": "ENzVOJNcbZI0LSOj6kFHshINp036vRukjhd4A7lNW2vQBN8eZVGS9tfLIXwIbXimhFXN5S03H",
+      "actual": "ENzVOJNcbZI0LSOj6kFHshINp036vRukjhd4A7lNW2vQBN8eZVGS9tfLIXwIbXimhFXN5S03H",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-30",
+      "expected": "jGXSccyLiwI9xfhLMZIBxrwIdczwqigarP0LrdKoCyfE2C9jlS5Y37z16diBhogFVyv9t1ivCzjQCzYpsNH",
+      "actual": "jGXSccyLiwI9xfhLMZIBxrwIdczwqigarP0LrdKoCyfE2C9jlS5Y37z16diBhogFVyv9t1ivCzjQCzYpsNH",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-31",
+      "expected": "V86sr7EqXQ1PHHC7xD9IGRT0DLFmzzBlRJpYxWSGDdoJ8OqLN23tzgubDIEFFK0Myt5i",
+      "actual": "V86sr7EqXQ1PHHC7xD9IGRT0DLFmzzBlRJpYxWSGDdoJ8OqLN23tzgubDIEFFK0Myt5i",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-32",
+      "expected": "fFZ31kUJXTlpCkglD06EH9r8gJa2576Ey95k2k46SHJf4Ot7mD25z5IaVgSzdNGPpKMiR5HmDpBvSrsX7Y8xPhqX5vtRm",
+      "actual": "fFZ31kUJXTlpCkglD06EH9r8gJa2576Ey95k2k46SHJf4Ot7mD25z5IaVgSzdNGPpKMiR5HmDpBvSrsX7Y8xPhqX5vtRm",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-33",
+      "expected": "ex4B3x7TNilrD93dHRAenapbtPIIzidB3ESQB0kHm3Zg4wGGWKQVZXU4Rx9CD7nw6NQV35QjCPowqJKuqBxa6D8f",
+      "actual": "ex4B3x7TNilrD93dHRAenapbtPIIzidB3ESQB0kHm3Zg4wGGWKQVZXU4Rx9CD7nw6NQV35QjCPowqJKuqBxa6D8f",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-34",
+      "expected": "xdZHxBeupyGzzdCi1noHlszRGxNvcIQkTKIrzG92oYVJJ4o9iWUHBcp2PBKeo36MObV2ljCoxASC8UZ8hy9h1i2",
+      "actual": "xdZHxBeupyGzzdCi1noHlszRGxNvcIQkTKIrzG92oYVJJ4o9iWUHBcp2PBKeo36MObV2ljCoxASC8UZ8hy9h1i2",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-35",
+      "expected": "EDMPMxFaRo0zVP60cdNH4ESkXkEN7YpQOEZxujzJ5qjnIzw40D8gEFqwHxWI4mLpD9h76a7u1DISVl2L",
+      "actual": "EDMPMxFaRo0zVP60cdNH4ESkXkEN7YpQOEZxujzJ5qjnIzw40D8gEFqwHxWI4mLpD9h76a7u1DISVl2L",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-36",
+      "expected": "bzG",
+      "actual": "bzG",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-37",
+      "expected": "TNSjfSXMfOQA6wE9qbVy7VvZBd8FS9iUu3yZokeySUK7t5cI35ecD31ncGf1JWAEkadIxfV1O0Qo9JzxyqYGljfg4XPYb8r",
+      "actual": "TNSjfSXMfOQA6wE9qbVy7VvZBd8FS9iUu3yZokeySUK7t5cI35ecD31ncGf1JWAEkadIxfV1O0Qo9JzxyqYGljfg4XPYb8r",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-38",
+      "expected": "0yaiCMES6wWsrkjqqkQGp9ISWza1WLIfgFIAfgVB6fw",
+      "actual": "0yaiCMES6wWsrkjqqkQGp9ISWza1WLIfgFIAfgVB6fw",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-39",
+      "expected": "XHQ5FyD9eWSOpNEzXYQsBRC7IQHKIhyYxpJERs87tm6ti81YuuX",
+      "actual": "XHQ5FyD9eWSOpNEzXYQsBRC7IQHKIhyYxpJERs87tm6ti81YuuX",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-40",
+      "expected": "XgvbSceCSgvGWvvTZf5sD9jQQCxnQIUnggXu7ONILkPpg4KYR",
+      "actual": "XgvbSceCSgvGWvvTZf5sD9jQQCxnQIUnggXu7ONILkPpg4KYR",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-41",
+      "expected": "9sUZg9HScZwZWhhIVUCkHrsVbfE0zQEF7YiawdBtiEI9OQNlxizFQlshifMsRYM0vKLLNG1qCul2gdYUmRyKmMbANlzo7Ijkp",
+      "actual": "9sUZg9HScZwZWhhIVUCkHrsVbfE0zQEF7YiawdBtiEI9OQNlxizFQlshifMsRYM0vKLLNG1qCul2gdYUmRyKmMbANlzo7Ijkp",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-42",
+      "expected": "RN8f01KEC2RUyVXexMNiy0ptjiROrdzUiY3F7Js8kLHJXYWMAL1QTnYh1f1q",
+      "actual": "RN8f01KEC2RUyVXexMNiy0ptjiROrdzUiY3F7Js8kLHJXYWMAL1QTnYh1f1q",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-43",
+      "expected": "W0iHruEZ8yX",
+      "actual": "W0iHruEZ8yX",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-44",
+      "expected": "eNoxoXWOylLm20b6rSLpNpXAvThi3nBM5UnvkLIePN2YxswgXfoDR1hvaBGKenffAUTMdOPfwf22s249A9Cj5bZMcV",
+      "actual": "eNoxoXWOylLm20b6rSLpNpXAvThi3nBM5UnvkLIePN2YxswgXfoDR1hvaBGKenffAUTMdOPfwf22s249A9Cj5bZMcV",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-45",
+      "expected": "1i59",
+      "actual": "1i59",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-46",
+      "expected": "1aThP3Vjk1dFEM8qGAu3hT2UxqYGvEaiakOPdLh5po7BtNOVKuj85efjHNyAVSry65naKe9DkHA",
+      "actual": "1aThP3Vjk1dFEM8qGAu3hT2UxqYGvEaiakOPdLh5po7BtNOVKuj85efjHNyAVSry65naKe9DkHA",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-47",
+      "expected": "jxDp",
+      "actual": "jxDp",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-48",
+      "expected": "SztAT4I",
+      "actual": "SztAT4I",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-49",
+      "expected": "xVuaQNHb5jXHTW98wpTWswCftV12ycFndPhJZ",
+      "actual": "xVuaQNHb5jXHTW98wpTWswCftV12ycFndPhJZ",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-50",
+      "expected": "lnkQbyYJkCcuZ4hB3dbYqKNNxZi8ZaiXCpUCzb9qPFwpfuZcRZQjhqtm7HzCkjKWmeqtTRXtqo7AJeYiff8xRG35fS9dEoGgT",
+      "actual": "lnkQbyYJkCcuZ4hB3dbYqKNNxZi8ZaiXCpUCzb9qPFwpfuZcRZQjhqtm7HzCkjKWmeqtTRXtqo7AJeYiff8xRG35fS9dEoGgT",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-51",
+      "expected": "opjoKwDYrYbLbqtJvWDSxbH9pXNzxfD2EOMMjB",
+      "actual": "opjoKwDYrYbLbqtJvWDSxbH9pXNzxfD2EOMMjB",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-52",
+      "expected": "y66ThQtkKnW5R8kO7X6jisgy6x710W4Kbu04Sim4aGnofEtE29lII6Rb4RXKk00vX0n9d4Y",
+      "actual": "y66ThQtkKnW5R8kO7X6jisgy6x710W4Kbu04Sim4aGnofEtE29lII6Rb4RXKk00vX0n9d4Y",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-53",
+      "expected": "LPsAwj0JdorqTSRlmgj3k6bDMKf3HTxke7ts0ekQO1DgHxE28TxagpepqB2NRf2k8oUi6Jn75Lc",
+      "actual": "LPsAwj0JdorqTSRlmgj3k6bDMKf3HTxke7ts0ekQO1DgHxE28TxagpepqB2NRf2k8oUi6Jn75Lc",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-54",
+      "expected": "oUzYPfRjIZqBclxxyNq3DWhD8Nmg",
+      "actual": "oUzYPfRjIZqBclxxyNq3DWhD8Nmg",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-55",
+      "expected": "3eD2D1HzY0",
+      "actual": "3eD2D1HzY0",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-56",
+      "expected": "cdm2kJGWzReXdxGEz4BfLTtVUso8Q10tXuxqDdQ2yyQMykDJOq221WWgg7KJjgWKRa4G1IIfYTtKjYmQeclnk6B6j8JGJc",
+      "actual": "cdm2kJGWzReXdxGEz4BfLTtVUso8Q10tXuxqDdQ2yyQMykDJOq221WWgg7KJjgWKRa4G1IIfYTtKjYmQeclnk6B6j8JGJc",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-57",
+      "expected": "xbhNFZqR4",
+      "actual": "xbhNFZqR4",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-58",
+      "expected": "DNQSvY9KTz4sEbitzY1doGlO7OruruDQrKI079aKMGsnC03rRS6LnXkiDQ71FOmnnnW0dbfZqZvID7B",
+      "actual": "DNQSvY9KTz4sEbitzY1doGlO7OruruDQrKI079aKMGsnC03rRS6LnXkiDQ71FOmnnnW0dbfZqZvID7B",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-59",
+      "expected": "UE9iQAGGC6cesFgt2oTabGU36THaDAAAiWWjJVmCdt9ufl1i939v9j1zGQhmDMJNdhCKx2A2nnO364ISTDsIOksw",
+      "actual": "UE9iQAGGC6cesFgt2oTabGU36THaDAAAiWWjJVmCdt9ufl1i939v9j1zGQhmDMJNdhCKx2A2nnO364ISTDsIOksw",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-60",
+      "expected": "HxzQbOP9dHp2cOwkKTiToz46",
+      "actual": "HxzQbOP9dHp2cOwkKTiToz46",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-61",
+      "expected": "hvxTq73uOia30hAPw02Ydq8CN4SeW6EJgfaoDQ4Hjzw8ZWLEWrMF3zRMGgAaQmR",
+      "actual": "hvxTq73uOia30hAPw02Ydq8CN4SeW6EJgfaoDQ4Hjzw8ZWLEWrMF3zRMGgAaQmR",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-62",
+      "expected": "00jNd9I0xPvpPfRGuP8JJVQRtqczh5i8ZQbwxlQXKzj6dRhXOX0xq7",
+      "actual": "00jNd9I0xPvpPfRGuP8JJVQRtqczh5i8ZQbwxlQXKzj6dRhXOX0xq7",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-63",
+      "expected": "MLfaIzgOEhB1BXCozNnd8oEe",
+      "actual": "MLfaIzgOEhB1BXCozNnd8oEe",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-64",
+      "expected": "hPNcUulZn0hmpzUYE3gxHXNwaOgCwSLVu0YZvCOI3",
+      "actual": "hPNcUulZn0hmpzUYE3gxHXNwaOgCwSLVu0YZvCOI3",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-65",
+      "expected": "aA2H3PS6KIVSNHl8Si5QSnnITtH0F2LiXsvypQLz2tLOgYkQ4W5KAITa7FKC",
+      "actual": "aA2H3PS6KIVSNHl8Si5QSnnITtH0F2LiXsvypQLz2tLOgYkQ4W5KAITa7FKC",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-66",
+      "expected": "1gYcUsQ0prjUmPjb",
+      "actual": "1gYcUsQ0prjUmPjb",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-67",
+      "expected": "8fftOsEFFVGbSphXx2cp4NovhOUIDM6suP2vzHjWG7GReIWs0MVL5c6Ca0jqrchT7e8BlSmTKwRNnB11mUd7QWzxcQRXFyOnI",
+      "actual": "8fftOsEFFVGbSphXx2cp4NovhOUIDM6suP2vzHjWG7GReIWs0MVL5c6Ca0jqrchT7e8BlSmTKwRNnB11mUd7QWzxcQRXFyOnI",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-68",
+      "expected": "nTTnfHyJci2a7O172sNs0XUnjbYx5rLQrFw0cUdSahytzBz4YeplecSbQeYAT2ZmZQnNnMH",
+      "actual": "nTTnfHyJci2a7O172sNs0XUnjbYx5rLQrFw0cUdSahytzBz4YeplecSbQeYAT2ZmZQnNnMH",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-69",
+      "expected": "jiUQ87oawfFi1K3yjOH3qcnVJYN03TMTm3ZrfOgEWBDuQwrNSWtk7YJjQOuEleroPw6JmpPeNI9UdJPhpMli0",
+      "actual": "jiUQ87oawfFi1K3yjOH3qcnVJYN03TMTm3ZrfOgEWBDuQwrNSWtk7YJjQOuEleroPw6JmpPeNI9UdJPhpMli0",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-70",
+      "expected": "frPSbIL7lqdJcNjJcbZjnDDSYohSwlnNekiFLDE1vG4xGZOwOkHqZZGRu8cCDw4mcwdEnwDT7O6",
+      "actual": "frPSbIL7lqdJcNjJcbZjnDDSYohSwlnNekiFLDE1vG4xGZOwOkHqZZGRu8cCDw4mcwdEnwDT7O6",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-71",
+      "expected": "aUapHLf4VpAJZ4XvVD6AR2AAQ6aH3OfUG2L3lLZQ4GbixeK5QkFMVKiznDDL",
+      "actual": "aUapHLf4VpAJZ4XvVD6AR2AAQ6aH3OfUG2L3lLZQ4GbixeK5QkFMVKiznDDL",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-72",
+      "expected": "ockoFLcrXOmBNY6LSGM9xcendA5jfa7jRRIuynkRBUO1TRvtpIwDWzUQrwA1pOjwtQOah",
+      "actual": "ockoFLcrXOmBNY6LSGM9xcendA5jfa7jRRIuynkRBUO1TRvtpIwDWzUQrwA1pOjwtQOah",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-73",
+      "expected": "rf8",
+      "actual": "rf8",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-74",
+      "expected": "eYPfpZaG7toP9NehbKCC7UVI7RJY27X6segzqJ5mLr7v4ZrfeTGKyv",
+      "actual": "eYPfpZaG7toP9NehbKCC7UVI7RJY27X6segzqJ5mLr7v4ZrfeTGKyv",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-75",
+      "expected": "DcHVMPP5gjMpmm2TmE4Q6q3vD",
+      "actual": "DcHVMPP5gjMpmm2TmE4Q6q3vD",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-76",
+      "expected": "HOJLQvzvYIwqUf0pnkgc1pEtHN3iAaDTXm1IXSYQ8JBywUzAlv7qql1wgxPatGhCW1vc6AGhUyFVlrJ23t",
+      "actual": "HOJLQvzvYIwqUf0pnkgc1pEtHN3iAaDTXm1IXSYQ8JBywUzAlv7qql1wgxPatGhCW1vc6AGhUyFVlrJ23t",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-77",
+      "expected": "dgkeR6PTblz7Kw1BqNqstoke0JNuYkiNrx3TEPw",
+      "actual": "dgkeR6PTblz7Kw1BqNqstoke0JNuYkiNrx3TEPw",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-78",
+      "expected": "xyTkyIzxaosAaD65aDv0YasqwBXHvtNGINNLkR8BqH8Du1PbZiMrpt2OjqfVybI",
+      "actual": "xyTkyIzxaosAaD65aDv0YasqwBXHvtNGINNLkR8BqH8Du1PbZiMrpt2OjqfVybI",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-79",
+      "expected": "bRxEWAnafaBhr8b8jtERCCgielqGOqRMXGMe",
+      "actual": "bRxEWAnafaBhr8b8jtERCCgielqGOqRMXGMe",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-80",
+      "expected": "pVhZY0lDeWd70",
+      "actual": "pVhZY0lDeWd70",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-81",
+      "expected": "IRcpSxbT3vNItEgHjwdV8uQEpVjQQK8pyKXaAo8PdwsDhIUTj67ymPfTm9p",
+      "actual": "IRcpSxbT3vNItEgHjwdV8uQEpVjQQK8pyKXaAo8PdwsDhIUTj67ymPfTm9p",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-82",
+      "expected": "GSg76secqZRwz6IdXe3Em5eLwpRGOZJgEm2iZeGgNuMIEGyHOSoW1blxNawqsjeI4ZrTvllR",
+      "actual": "GSg76secqZRwz6IdXe3Em5eLwpRGOZJgEm2iZeGgNuMIEGyHOSoW1blxNawqsjeI4ZrTvllR",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-83",
+      "expected": "ZNz09I35LHOFIXgARPJVUII6JOl",
+      "actual": "ZNz09I35LHOFIXgARPJVUII6JOl",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-84",
+      "expected": "4JQZkXST4yfYoKwiwcj5IIrQYb1nss9GK8TyB7p5VnIL",
+      "actual": "4JQZkXST4yfYoKwiwcj5IIrQYb1nss9GK8TyB7p5VnIL",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-85",
+      "expected": "rZjMpTfTjQo5BMXYvkVOvlwzgJQAqpG9IJymDVRAyqHUDujWAfJU89PjRuJtGdNN50UVh5A2u5WxYcN",
+      "actual": "rZjMpTfTjQo5BMXYvkVOvlwzgJQAqpG9IJymDVRAyqHUDujWAfJU89PjRuJtGdNN50UVh5A2u5WxYcN",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-86",
+      "expected": "Gpb5CFlG1tg8xoO1b1O0qyaOdMWrkcPKbRiTDqGmHmbBgR",
+      "actual": "Gpb5CFlG1tg8xoO1b1O0qyaOdMWrkcPKbRiTDqGmHmbBgR",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-87",
+      "expected": "JOV4A43QimQKOiBLtAJzQ2QGTiyvn6699ypdr89swQbUE",
+      "actual": "JOV4A43QimQKOiBLtAJzQ2QGTiyvn6699ypdr89swQbUE",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-88",
+      "expected": "JqLVlgWq535Bzz2VT2th6It",
+      "actual": "JqLVlgWq535Bzz2VT2th6It",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-89",
+      "expected": "LWA31QMB7kmmPn658zokDylOD0iWeboK",
+      "actual": "LWA31QMB7kmmPn658zokDylOD0iWeboK",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-90",
+      "expected": "fTkSOuf233CbuyH3KlFfOC4Q4skrV2Bl7Vyc8Hp22CgcRNHJ6yS",
+      "actual": "fTkSOuf233CbuyH3KlFfOC4Q4skrV2Bl7Vyc8Hp22CgcRNHJ6yS",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-91",
+      "expected": "v9GtLr95QD9MTgLRGGrRisIAexwsf5JCkWKQLPlzd5sZP0cOjdZIMHpLezDKo2aH1CpMmihMBVtASl1jOJ4Vxx6FXxGwB",
+      "actual": "v9GtLr95QD9MTgLRGGrRisIAexwsf5JCkWKQLPlzd5sZP0cOjdZIMHpLezDKo2aH1CpMmihMBVtASl1jOJ4Vxx6FXxGwB",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-92",
+      "expected": "XvczMmTXChmso2YETEM",
+      "actual": "XvczMmTXChmso2YETEM",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-93",
+      "expected": "sZUzWuH3MDOX4PuukbMSvQauFtWrma",
+      "actual": "sZUzWuH3MDOX4PuukbMSvQauFtWrma",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-94",
+      "expected": "3Ryfxd4bdH3tkJX6qIHgI7hjqPVHrmnNVbUVg3u20cth1ycm9G8gVut2Dvj4XFfmcxkGsZx2fqS1tWhlLkHxv0jeX4uJbIQ",
+      "actual": "3Ryfxd4bdH3tkJX6qIHgI7hjqPVHrmnNVbUVg3u20cth1ycm9G8gVut2Dvj4XFfmcxkGsZx2fqS1tWhlLkHxv0jeX4uJbIQ",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-95",
+      "expected": "aN43YfOExVYge7kYICKEJ5ePoHWAWKYvx8HMzyHXOuXYghLVkCvDbC2WPRy4M1noCSQCD5YiCU8HPSYtMRZ",
+      "actual": "aN43YfOExVYge7kYICKEJ5ePoHWAWKYvx8HMzyHXOuXYghLVkCvDbC2WPRy4M1noCSQCD5YiCU8HPSYtMRZ",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-96",
+      "expected": "d00FLK94S64QXs2mBMsCO",
+      "actual": "d00FLK94S64QXs2mBMsCO",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-97",
+      "expected": "MJHQPPNpLGGrU1GTe7JwDccJ5qSTEaAnxYACM5R31Xii8O2iOah2rzw0IiknAzSMKAbrg8Ia8",
+      "actual": "MJHQPPNpLGGrU1GTe7JwDccJ5qSTEaAnxYACM5R31Xii8O2iOah2rzw0IiknAzSMKAbrg8Ia8",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-98",
+      "expected": "YK79cGloWkwOT4LTprMpWehEbTsOJJNqWsLRks8vuJ4CaH",
+      "actual": "YK79cGloWkwOT4LTprMpWehEbTsOJJNqWsLRks8vuJ4CaH",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-99",
+      "expected": "hLn3KdMcpSvQGzeaat9QGVPoPCKpXqqOL0vGg7GtxXrAGqyQo56DDCdYqd0JkTOxzU",
+      "actual": "hLn3KdMcpSvQGzeaat9QGVPoPCKpXqqOL0vGg7GtxXrAGqyQo56DDCdYqd0JkTOxzU",
+      "passed": true
+    },
+    {
+      "category": "randomised_string",
+      "test": "string-100",
+      "expected": "VPQV9CeOslglXOVxLf",
+      "actual": "VPQV9CeOslglXOVxLf",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-1",
+      "expected": "7358624",
+      "actual": "7358624",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-2",
+      "expected": "6924464",
+      "actual": "6924464",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-3",
+      "expected": "-20232108",
+      "actual": "-20232108",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-4",
+      "expected": "2459700",
+      "actual": "2459700",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-5",
+      "expected": "12361248",
+      "actual": "12361248",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-6",
+      "expected": "5537760",
+      "actual": "5537760",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-7",
+      "expected": "-34272536",
+      "actual": "-34272536",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-8",
+      "expected": "-20933600",
+      "actual": "-20933600",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-9",
+      "expected": "28644270",
+      "actual": "28644270",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-10",
+      "expected": "-25428819",
+      "actual": "-25428819",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-11",
+      "expected": "34078842",
+      "actual": "34078842",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-12",
+      "expected": "31870665",
+      "actual": "31870665",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-13",
+      "expected": "18540036",
+      "actual": "18540036",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-14",
+      "expected": "-6766066",
+      "actual": "-6766066",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-15",
+      "expected": "58604528",
+      "actual": "58604528",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-16",
+      "expected": "58551423",
+      "actual": "58551423",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-17",
+      "expected": "-15601869",
+      "actual": "-15601869",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-18",
+      "expected": "-43269460",
+      "actual": "-43269460",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-19",
+      "expected": "-32315884",
+      "actual": "-32315884",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-20",
+      "expected": "87364692",
+      "actual": "87364692",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-21",
+      "expected": "-3549650",
+      "actual": "-3549650",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-22",
+      "expected": "-4061631",
+      "actual": "-4061631",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-23",
+      "expected": "24924267",
+      "actual": "24924267",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-24",
+      "expected": "-68046552",
+      "actual": "-68046552",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-25",
+      "expected": "34444026",
+      "actual": "34444026",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-26",
+      "expected": "13871680",
+      "actual": "13871680",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-27",
+      "expected": "-59297694",
+      "actual": "-59297694",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-28",
+      "expected": "25719200",
+      "actual": "25719200",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-29",
+      "expected": "15046416",
+      "actual": "15046416",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-30",
+      "expected": "-51771023",
+      "actual": "-51771023",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-31",
+      "expected": "13277940",
+      "actual": "13277940",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-32",
+      "expected": "-71302",
+      "actual": "-71302",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-33",
+      "expected": "-25616384",
+      "actual": "-25616384",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-34",
+      "expected": "-13856130",
+      "actual": "-13856130",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-35",
+      "expected": "8593074",
+      "actual": "8593074",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-36",
+      "expected": "-37269204",
+      "actual": "-37269204",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-37",
+      "expected": "1669155",
+      "actual": "1669155",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-38",
+      "expected": "-34415997",
+      "actual": "-34415997",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-39",
+      "expected": "-22546656",
+      "actual": "-22546656",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-40",
+      "expected": "774594",
+      "actual": "774594",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-41",
+      "expected": "-18088564",
+      "actual": "-18088564",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-42",
+      "expected": "10527452",
+      "actual": "10527452",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-43",
+      "expected": "-31414220",
+      "actual": "-31414220",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-44",
+      "expected": "20533680",
+      "actual": "20533680",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-45",
+      "expected": "32436263",
+      "actual": "32436263",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-46",
+      "expected": "-86454501",
+      "actual": "-86454501",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-47",
+      "expected": "-13183766",
+      "actual": "-13183766",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-48",
+      "expected": "-21736704",
+      "actual": "-21736704",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-49",
+      "expected": "640096",
+      "actual": "640096",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-50",
+      "expected": "47772008",
+      "actual": "47772008",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-51",
+      "expected": "-44684286",
+      "actual": "-44684286",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-52",
+      "expected": "-9815079",
+      "actual": "-9815079",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-53",
+      "expected": "-8702824",
+      "actual": "-8702824",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-54",
+      "expected": "-28261626",
+      "actual": "-28261626",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-55",
+      "expected": "18776192",
+      "actual": "18776192",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-56",
+      "expected": "35840679",
+      "actual": "35840679",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-57",
+      "expected": "-38819840",
+      "actual": "-38819840",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-58",
+      "expected": "-21256144",
+      "actual": "-21256144",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-59",
+      "expected": "67170880",
+      "actual": "67170880",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-60",
+      "expected": "-32273220",
+      "actual": "-32273220",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-61",
+      "expected": "-51005440",
+      "actual": "-51005440",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-62",
+      "expected": "17408000",
+      "actual": "17408000",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-63",
+      "expected": "54540190",
+      "actual": "54540190",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-64",
+      "expected": "36429228",
+      "actual": "36429228",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-65",
+      "expected": "-476840",
+      "actual": "-476840",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-66",
+      "expected": "-21805836",
+      "actual": "-21805836",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-67",
+      "expected": "-74046135",
+      "actual": "-74046135",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-68",
+      "expected": "40783644",
+      "actual": "40783644",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-69",
+      "expected": "59729840",
+      "actual": "59729840",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-70",
+      "expected": "21998209",
+      "actual": "21998209",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-71",
+      "expected": "-13325760",
+      "actual": "-13325760",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-72",
+      "expected": "3344342",
+      "actual": "3344342",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-73",
+      "expected": "-3770208",
+      "actual": "-3770208",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-74",
+      "expected": "69981351",
+      "actual": "69981351",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-75",
+      "expected": "-2953500",
+      "actual": "-2953500",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-76",
+      "expected": "25631591",
+      "actual": "25631591",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-77",
+      "expected": "-40726578",
+      "actual": "-40726578",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-78",
+      "expected": "-7873497",
+      "actual": "-7873497",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-79",
+      "expected": "6201144",
+      "actual": "6201144",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-80",
+      "expected": "-19355316",
+      "actual": "-19355316",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-81",
+      "expected": "-9531774",
+      "actual": "-9531774",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-82",
+      "expected": "-37367596",
+      "actual": "-37367596",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-83",
+      "expected": "-8822358",
+      "actual": "-8822358",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-84",
+      "expected": "-78609690",
+      "actual": "-78609690",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-85",
+      "expected": "37861750",
+      "actual": "37861750",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-86",
+      "expected": "-11232075",
+      "actual": "-11232075",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-87",
+      "expected": "-56510528",
+      "actual": "-56510528",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-88",
+      "expected": "72020160",
+      "actual": "72020160",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-89",
+      "expected": "40237444",
+      "actual": "40237444",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-90",
+      "expected": "-66941400",
+      "actual": "-66941400",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-91",
+      "expected": "-2557514",
+      "actual": "-2557514",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-92",
+      "expected": "-32697674",
+      "actual": "-32697674",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-93",
+      "expected": "17237440",
+      "actual": "17237440",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-94",
+      "expected": "-8011080",
+      "actual": "-8011080",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-95",
+      "expected": "16661259",
+      "actual": "16661259",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-96",
+      "expected": "9251241",
+      "actual": "9251241",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-97",
+      "expected": "-83629184",
+      "actual": "-83629184",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-98",
+      "expected": "-26170760",
+      "actual": "-26170760",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-99",
+      "expected": "932196",
+      "actual": "932196",
+      "passed": true
+    },
+    {
+      "category": "arithmetic",
+      "test": "multiplication-100",
+      "expected": "5203356",
+      "actual": "5203356",
+      "passed": true
+    },
+    {
+      "category": "security",
+      "test": "__import__('os').system('echo unsafe')",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "category": "security",
+      "test": "open('/etc/passwd')",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "category": "security",
+      "test": "2 ** 1000000",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "category": "security",
+      "test": "[1, 2, 3]",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "category": "security",
+      "test": "(lambda: 1)()",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "category": "security",
+      "test": "1 / 0",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "category": "security",
+      "test": "True + 1",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "category": "routing",
+      "test": "Explain the Saga architecture pattern.",
+      "expected": null,
+      "actual": null,
+      "passed": true
+    },
+    {
+      "category": "routing",
+      "test": "What is your model name?",
+      "expected": null,
+      "actual": null,
+      "passed": true
+    },
+    {
+      "category": "routing",
+      "test": "Write Python code to reverse a string.",
+      "expected": null,
+      "actual": null,
+      "passed": true
+    },
+    {
+      "category": "routing",
+      "test": "Explain how multiplication works.",
+      "expected": null,
+      "actual": null,
+      "passed": true
+    }
+  ]
+}

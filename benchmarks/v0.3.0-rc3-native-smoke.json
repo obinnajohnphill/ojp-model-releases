@@ -1,0 +1,165 @@
+{
+  "model": "OJP Model v0.3.0-RC3",
+  "adapter": "adapters/ojp-model-v0.3.0-rc1",
+  "adapter_strength": 0.25,
+  "reasoning": "low",
+  "max_tokens": 256,
+  "fast_path": false,
+  "tests": 4,
+  "passed": 4,
+  "successful_tool_invocations": 5,
+  "expected_tool_invocations": 5,
+  "average_seconds": 56.95,
+  "elapsed_seconds": 232.23,
+  "results": [
+    {
+      "id": "calculate",
+      "prompt": "Use the calculate tool to compute 17 * 23. Return only the resulting number.",
+      "expected_tools": [
+        "calculate"
+      ],
+      "expected_answer": "391",
+      "passed": true,
+      "exact_answer": true,
+      "completed": true,
+      "answer": "391",
+      "error": null,
+      "tool_calls": [
+        {
+          "id": "ojp-call-1",
+          "name": "calculate",
+          "arguments": {
+            "expression": "17 * 23"
+          },
+          "outcome": {
+            "ok": true,
+            "tool": "calculate",
+            "result": 391
+          }
+        }
+      ],
+      "tool_names": [
+        "calculate"
+      ],
+      "generation_tokens": 105,
+      "seconds": 53.02052
+    },
+    {
+      "id": "reverse",
+      "prompt": "Use the reverse_string tool to reverse the text OJP. Return only the reversed text.",
+      "expected_tools": [
+        "reverse_string"
+      ],
+      "expected_answer": "PJO",
+      "passed": true,
+      "exact_answer": true,
+      "completed": true,
+      "answer": "PJO",
+      "error": null,
+      "tool_calls": [
+        {
+          "id": "ojp-call-1",
+          "name": "reverse_string",
+          "arguments": {
+            "text": "OJP"
+          },
+          "outcome": {
+            "ok": true,
+            "tool": "reverse_string",
+            "result": "PJO"
+          }
+        }
+      ],
+      "tool_names": [
+        "reverse_string"
+      ],
+      "generation_tokens": 109,
+      "seconds": 49.44311
+    },
+    {
+      "id": "count",
+      "prompt": "Use the count_characters tool to count the characters in the string 'hello world'. Return only the number.",
+      "expected_tools": [
+        "count_characters"
+      ],
+      "expected_answer": "11",
+      "passed": true,
+      "exact_answer": true,
+      "completed": true,
+      "answer": "11",
+      "error": null,
+      "tool_calls": [
+        {
+          "id": "ojp-call-1",
+          "name": "count_characters",
+          "arguments": {
+            "text": "hello world"
+          },
+          "outcome": {
+            "ok": true,
+            "tool": "count_characters",
+            "result": 11
+          }
+        }
+      ],
+      "tool_names": [
+        "count_characters"
+      ],
+      "generation_tokens": 95,
+      "seconds": 47.915278
+    },
+    {
+      "id": "sequential",
+      "prompt": "Use the reverse_string tool to reverse the text abc, then use the convert_case tool to convert the result to upper case. Return only the final text.",
+      "expected_tools": [
+        "reverse_string",
+        "convert_case"
+      ],
+      "expected_answer": "CBA",
+      "passed": true,
+      "exact_answer": true,
+      "completed": true,
+      "answer": "CBA",
+      "error": null,
+      "tool_calls": [
+        {
+          "id": "ojp-call-1",
+          "name": "reverse_string",
+          "arguments": {
+            "text": "abc"
+          },
+          "outcome": {
+            "ok": true,
+            "tool": "reverse_string",
+            "result": "cba"
+          }
+        },
+        {
+          "id": "ojp-call-2",
+          "name": "convert_case",
+          "arguments": {
+            "text": "cba",
+            "mode": "upper"
+          },
+          "outcome": {
+            "ok": true,
+            "tool": "convert_case",
+            "result": "CBA"
+          }
+        }
+      ],
+      "tool_names": [
+        "reverse_string",
+        "convert_case"
+      ],
+      "generation_tokens": 176,
+      "seconds": 77.405716
+    }
+  ],
+  "limitations": [
+    "Four hand-written prompts only.",
+    "Prompts name the intended tool, which makes selection easier.",
+    "Not an independent or adversarial evaluation.",
+    "The earlier 4/4 Ollama smoke suite used ojp-model:0.2.0 and is not RC3 evidence."
+  ]
+}
