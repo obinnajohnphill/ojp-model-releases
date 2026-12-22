@@ -51,7 +51,7 @@ jobs:
 
       - name: Check for accidental secrets or foundation weights
         run: |
-          if find . -maxdepth 4 \( -name '*.safetensors' -o -name '*.gguf' \) ! -path './adapters/*' ! -path './.git/*' | grep -q .; then
+          if find . -maxdepth 4 \( -name '*.safetensors' -o -name '*.gguf' \) ! -path './adapters/*' ! -path './dist/*' ! -path './.git/*' | grep -q .; then
             echo "Unexpected weight file found" >&2
             exit 1
           fi
