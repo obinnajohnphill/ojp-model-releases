@@ -11,6 +11,7 @@
   "website": "https://ojpapps.com/",
   "repositories": {
     "development": "https://github.com/obinnajohnphill/ojp-model",
+    "development_access": "private",
     "releases": "https://github.com/obinnajohnphill/ojp-model-releases",
     "huggingface": "https://huggingface.co/obinnajohnphill/OJP-Model-30B"
   },

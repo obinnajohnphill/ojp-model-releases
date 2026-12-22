@@ -361,7 +361,7 @@ See [NOTICE.md](NOTICE.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 
 
 **OJP Applications Ltd**  
 Website: [https://ojpapps.com/](https://ojpapps.com/)  
-Source and development: [https://github.com/obinnajohnphill/ojp-model](https://github.com/obinnajohnphill/ojp-model)  
+Source and development (private): [https://github.com/obinnajohnphill/ojp-model](https://github.com/obinnajohnphill/ojp-model)  
 Releases and downloads: [https://github.com/obinnajohnphill/ojp-model-releases](https://github.com/obinnajohnphill/ojp-model-releases)
 
 For bugs, documentation corrections and release questions, open an issue in the release repository. For security vulnerabilities, use GitHub's private vulnerability reporting on the release repository:

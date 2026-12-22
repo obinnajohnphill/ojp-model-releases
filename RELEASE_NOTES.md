@@ -125,7 +125,7 @@ OJP Applications Ltd is not affiliated with Meta, PokeBench, Apple or Hugging Fa
 ## Links
 
 - Release repository: [github.com/obinnajohnphill/ojp-model-releases](https://github.com/obinnajohnphill/ojp-model-releases)
-- Source and development: [github.com/obinnajohnphill/ojp-model](https://github.com/obinnajohnphill/ojp-model)
+- Source and development (private): [github.com/obinnajohnphill/ojp-model](https://github.com/obinnajohnphill/ojp-model)
 - Company website: [ojpapps.com](https://ojpapps.com/)
 - Model card: [MODEL_CARD.md](https://github.com/obinnajohnphill/ojp-model-releases/blob/main/MODEL_CARD.md)
 - Security policy: [SECURITY.md](https://github.com/obinnajohnphill/ojp-model-releases/blob/main/SECURITY.md)

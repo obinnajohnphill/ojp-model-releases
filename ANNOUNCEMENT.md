@@ -22,7 +22,7 @@ The foundation weights are **not** bundled. The installer retrieves the authoris
 
 - **Release repository:** https://github.com/obinnajohnphill/ojp-model-releases
 - **Release page:** https://github.com/obinnajohnphill/ojp-model-releases/releases/tag/v0.3.0-rc3
-- **Development repository:** https://github.com/obinnajohnphill/ojp-model
+- **Development repository (private, by request):** https://github.com/obinnajohnphill/ojp-model
 - **Company website:** https://ojpapps.com/
 - **Hugging Face adapter repository:** https://huggingface.co/obinnajohnphill/OJP-Model-30B
 

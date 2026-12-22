@@ -19,7 +19,7 @@ OJP Model is built on the **Muse Glimmer 1.5** foundation model. It is not a fou
 
 **Quick links**
 
-- Source code and development: [github.com/obinnajohnphill/ojp-model](https://github.com/obinnajohnphill/ojp-model)
+- Source code and development (private): [github.com/obinnajohnphill/ojp-model](https://github.com/obinnajohnphill/ojp-model)
 - Official releases and downloads: [github.com/obinnajohnphill/ojp-model-releases](https://github.com/obinnajohnphill/ojp-model-releases)
 - Company website: [ojpapps.com](https://ojpapps.com/)
 - Initial release: [OJP Model v0.3.0-RC3 — Initial Public Release](https://github.com/obinnajohnphill/ojp-model-releases/releases/tag/v0.3.0-rc3)
@@ -584,7 +584,7 @@ A [CITATION.cff](CITATION.cff) file is included for tooling that reads Citation 
 OJP Applications Ltd builds intelligent systems and secure software. OJP Model is an experimental local AI research and engineering release.
 
 - Website: [https://ojpapps.com/](https://ojpapps.com/)
-- Source and development: [https://github.com/obinnajohnphill/ojp-model](https://github.com/obinnajohnphill/ojp-model)
+- Source and development (private): [https://github.com/obinnajohnphill/ojp-model](https://github.com/obinnajohnphill/ojp-model)
 - Releases and downloads: [https://github.com/obinnajohnphill/ojp-model-releases](https://github.com/obinnajohnphill/ojp-model-releases)
 
 **OJP Model v0.3.0-RC3 — Initial Public Release.** Experimental. Not production-ready. Not comprehensively independently validated.

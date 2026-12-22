@@ -2,7 +2,7 @@
 
 OJP Model is an experimental public pre-release by OJP Applications Ltd. Contributions, bug reports, documentation corrections and reproducible compatibility reports are welcome.
 
-The development repository is [obinnajohnphill/ojp-model](https://github.com/obinnajohnphill/ojp-model). The release repository is [obinnajohnphill/ojp-model-releases](https://github.com/obinnajohnphill/ojp-model-releases). Use the release repository for issues about the published v0.3.0-RC3 artefacts.
+The development repository is [obinnajohnphill/ojp-model](https://github.com/obinnajohnphill/ojp-model) (private; access by request). The release repository is [obinnajohnphill/ojp-model-releases](https://github.com/obinnajohnphill/ojp-model-releases). Use the release repository for issues about the published v0.3.0-RC3 artefacts.
 
 ## Ways to contribute
 
