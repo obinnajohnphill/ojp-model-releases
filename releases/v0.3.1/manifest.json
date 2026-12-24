@@ -326,8 +326,8 @@
     "public_source_archive": {
       "filename": "ojp-model-v0.3.1-public.zip",
       "note": "Sanitised public source/CLI package without foundation weights; size and SHA-256 are recorded in the release SHA256SUMS asset.",
-      "size": 236677,
-      "sha256": "8c52ec5bd476707bc94ef972d20d029f3cf45baa4bd49c341f0f472ebd6fa347"
+      "size": 242109,
+      "sha256": "381be4caf4bc94eb1fabe018bc03485c34146ce89dff82a4acc15ee7dbb348da"
     },
     "documentation_assets": [
       "RELEASE_MANIFEST.json",
