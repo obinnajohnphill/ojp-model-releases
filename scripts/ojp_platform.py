@@ -15,8 +15,8 @@ import sys
 from pathlib import Path
 
 OJP_NAME = "OJP Model"
-OJP_VERSION = "0.3.1-rc1"
-OJP_TAG = "v0.3.1-rc1"
+OJP_VERSION = "0.3.1"
+OJP_TAG = "v0.3.1"
 
 LLAMA_CPP_VERSION = "1.2.0"
 LLAMA_CPP_BUILD = "13368"

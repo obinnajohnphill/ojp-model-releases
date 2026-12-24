@@ -1,29 +1,41 @@
 OJP Model
 Copyright 2026 OJP Applications Ltd
 
-This product includes or is derived from the following upstream works.
+OJP Model source code, runtime scripts, configuration templates, documentation,
+branding assets and the OJP-authored LoRA adapter weights are licensed under the
+Apache License, Version 2.0 (see LICENSE), except where a file states otherwise.
 
-Muse Glimmer 1.5 30B
-Copyright Meta Platforms, Inc. and affiliates
-Licensed under the Apache License, Version 2.0
-https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B
-The Muse Glimmer Usage Policy applies. See licenses/Muse-Glimmer-Usage-Policy.md.
+Upstream foundation attribution
+-------------------------------
 
-Muse-Glimmer-1.5-30B-oQe-9.2G-MLX
-Community oQe mixed-precision MLX quantisation by PokeBench
-Licensed under the Apache License, Version 2.0
-https://huggingface.co/PokeBench/Muse-Glimmer-1.5-30B-oQe-9.2G-MLX
+OJP Model is designed to run with a separately obtained MLX checkpoint derived from
+Meta's Muse Glimmer 1.5 30B model:
 
-MLX and MLX-LM
-Copyright Apple Inc. and contributors
-Licensed under the MIT License
-https://github.com/ml-explore/mlx
-https://github.com/ml-explore/mlx-lm
+- Base model: Muse Glimmer 1.5 30B (Meta)
+  https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B
+  Distributed upstream under the Apache License, Version 2.0, together with a
+  separate Muse Glimmer Usage Policy.
+- Community mixed-precision MLX quantisation: Muse-Glimmer-1.5-30B-oQe-9.2G-MLX
+  (PokeBench)
+  https://huggingface.co/PokeBench/Muse-Glimmer-1.5-30B-oQe-9.2G-MLX
 
-OJP Applications Ltd's contributions in this release (the OJP LoRA adapter,
-runtime code, configuration, documentation and evaluation scripts) are
-licensed under the Apache License, Version 2.0. See LICENSE.
+No foundation model weights, tokenizer files or upstream training data are
+included in this repository or in the OJP Model release archives. Users must
+obtain the foundation separately from its publisher and comply with the upstream
+Apache 2.0 licence and Muse Glimmer Usage Policy. Copies of those upstream notices
+are provided in third_party/Muse-Glimmer-1.5-30B/.
 
-The Muse Glimmer foundation weights are not distributed in this repository.
-The installer retrieves the authorised quantised checkpoint from Hugging Face.
-Use of that checkpoint is subject to the upstream licence and usage policy.
+Use of OJP Model and any adapter derived from the foundation remains subject to
+the upstream Muse Glimmer Usage Policy. OJP Applications Ltd does not claim
+authorship of, or endorsement by Meta for, the upstream foundation model.
+
+Cross-platform runtime attribution
+---------------------------------
+
+The v0.3.1 cross-platform CLI bundles a llama-server runtime compiled from
+pinned llama.cpp source (ggml-org/llama.cpp, MIT License, v1.2.0 build 13368,
+commit 7b923e60af99239b876f33c192b736623ab573cf). The upstream licence text is
+included in each runtime archive as LICENSE. GGUF quantisations from
+mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF are derived from Muse Glimmer 1.5 30B
+and remain subject to the upstream licence and usage policy; they are downloaded
+on demand and are not bundled in release assets.

@@ -125,7 +125,7 @@ class BasicCommands(CLITestCase):
     def test_version_models_and_config(self):
         rc, out, err = self.run_cli(["--version"])
         self.assertEqual(rc, 0)
-        self.assertIn("OJP Model 0.3.1-rc1", out + err)
+        self.assertIn("OJP Model 0.3.1", out + err)
 
         rc, payload, err = self.run_json(["models", "--json"])
         self.assertEqual(rc, 0, err)

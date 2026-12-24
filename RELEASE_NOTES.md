@@ -1,14 +1,16 @@
-# OJP Model v0.3.1-RC1 — Cross-Platform CLI Pre-Release
+# OJP Model v0.3.1 — Cross-Platform CLI Release
 
-**Classification:** Experimental public pre-release  
+**Classification:** Experimental public release  
 **Release date:** 24 December 2026  
-**Tag:** `v0.3.1-rc1`  
+**Tag:** `v0.3.1`  
 **Developer:** OJP Applications Ltd  
 **Licence:** Apache License 2.0, with upstream Muse Glimmer 1.5 notices and usage policy
 
-> **Experimental public pre-release. Not production-ready. Not comprehensively independently validated.**
+> **Experimental public release. Not production-ready. Not comprehensively independently validated.**
 
 ## Overview
+
+This stable patch release promotes the verified v0.3.1-rc1 workstream; runtime archives and checksums are byte-identical, and the public source/CLI archive, manifest and documentation are refreshed for v0.3.1.
 
 This pre-release adds a cross-platform command-line runner (`ojp-model`) backed by a pinned llama.cpp/GGUF runtime for macOS universal (Apple Silicon + Intel), Linux x86_64 and Windows x86_64. It preserves the RC3 MLX adapter, runtime, fine-tuning/quantisation configurations, benchmarks, research documentation and licences unchanged. Internal v0.4.0 work remains unreleased and untouched.
 
@@ -20,12 +22,12 @@ Foundation GGUF weights are **not** bundled. `ojp-model download iq2_m` download
 
 Release assets on GitHub:
 
-- `ojp-model-v0.3.1-rc1-public.zip` — sanitised public source/CLI package, configuration, launchers, tests, docs and baseline metadata (no foundation weights)
+- `ojp-model-v0.3.1-public.zip` — sanitised public source/CLI package, configuration, launchers, tests, docs and baseline metadata (no foundation weights)
 - `ojp-runtime-macos-universal.zip` — universal Mach-O `llama-server` runtime (`arm64` + `x86_64`), `runtime.json`, `LICENSE`, `SHA256SUMS`
 - `ojp-runtime-linux-x86_64.zip` — ELF x86_64 `llama-server` runtime, `runtime.json`, `LICENSE`, `SHA256SUMS`
 - `ojp-runtime-windows-x86_64.zip` — PE x86_64 `llama-server.exe` runtime, `runtime.json`, `LICENSE`, `SHA256SUMS`
 - `RELEASE_MANIFEST.json` — release metadata, platform verification and evidence references
-- `MODEL_CARD.md` — model card (v0.3.1-RC1 note plus preserved RC3 baseline)
+- `MODEL_CARD.md` — model card (v0.3.1 note plus preserved RC3 baseline)
 - `LICENSE` — Apache License 2.0
 - `THIRD_PARTY_NOTICES.md` — upstream attribution
 - `ojp-model-banner.png` — OJP Model banner
@@ -60,8 +62,8 @@ Native verification covers installation, launchers, clean uninstall/purge, Unico
 Verify assets against `SHA256SUMS` before extracting or running anything, then:
 
 ```sh
-unzip ojp-model-v0.3.1-rc1-public.zip
-cd ojp-model-v0.3.1-rc1
+unzip ojp-model-v0.3.1-public.zip
+cd ojp-model-v0.3.1
 python3.12 scripts/ojp_install.py install \
   --runtime-archive /path/to/ojp-runtime-macos-universal.zip \
   --home "$HOME/.local/share/ojp-model"
@@ -106,7 +108,7 @@ These are internal engineering observations on single hosts, not independent ben
 
 ## Known limitations
 
-- Experimental pre-release only; not production-approved and not independently evaluated.
+- Experimental public release only; not production-approved and not independently evaluated.
 - Only `IQ2_M` has full 30B inference evidence; higher quantisations are untested for performance and quality.
 - Full 30B inference was run only on macOS arm64 locally. macOS x86_64, Ubuntu and Windows CI hosts are native-verified with the tiny backend smoke model, installer, launchers and `doctor` only.
 - Linux/Windows x86_64 runtimes require an x86-64-v3 CPU; CUDA/Vulkan are disabled.
@@ -134,4 +136,4 @@ OJP Applications Ltd's contributions are licensed under the Apache License 2.0. 
 - Cross-platform CLI guide: [docs/CROSS_PLATFORM_CLI.md](https://github.com/obinnajohnphill/ojp-model-releases/blob/main/docs/CROSS_PLATFORM_CLI.md)
 - Security policy: [SECURITY.md](https://github.com/obinnajohnphill/ojp-model-releases/blob/main/SECURITY.md)
 
-**OJP Model v0.3.1-RC1 — Cross-Platform CLI Pre-Release.** Experimental. Not production-ready. Not comprehensively independently validated.
+**OJP Model v0.3.1 — Cross-Platform CLI Release.** Experimental. Not production-ready. Not comprehensively independently validated.

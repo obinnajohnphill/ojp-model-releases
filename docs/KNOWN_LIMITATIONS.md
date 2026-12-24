@@ -1,14 +1,13 @@
 # Known limitations and open risks
 
-## v0.3.1-RC1 cross-platform CLI limitations
+## v0.3.1 cross-platform CLI limitations
 
 - **Limited 30B platform coverage:** Full 30B `IQ2_M` inference was executed only
-  locally on Apple Silicon macOS arm64. macOS x86_64, Ubuntu 22.04/24.04 x86_64
-  and Windows x86_64 are native-verified for build, tiny-model backend transport
-  (Unicode paths + CPU fallback), installer, launchers, `doctor` and clean
-  uninstall natively on macOS x86_64, Ubuntu 22.04/24.04 and Windows x86_64
-  (plus locally on macOS arm64); they were not benchmarked with the 30B model
-  because GitHub-hosted runners lack memory and disk.
+  locally on Apple Silicon macOS arm64. macOS x86_64, Linux x86_64 and Windows
+  x86_64 are native-verified for build, tiny-model backend transport (Unicode
+  paths + CPU fallback), installer, launchers, `doctor` and clean uninstall; they
+  were not benchmarked with the 30B model because GitHub-hosted runners lack
+  memory and disk.
 - **CPU ISA floor:** Linux and Windows x86_64 runtimes require an x86-64-v3 CPU
   (AVX2/FMA/F16C/BMI2). Older x86_64 CPUs are unsupported by the shipped builds.
 - **Acceleration scope:** Metal is enabled in the macOS universal build and works
@@ -70,15 +69,14 @@ to the release, documentation and evidence.
 
 ## API and security
 
-- The standalone loopback API is not part of this public release.
-- Keep any local server bound to loopback and never expose it publicly.
+- The standalone loopback API has mock safety tests and one live smoke only.
+- Keep the API bound to loopback and never expose it publicly.
 - No production security audit has been performed.
 
 ## Packaging and compatibility
 
-- Full 30B inference is verified only on Apple Silicon MLX and the GGUF `IQ2_M`
-  quantisation; other platforms and quantisations are limited as described above.
-- No verified Ollama or merged GGUF adapter artefact exists for RC3; conversion
-  paths did not pass parity checks.
+- Only Apple Silicon MLX is verified.
+- No verified Ollama or GGUF artefact exists for RC3; conversion paths did not pass
+  parity checks.
 - Foundation weights, tokenizer files and training data are not bundled.
 - v0.4.0 experiments and internal datasets remain unreleased; rights review is open.

@@ -79,14 +79,14 @@ class Packaging(unittest.TestCase):
             (source / ".DS_Store").write_text("x", encoding="utf-8")
             first = root / "a.zip"
             second = root / "b.zip"
-            report1 = pr.write_public_source_zip(source, first, "0.3.1-rc1", "v0.3.1-rc1")
-            report2 = pr.write_public_source_zip(source, second, "0.3.1-rc1", "v0.3.1-rc1")
+            report1 = pr.write_public_source_zip(source, first, "0.3.1", "v0.3.1")
+            report2 = pr.write_public_source_zip(source, second, "0.3.1", "v0.3.1")
             self.assertEqual(report1["sha256"], report2["sha256"])
             self.assertEqual(report1["sha256"], sha256_file(first))
             with zipfile.ZipFile(first) as zf:
                 self.assertIsNone(zf.testzip())
                 names = zf.namelist()
-                prefix = "ojp-model-v0.3.1-rc1/"
+                prefix = "ojp-model-v0.3.1/"
                 self.assertTrue(all(name.startswith(prefix) for name in names))
                 self.assertIn(prefix + "README.md", names)
                 self.assertIn(prefix + "scripts/ojp_cli.py", names)

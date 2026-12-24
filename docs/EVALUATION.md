@@ -1,10 +1,10 @@
-## v0.3.1-RC1 cross-platform CLI evidence
+## v0.3.1 cross-platform CLI evidence
 
 All 30B measurements below are local engineering observations on an Apple M3 Pro
-(arm64, 18 GiB unified memory, Metal), not independent benchmarks. Free CI hosts
-(macOS x86_64, Ubuntu 22.04/24.04 and Windows x86_64) are natively verified with
-a pinned 19 MB `stories15M-q4_0.gguf` transport smoke (Unicode path + CPU
-fallback) because they lack memory/disk for the 30B `IQ2_M` model.
+(arm64, 18 GiB unified memory, Metal), not independent benchmarks. Linux and
+Windows CI hosts are natively verified with a pinned 19 MB `stories15M-q4_0.gguf`
+transport smoke (Unicode path + CPU fallback) because they lack memory/disk for
+the 30B `IQ2_M` model.
 
 | Check | Result | Environment / notes |
 |---|---|---|
@@ -14,7 +14,7 @@ fallback) because they lack memory/disk for the 30B `IQ2_M` model.
 | Deterministic CLI smoke | 8/8 checks passed | `ojp-model smoke --skip-runtime`: compute routes, tool registry, tool policy, reasoning policy, ATEM parser |
 | Cross-platform unit/integration tests | 62 tests passed locally on macOS arm64 and natively in CI on Ubuntu 22.04, Ubuntu 24.04, macOS x86_64 and Windows x86_64 | Covers config/env, GGUF parsing, backend parsing/bridge, CLI commands, installer and packaging |
 | Native runtime builds | macOS universal, Linux x86_64, Windows x86_64 | Pinned llama.cpp `1.2.0` build `13368` commit `7b923e60a`; source tarball SHA-256 verified |
-| Native runtime smoke | Tiny model chat completion + Unicode path + CPU fallback on macOS arm64 (local), macOS x86_64 (`macos-15-intel`), Ubuntu 22.04/24.04 and Windows x86_64 (`windows-latest`) | Real `llama-server` requests through `smoke_backend.py` with pinned `stories15M-q4_0.gguf` |
+| Native runtime smoke | Tiny model chat completion + Unicode path + CPU fallback on macOS arm64 (local), macOS x86_64 (`macos-15-intel`), Ubuntu 22.04/24.04 and Windows x86_64 (`windows-latest`) | Real `llama-server` requests through `smoke_backend.py` with pinned `stories15M-q4_0.gguf`; see CI run logs and evidence bundle |
 | Installer/launcher/uninstall | Verified natively on all three platform keys: macOS arm64 local and x86_64 CI, Ubuntu 22.04/24.04 CI, Windows x86_64 CI | Runtime format/arch/checksum validation, POSIX/CMD/PowerShell launchers, clean uninstall and purge |
 | Native `doctor` check | Verified on macOS arm64 local, macOS x86_64 CI, Ubuntu 22.04/24.04 CI and Windows x86_64 CI | Platform, runtime, templates, config, model warning and deterministic fast-path checks |
 | GGUF quantisation registry | Only `IQ2_M` has full 30B inference evidence | Higher quantisations are pinned for download/verification only; performance and quality untested |
@@ -58,14 +58,24 @@ python scripts/test_ojp_tool_registry.py
 python scripts/test_ojp_atem.py
 ```
 
-The cross-platform CLI and release repository checks do not require MLX:
+The pure API safety tests do not require MLX:
 
 ```sh
-python -m unittest tests.test_ojp_platform tests.test_ojp_models \
-  tests.test_ojp_backend tests.test_ojp_cli tests.test_ojp_install \
-  tests.test_package_release
-python scripts/build_release.py --verify --version 0.3.1-rc1 --tag v0.3.1-rc1
-./scripts/verify.sh --skip-foundation
+python -m unittest tests.test_api tests.test_api_safety
+```
+
+The paging test creates a tiny random quantised model and requires Apple Silicon
+MLX:
+
+```sh
+python -m unittest tests.test_paged
+```
+
+The release manifest test checks the source baseline hashes and public tree:
+
+```sh
+python -m unittest tests.test_release_manifest
+python scripts/validate_public_repo.py
 ```
 
 ## Interpreting the results

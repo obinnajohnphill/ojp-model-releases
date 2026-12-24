@@ -1,21 +1,21 @@
-# Cross-platform CLI (v0.3.1-RC1)
+# Cross-platform CLI (v0.3.1)
 
-OJP Model v0.3.1-RC1 is an experimental cross-platform pre-release that adds a
+OJP Model v0.3.1 is an experimental cross-platform release that adds a
 standard-library Python CLI runner (`ojp-model`) backed by a pinned llama.cpp
 `llama-server` runtime and GGUF model files. It does not replace or modify the
 RC3 MLX baseline, adapter weights, fine-tuning configurations, benchmarks or
 licences. No foundation weights are bundled.
 
-**Status:** experimental pre-release, not production-approved. No desktop
+**Status:** experimental public release, not production-approved. No desktop
 application is provided.
 
 ## Supported platforms
 
 | Platform key | Minimum OS | Architecture | Native verification |
 |---|---|---|---|
-| `macos-universal` | macOS 12.0+ | Universal binary: arm64 (Metal enabled) + x86_64 (CPU) | arm64 verified locally on an Apple M3 Pro (tiny-model smoke, install/`doctor`, full 30B `IQ2_M`); x86_64 verified natively on GitHub `macos-15-intel` (tiny-model smoke, install, `doctor`, launcher, uninstall) |
-| `linux-x86_64` | Ubuntu 22.04+ | x86_64, x86-64-v3 CPU required | Built on Ubuntu 22.04 with tiny-model runtime smoke and `doctor`; runtime smoke and CLI install/`doctor`/uninstall verified natively on Ubuntu 24.04 |
-| `windows-x86_64` | Windows 10/11 | x86_64, x86-64-v3 CPU required | Built on `windows-latest` with tiny-model smoke, install/uninstall, `doctor` and CMD/PowerShell launcher tests |
+| `macos-universal` | macOS 12.0+ | Universal binary: arm64 (Metal enabled) + x86_64 (CPU or available acceleration) | arm64 verified locally on Apple M3 Pro; x86_64 verified natively on GitHub `macos-15-intel` |
+| `linux-x86_64` | Ubuntu 22.04+ | x86_64, x86-64-v3 CPU required | Built on Ubuntu 22.04; runtime smoke and CLI verified natively on Ubuntu 24.04 |
+| `windows-x86_64` | Windows 10/11 | x86_64, x86-64-v3 CPU required | Built, smoke-tested and launcher-tested natively on `windows-latest` |
 
 The x86_64 Linux and Windows runtimes are compiled with SSE4.2, AVX, AVX2, BMI2
 and (on non-MSVC toolchains) FMA/F16C, with AVX-512 and AVX-VNNI disabled. They
@@ -60,14 +60,14 @@ files.
 ## Installation
 
 Download the release assets for your platform from
-<https://github.com/obinnajohnphill/ojp-model-releases/releases/tag/v0.3.1-rc1>
+<https://github.com/obinnajohnphill/ojp-model-releases/releases/tag/v0.3.1>
 and verify them against the published `SHA256SUMS` before extracting. The public
-source archive (`ojp-model-v0.3.1-rc1-public.zip`) contains scripts, launchers,
+source archive (`ojp-model-v0.3.1-public.zip`) contains scripts, launchers,
 configuration, documentation and baseline metadata, but no foundation weights.
 
 ```sh
 # Example on macOS/Linux after verifying and extracting
-cd ojp-model-v0.3.1-rc1
+cd ojp-model-v0.3.1
 python3.12 scripts/ojp_install.py install \
   --runtime-archive /path/to/ojp-runtime-macos-universal.zip \
   --home "$HOME/.local/share/ojp-model"
@@ -158,15 +158,15 @@ Every runtime package includes `runtime.json`, `LICENSE` and `SHA256SUMS`; the
 business release assets and per-file checksums are recorded in the release
 manifest and `SHA256SUMS`.
 
-Native free-tier GitHub Actions CI exercises unit/integration tests and
-deterministic CLI smoke on Ubuntu 22.04, Ubuntu 24.04, macOS x86_64
-(`macos-15-intel`) and Windows x86_64 (`windows-latest`); builds each runtime in
-its native environment; runs `smoke_backend.py --include-cpu-fallback` with a
-pinned tiny model, Unicode paths, a real chat completion and CPU fallback;
-installs, launches and uninstalls cleanly; and verifies universal Mach-O, ELF and
-PE formats and architectures. Native `doctor` and clean install/uninstall checks
-run on macOS x86_64, Ubuntu 22.04/24.04 and Windows x86_64, plus locally on
-Apple Silicon macOS arm64. Local Apple Silicon macOS arm64 verification on an M3 Pro
-additionally covers the CLI tests, tiny-model smoke, installer/`doctor`, the full
-30B `IQ2_M` model with Metal and full 30B CPU fallback. See
+Native free-tier GitHub Actions CI runs unit/integration tests and deterministic
+CLI smoke on Ubuntu 22.04, Ubuntu 24.04, macOS x86_64 (`macos-15-intel`) and
+Windows x86_64 (`windows-latest`); builds each runtime in its native environment;
+runs `smoke_backend.py --include-cpu-fallback` with a pinned tiny model, Unicode
+paths, a real chat completion and CPU fallback; installs, launches and uninstalls
+cleanly; and verifies universal Mach-O, ELF and PE formats and architectures.
+Native `doctor` and clean install/uninstall checks run on macOS x86_64, Ubuntu
+22.04/24.04 and Windows x86_64. Local Apple Silicon macOS arm64 verification on
+an M3 Pro additionally covers the CLI tests, tiny-model smoke,
+installer/`doctor`, the full 30B `IQ2_M` model with Metal and full 30B CPU
+fallback. See
 [EVALUATION.md](EVALUATION.md) and [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).

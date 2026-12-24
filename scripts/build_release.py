@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """Validate and stage OJP Model public release assets.
 
-The v0.3.1-RC1 runtime archives and sanitised public source package are built
+The v0.3.1 runtime archives and sanitised public source package are built
 and verified by the private source repository's cross-platform CI. This script
 validates the public release manifest and tracked-file checksums, verifies the
 preserved RC3 baseline hashes, and stages the verified packaged assets together
 with release documentation and a final SHA256SUMS file.
 
 Usage:
-  python scripts/build_release.py --verify --version 0.3.1-rc1 --tag v0.3.1-rc1
+  python scripts/build_release.py --verify --version 0.3.1 --tag v0.3.1
   python scripts/build_release.py --update-checksums
   python scripts/build_release.py --stage /path/to/packaged-assets \
-      --version 0.3.1-rc1 --tag v0.3.1-rc1
+      --version 0.3.1 --tag v0.3.1
 """
 
 from __future__ import annotations
@@ -244,8 +244,8 @@ def stage_release(packaged_dir: Path, version: str, tag: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--version", default="0.3.1-rc1")
-    parser.add_argument("--tag", default="v0.3.1-rc1")
+    parser.add_argument("--version", default="0.3.1")
+    parser.add_argument("--tag", default="v0.3.1")
     parser.add_argument("--update-checksums", action="store_true")
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--stage", help="Directory containing verified packaged zip assets")
