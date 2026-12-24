@@ -1,5 +1,45 @@
 # Architecture
 
+## Cross-platform CLI architecture (v0.3.1-RC1)
+
+v0.3.1-RC1 adds a cross-platform CLI layer without modifying the RC3 MLX runtime
+or deterministic baseline modules:
+
+```text
+user prompt / config / OJP_* environment
+  -> ojp_cli.py (argument parsing, config, reasoning/tool policy, JSON output)
+    -> ojp_compute.py deterministic fast path (when eligible)
+    -> ojp_backend.py LlamaServer lifecycle + loopback /v1/chat/completions
+       -> bundled llama-server (pinned llama.cpp v1.2.0 build 13368)
+          -> GGUF quantisation (muse-glimmer architecture, download-verified)
+          -> OJP chat template via --jinja --chat-template-file
+          -> tool calls parsed from ATEM/structured responses
+    -> ojp_atem.py + ojp_tool_registry.py validated tool execution
+    -> ojp_reasoning.py adaptive escalation / retry policy
+```
+
+- `scripts/ojp_models.py` validates the GGUF header/architecture, pinned size and
+  SHA-256 sidecars, and stores persistent configuration under `OJP_HOME`.
+- `scripts/ojp_platform.py` maps the host to `macos-universal`, `linux-x86_64` or
+  `windows-x86_64`, discovers the runtime and validates its version metadata.
+- `scripts/ojp_install.py` validates/extracts only the selected runtime archive,
+  installs launchers, records `install.json` with per-file hashes, and preserves
+  models/config/logs on upgrade/uninstall.
+- `scripts/build_runtime.py` downloads and SHA-256-verifies the pinned llama.cpp
+  source tarball, builds `llama-server` natively with pinned CMake flags, inspects
+  Mach-O/ELF/PE architecture, runs `llama-server --version`, and stages
+  `runtime/<platform-key>/` with `runtime.json`, `LICENSE` and `SHA256SUMS`.
+- `scripts/package_release.py` creates deterministic runtime zips and the public
+  source zip, writes `SHA256SUMS` and a packaged-asset manifest, and checks every
+  asset is below GitHub's 2 GiB asset limit.
+- Windows non-ASCII model/template paths are bridged through an ASCII 8.3 short
+  path, hardlink/junction or copy in `ojp_backend.server_safe_path` because
+  `llama-server` uses narrow C `argv`.
+
+The RC3 MLX architecture below remains the preserved baseline.
+
+# RC3 MLX architecture (preserved baseline)
+
 This document describes the OJP Model v0.3.0-RC3 runtime as shipped. It is an experimental engineering architecture, not a production system design.
 
 ## 1. Overview

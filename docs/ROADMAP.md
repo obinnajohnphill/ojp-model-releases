@@ -2,7 +2,19 @@
 
 This roadmap is directional. It records intended engineering priorities and the conditions for future releases. It does not promise dates, features or outcomes.
 
-## Current: v0.3.0-RC3 — experimental public pre-release
+## Current: v0.3.1-RC1 — experimental cross-platform CLI pre-release
+
+Status: **Experimental public pre-release**, published on 24 December 2026.
+
+Focus:
+
+- Distribute a cross-platform CLI runner (macOS universal, Linux x86_64 and Windows x86_64) backed by a pinned llama.cpp/GGUF runtime.
+- Keep foundation weights download-on-demand with pinned SHA-256 verification and avoid duplicating weights per operating system.
+- Preserve the RC3 MLX adapter, fine-tuning/quantisation configurations, benchmarks and research documents unchanged.
+- Verify native runtime builds, tiny-model smoke including Unicode paths and CPU fallback, install/launchers/uninstall and doctor on all supported platforms.
+- Distinguish clearly between native-verified platforms and untested configurations.
+
+## Previous: v0.3.0-RC3 — experimental public pre-release
 
 Status: **Experimental public pre-release**, published on 22 December 2026.
 

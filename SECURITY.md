@@ -2,7 +2,7 @@
 
 ## Scope
 
-This policy covers the OJP Model v0.3.0-RC3 release repository and its distributed artefacts: the LoRA adapter, MLX runtime, deterministic computational engine, tool registry, ATEM parser, configuration, documentation and installation scripts.
+This policy covers the OJP Model release repositories and their distributed artefacts, including the preserved v0.3.0-RC3 MLX adapter/runtime and the v0.3.1-RC1 cross-platform CLI, bundled llama.cpp runtimes, deterministic computational engine, tool registry, ATEM parser, configuration, documentation and installation scripts.
 
 OJP Model is an **experimental public pre-release**. It has not undergone a production security audit, penetration test or threat model. Do not deploy it as a production service or expose it to untrusted networks.
 
@@ -10,12 +10,20 @@ OJP Model is an **experimental public pre-release**. It has not undergone a prod
 
 | Version | Status | Security support |
 |---|---|---|
-| v0.3.0-RC3 | Experimental public pre-release | Best-effort triage of reports |
+| v0.3.1-RC1 | Experimental cross-platform CLI pre-release | Best-effort triage of reports |
+| v0.3.0-RC3 | Experimental MLX public pre-release | Best-effort triage of reports |
 | v0.3.0-RC2 and earlier | Internal | Not supported |
 | v0.4.0 | Internal research | Not released; not supported |
 | Earlier Ollama builds (`ojp-model:0.2.0` and related tags) | Not RC3 | Not supported |
 
 There is no long-term support commitment for a pre-release. Security fixes, if any, will be documented in the changelog and released as a new pre-release or version. No release will be overwritten in place.
+
+## Cross-platform CLI notes
+
+- The v0.3.1-RC1 CLI starts a local `llama-server` child process bound to `127.0.0.1` on an ephemeral port for the lifetime of a command.
+- It downloads foundation GGUF weights only from the pinned upstream URLs and verifies their size and SHA-256 before use.
+- The bundled runtimes were built from a pinned llama.cpp source archive verified by SHA-256. Verify release `SHA256SUMS` before running any downloaded binary.
+- No desktop application or production network service is supplied.
 
 ## Reporting a vulnerability
 

@@ -1,0 +1,43 @@
+#!/bin/sh
+# OJP Model launcher for macOS and Linux.
+# Works from an extracted release package root (./launchers/ojp-model) or from
+# an installed layout (<OJP_HOME>/bin/ojp-model -> ../app/scripts/ojp_cli.py).
+set -eu
+
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+if [ -f "$SCRIPT_DIR/../app/scripts/ojp_cli.py" ]; then
+  CLI="$SCRIPT_DIR/../app/scripts/ojp_cli.py"
+  if [ -z "${OJP_HOME:-}" ]; then
+    OJP_HOME=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
+    export OJP_HOME
+  fi
+elif [ -f "$SCRIPT_DIR/../scripts/ojp_cli.py" ]; then
+  CLI="$SCRIPT_DIR/../scripts/ojp_cli.py"
+elif [ -f "$SCRIPT_DIR/scripts/ojp_cli.py" ]; then
+  CLI="$SCRIPT_DIR/scripts/ojp_cli.py"
+else
+  echo "ojp-model: cannot locate scripts/ojp_cli.py" >&2
+  exit 127
+fi
+
+if [ -n "${OJP_PYTHON:-}" ]; then
+  PYTHON="$OJP_PYTHON"
+else
+  PYTHON=""
+  for candidate in python3.12 python3 python; do
+    if command -v "$candidate" >/dev/null 2>&1; then
+      PYTHON="$candidate"
+      break
+    fi
+  done
+fi
+
+if [ -z "$PYTHON" ]; then
+  echo "ojp-model: Python 3.10+ was not found; set OJP_PYTHON to a Python 3 executable" >&2
+  exit 127
+fi
+
+PYTHONUTF8=1
+export PYTHONUTF8
+exec "$PYTHON" "$CLI" "$@"

@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
-# Build, verify and optionally publish a verified OJP Model release.
+# Validate and optionally publish a verified OJP Model release.
 #
 # Usage:
-#   scripts/release.sh [VERSION] [TAG] [--publish]
+#   OJP_PACKAGED_DIR=/path/to/verified-packaged-assets \
+#     scripts/release.sh [VERSION] [TAG] [--publish]
 #
 # Example:
-#   scripts/release.sh 0.3.0-rc3 v0.3.0-rc3
+#   OJP_PACKAGED_DIR=dist/input scripts/release.sh 0.3.1-rc1 v0.3.1-rc1 --publish
 
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VERSION="${1:-0.3.0-rc3}"
+VERSION="${1:-0.3.1-rc1}"
 TAG="${2:-v${VERSION}}"
 PUBLISH=0
 
@@ -28,29 +29,23 @@ else
   PYTHON="${PYTHON:-python3}"
 fi
 
-echo "=== Verify release files ==="
+echo "=== Verify release files and deterministic tests ==="
 "$ROOT/scripts/verify.sh" --skip-foundation
 
-echo "=== Build release package ==="
-"$PYTHON" "$ROOT/scripts/build_release.py" --version "$VERSION" --tag "$TAG"
+echo "=== Verify release manifest and checksums ==="
+"$PYTHON" "$ROOT/scripts/build_release.py" --verify --version "$VERSION" --tag "$TAG"
 
-ZIP="$ROOT/dist/ojp-model-v${VERSION}-public.zip"
-if [[ ! -f "$ZIP" ]]; then
-  echo "Release archive was not created: $ZIP" >&2
-  exit 1
+if [[ -z "${OJP_PACKAGED_DIR:-}" ]]; then
+  if [[ "$PUBLISH" -eq 1 ]]; then
+    echo "OJP_PACKAGED_DIR is required to stage and publish release assets." >&2
+    exit 1
+  fi
+  echo "OJP_PACKAGED_DIR not set; verification only completed."
+  exit 0
 fi
 
-echo "=== Verify release archive ==="
-TMP="$(mktemp -d)"
-trap 'rm -rf "$TMP"' EXIT
-unzip -q "$ZIP" -d "$TMP"
-(
-  cd "$TMP/ojp-model-v${VERSION}"
-  shasum -a 256 -c SHA256SUMS
-  "$PYTHON" -m compileall -q scripts
-)
-echo "Archive verified: $ZIP"
-echo "SHA-256: $(shasum -a 256 "$ZIP" | awk '{print $1}')"
+echo "=== Stage verified release assets ==="
+"$PYTHON" "$ROOT/scripts/build_release.py" --stage "$OJP_PACKAGED_DIR" --version "$VERSION" --tag "$TAG"
 
 if [[ "$PUBLISH" -eq 1 ]]; then
   if ! command -v gh >/dev/null 2>&1; then
@@ -65,10 +60,16 @@ if [[ "$PUBLISH" -eq 1 ]]; then
     echo "RELEASE_NOTES.md is required for --publish" >&2
     exit 1
   fi
+  TITLE="$("$PYTHON" - "$ROOT/RELEASE_MANIFEST.json" <<'PY'
+import json, sys
+manifest = json.load(open(sys.argv[1], encoding="utf-8"))
+print(manifest["release_title"])
+PY
+)"
   gh release create "$TAG" \
     "$ROOT"/dist/* \
     --repo obinnajohnphill/ojp-model-releases \
-    --title "OJP Model v${VERSION} — Initial Public Release" \
+    --title "$TITLE" \
     --notes-file "$ROOT/RELEASE_NOTES.md" \
     --prerelease
 fi

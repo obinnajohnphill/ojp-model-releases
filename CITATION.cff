@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: >-
-  If you use OJP Model v0.3.0-RC3 in research or technical writing, please cite
+  If you use OJP Model v0.3.1-RC1 in research or technical writing, please cite
   this experimental pre-release and acknowledge the upstream Muse Glimmer 1.5
   foundation.
-title: "OJP Model v0.3.0-RC3: Initial Public Release"
-version: 0.3.0-rc3
-date-released: 2026-12-22
+title: "OJP Model v0.3.1-RC1: Cross-Platform CLI Pre-Release"
+version: 0.3.1-rc1
+date-released: 2026-12-24
 type: software
 license: Apache-2.0
 repository-code: https://github.com/obinnajohnphill/ojp-model-releases
@@ -15,14 +15,21 @@ authors:
     website: https://ojpapps.com/
 keywords:
   - local inference
+  - llama.cpp
+  - GGUF
+  - macOS
+  - Linux
+  - Windows
   - Apple MLX
-  - LoRA
   - experimental
   - pre-release
   - Muse Glimmer
 abstract: >-
-  Experimental public pre-release of OJP Model, a locally deployable AI model
-  customised and fine-tuned by OJP Applications Ltd on the Muse Glimmer 1.5
-  foundation. Includes the RC3 rank-4 LoRA adapter, MLX runtime, deterministic
-  computational engine, ATEM native tool protocol and internal evaluation
-  evidence. Not production-ready and not comprehensively independently validated.
+  Experimental cross-platform pre-release of OJP Model, a locally deployable AI
+  assistant customised and fine-tuned by OJP Applications Ltd on the Muse
+  Glimmer 1.5 foundation. Adds a standard-library Python CLI backed by a pinned
+  llama.cpp/GGUF runtime for macOS universal, Linux x86_64 and Windows x86_64,
+  while preserving the v0.3.0-RC3 rank-4 LoRA adapter, MLX runtime,
+  deterministic computational engine, ATEM native tool protocol and internal
+  evaluation evidence on the RC3 baseline release. Not production-ready and not
+  comprehensively independently validated.

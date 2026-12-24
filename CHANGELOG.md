@@ -2,6 +2,41 @@
 
 All notable changes to OJP Model releases are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow a pre-release numbering scheme; v0.3.0-RC3 is an experimental public pre-release.
 
+## [0.3.1-rc1] — 2026-12-24 — Cross-platform CLI pre-release
+
+**Release title:** OJP Model v0.3.1-RC1 — Cross-Platform CLI Pre-Release  
+**Classification:** Experimental public pre-release  
+**Tag:** `v0.3.1-rc1`
+
+Experimental cross-platform GGUF/llama.cpp command-line pre-release. The RC3 MLX adapter, runtime, fine-tuning and quantisation configurations, benchmarks, research documentation and licences are preserved unchanged; v0.4.0 remains unreleased.
+
+### Added
+
+- Standard-library Python CLI `ojp-model` with `ask`, `chat`, `models`, `download`, `verify`, `doctor`, `smoke`, `benchmark` and `config` commands.
+- Pinned llama.cpp `v1.2.0` (build `13368`, commit `7b923e60a`) runtime build pipeline with SHA-256-verified source tarball and native builds for macOS universal, Linux x86_64 and Windows x86_64.
+- Native runtime archives `ojp-runtime-macos-universal.zip`, `ojp-runtime-linux-x86_64.zip` and `ojp-runtime-windows-x86_64.zip`, each containing `llama-server`, `LICENSE`, `runtime.json` and `SHA256SUMS`.
+- Installer with install/upgrade/status/uninstall/purge, runtime validation, preserved user data and POSIX/CMD/PowerShell launchers.
+- GGUF model registry with pinned sizes and SHA-256s, verified downloads, GGUF metadata/architecture checks, persistent configuration, `OJP_*` environment variables, CPU fallback (`--gpu-layers 0`), Metal on Apple Silicon and a Windows Unicode-path ASCII bridge.
+- Free GitHub Actions cross-platform CI on Ubuntu 22.04/24.04, macOS x86_64 (`macos-15-intel`) and Windows x86_64 (`windows-latest`) with native runtime builds, real tiny-model backend smoke (Unicode paths + CPU fallback), install/launcher/uninstall verification and deterministic release packaging. Apple Silicon arm64 was verified locally on an Apple M3 Pro.
+- Cross-platform CLI documentation and compatibility matrix.
+
+### Verified evidence
+
+- Local Apple M3 Pro (arm64, Metal) 30B `IQ2_M` inference with the CI-built universal runtime: `ready` answer, 18 completion tokens, 614 prompt tokens, 27.513 s wall time, 71.15 prompt tokens/s and 9.29 generation tokens/s (benchmark sample, 24 tokens in 11.174 s); full 30B evidence is limited to `IQ2_M` on macOS arm64, and latency varies with host load.
+- Native runtime smoke, install and clean uninstall/purge verified on macOS x86_64 (`macos-15-intel`), Ubuntu 22.04/24.04 x86_64 and Windows x86_64 (`windows-latest`); native `doctor` and launcher checks verified on macOS x86_64, Ubuntu 22.04/24.04 x86_64, Windows x86_64 (`windows-latest`, CMD/PowerShell launchers) and locally on macOS arm64.
+- Cross-platform unit/integration tests and deterministic CLI smoke run natively on all four CI host labels (Ubuntu 22.04, Ubuntu 24.04, macOS x86_64 and Windows x86_64); macOS arm64 was verified locally.
+- Binary architectures verified: Mach-O universal `[x86_64, arm64]`, ELF x86_64 and PE x86_64.
+- All release assets are below GitHub's 2 GiB per-asset limit and avoid duplicating foundation weights.
+
+### Limitations
+
+- Only `IQ2_M` has full 30B inference evidence; other pinned quantisations are not inference-tested.
+- Full 30B inference was not run on Linux/Windows CI hosts; those platforms use the pinned tiny-model backend smoke.
+- Linux/Windows x86_64 runtimes require an x86-64-v3 CPU.
+- CUDA/Vulkan are disabled; Windows ARM64 and Linux ARM64 are not built or verified.
+- No GGUF LoRA adapter or MLX-to-GGUF adapter conversion is published or verified.
+- Windows 10 itself and hosts below 18 GiB RAM/unified memory for 30B inference are not separately verified.
+
 ## [0.3.0-rc3] — 2026-12-22 — Initial public release
 
 **Release title:** OJP Model v0.3.0-RC3 — Initial Public Release  

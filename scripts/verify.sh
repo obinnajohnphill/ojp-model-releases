@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Verify the OJP Model v0.3.0-RC3 release files, foundation checksums and
-# deterministic tests. This script does not load the language model.
+# Verify the OJP Model release repository files, optional foundation checksums,
+# deterministic baseline tests and cross-platform CLI tests. This script does
+# not load a language model.
 
 set -euo pipefail
 
@@ -57,5 +58,21 @@ for test in test_ojp_compute.py test_ojp_tool_registry.py test_ojp_atem.py; do
   echo "Running $test ..."
   (cd "$TMP" && PYTHONPATH="$ROOT/scripts" "$PYTHON" "$ROOT/scripts/$test") >/dev/null
 done
+
+if [[ -d "$ROOT/tests" ]]; then
+  echo "Running cross-platform CLI unit and integration tests..."
+  "$PYTHON" -m unittest \
+    tests.test_ojp_platform \
+    tests.test_ojp_models \
+    tests.test_ojp_backend \
+    tests.test_ojp_cli \
+    tests.test_ojp_install \
+    tests.test_package_release
+fi
+
+if [[ -f "$ROOT/scripts/ojp_cli.py" ]]; then
+  echo "Running deterministic CLI smoke..."
+  OJP_HOME="$TMP/ojp-home" "$PYTHON" "$ROOT/scripts/ojp_cli.py" smoke --skip-runtime --json >/dev/null
+fi
 
 echo "Verification passed."

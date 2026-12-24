@@ -7,5 +7,5 @@ training/
 !training/.gitkeep
 *.log
 .pytest_cache/
-adapters/
+adapters/**/adapters.safetensors
 scripts/make_branding.py

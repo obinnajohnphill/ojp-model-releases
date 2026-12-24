@@ -1,3 +1,104 @@
+# Cross-platform CLI pre-release (v0.3.1-RC1)
+
+The experimental **OJP Model v0.3.1-RC1** pre-release adds a cross-platform command-line runner using a bundled llama.cpp/GGUF runtime. It preserves the RC3 MLX baseline unchanged and does not bundle foundation weights. The RC3 MLX installation instructions are retained below.
+
+## Supported platforms and minimum requirements
+
+| Platform | Minimum requirements | Release runtime archive |
+|---|---|---|
+| macOS universal | macOS 12.0+; Apple Silicon arm64 with Metal or Intel x86_64 CPU or available acceleration; Python 3.10+ (3.12 verified) | `ojp-runtime-macos-universal.zip` |
+| Linux x86_64 | Ubuntu 22.04/24.04 or compatible; x86-64-v3 CPU (SSE4.2/AVX/AVX2/BMI2 plus FMA/F16C); Python 3.10+ | `ojp-runtime-linux-x86_64.zip` |
+| Windows x86_64 | Windows 10/11; x86-64-v3 CPU; PowerShell or CMD; Python 3.10+ | `ojp-runtime-windows-x86_64.zip` |
+
+`IQ2_M` GGUF weights are approximately 9.2 GiB; 18 GiB RAM/unified memory is recommended and 16 GiB is not verified for full 30B inference. Allow at least 10 GiB free disk for the model plus runtime. Native verification covers macOS arm64 locally (Apple M3 Pro, Metal, CPU fallback and full 30B `IQ2_M`), macOS x86_64 (`macos-15-intel`), Ubuntu 22.04/24.04 x86_64 and Windows x86_64 (`windows-latest`). Full 30B inference was executed and benchmarked on macOS arm64 only; CI hosts use the pinned tiny-model backend smoke because hosted runners lack memory/disk for the 30B quantisation. Windows ARM64, Linux ARM64, CUDA and Vulkan are not built or verified.
+
+## 1. Download and verify v0.3.1-RC1
+
+Download assets from <https://github.com/obinnajohnphill/ojp-model-releases/releases/tag/v0.3.1-rc1>:
+
+- `ojp-model-v0.3.1-rc1-public.zip` — public source/CLI package (no foundation weights)
+- `ojp-runtime-macos-universal.zip`
+- `ojp-runtime-linux-x86_64.zip`
+- `ojp-runtime-windows-x86_64.zip`
+- `RELEASE_MANIFEST.json`, `MODEL_CARD.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `ojp-model-banner.png`
+- `SHA256SUMS`
+
+Verify checksums before extracting or running anything:
+
+```sh
+shasum -a 256 -c SHA256SUMS
+unzip ojp-model-v0.3.1-rc1-public.zip
+cd ojp-model-v0.3.1-rc1
+```
+
+On Windows use `Get-FileHash -Algorithm SHA256 <file>` or `certutil -hashfile <file> SHA256` and compare with `SHA256SUMS`.
+
+## 2. Install the CLI and runtime
+
+The installer validates the runtime archive checksums, executable format, architecture, `runtime.json` metadata and `llama-server --version` before installing into `OJP_HOME` (default `~/.local/share/ojp-model` on POSIX; `%LOCALAPPDATA%\ojp-model` on Windows). It can also install from an extracted `runtime/<platform-key>/` directory using `--runtime-dir`.
+
+macOS/Linux:
+
+```sh
+python3.12 scripts/ojp_install.py install \
+  --runtime-archive /path/to/ojp-runtime-macos-universal.zip \
+  --home "$HOME/.local/share/ojp-model"
+export PATH="$HOME/.local/share/ojp-model/bin:$PATH"
+```
+
+Windows PowerShell (use `ojp-runtime-windows-x86_64.zip`):
+
+```powershell
+python scripts\ojp_install.py install `
+  --runtime-archive C:\path\to\ojp-runtime-windows-x86_64.zip `
+  --home "$env:LOCALAPPDATA\ojp-model"
+$env:Path = "$env:LOCALAPPDATA\ojp-model\bin;$env:Path"
+```
+
+You can also run directly from the extracted source root with `./launchers/ojp-model --server-binary /path/to/llama-server ...`, `.\launchers\ojp-model.cmd` or `.\launchers\ojp-model.ps1` with `OJP_LLAMA_SERVER`.
+
+## 3. Download, verify and run the model
+
+```sh
+ojp-model --version
+ojp-model doctor
+ojp-model models
+ojp-model download iq2_m
+ojp-model verify iq2_m
+ojp-model ask --max-tokens 128 "In one sentence, what is OJP Model?"
+ojp-model ask --reasoning high --tools always "Calculate 17 * 23"
+ojp-model chat
+ojp-model benchmark --runs 1 --max-tokens 64 --output benchmark.json
+ojp-model smoke
+```
+
+`download iq2_m` fetches the pinned ~9.2 GiB GGUF from `mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF` and verifies size and SHA-256. Only `IQ2_M` has full 30B inference evidence; other registry quantisations are pinned for download/verification but not inference-tested. To use an existing local model file, pass `--model-path /path/to/model.gguf` or set `OJP_MODEL_PATH`. Paths may contain Unicode; on Windows a transparent ASCII bridge is used for `llama-server` arguments.
+
+Configuration and environment variables (`OJP_HOME`, `OJP_MODEL`, `OJP_MODEL_PATH`, `OJP_CTX_SIZE`, `OJP_MAX_TOKENS`, `OJP_GPU_LAYERS`, `OJP_THREADS`, `OJP_REASONING`, `OJP_TOOL_POLICY`, `OJP_LLAMA_SERVER` and others) are documented in [docs/CROSS_PLATFORM_CLI.md](docs/CROSS_PLATFORM_CLI.md). `--gpu-layers 0` forces CPU fallback; `auto` uses Metal on Apple Silicon where available. CUDA and Vulkan are disabled in the shipped Linux/Windows runtimes.
+
+## 4. Upgrade and clean uninstall
+
+Re-running `ojp_install.py install` with a newer package/runtime upgrades the app while preserving models, configuration and logs. Uninstall the app and launchers while preserving user data:
+
+```sh
+python3.12 scripts/ojp_install.py uninstall --home "$HOME/.local/share/ojp-model"
+python3.12 scripts/ojp_install.py status --home "$HOME/.local/share/ojp-model"
+```
+
+Remove everything including downloaded models and configuration:
+
+```sh
+python3.12 scripts/ojp_install.py uninstall --home "$HOME/.local/share/ojp-model" --purge
+```
+
+## Limitations
+
+Experimental pre-release only; not production-approved. No desktop application is supplied. Full 30B inference was not run on Linux or Windows CI hosts; macOS x86_64, Ubuntu and Windows CI hosts are native-verified for build, tiny-model transport smoke, Unicode paths, CPU fallback, `doctor`, install/launchers/uninstall and clean uninstall/purge, with `doctor` also verified locally on macOS arm64. Only `IQ2_M` has inference evidence, and quality/latency have not been independently evaluated. No GGUF LoRA adapter or MLX-to-GGUF conversion is published or verified.
+
+---
+
+# RC3 MLX installation (preserved baseline)
+
 # Installation
 
 OJP Model v0.3.0-RC3 is a local, experimental pre-release for macOS on Apple Silicon. This guide covers the verified MLX adapter distribution. It does not cover Ollama, GGUF or model merging; those formats are not part of this release.

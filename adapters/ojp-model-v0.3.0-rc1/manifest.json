@@ -1,0 +1,19 @@
+{
+  "name": "OJP Model",
+  "version": "0.3.0-rc1",
+  "developer": "OJP Applications Ltd",
+  "foundation": "Muse Glimmer 1.5",
+  "base_parameters": 27854781000,
+  "adapter_parameters": 503808,
+  "selected_iteration": 100,
+  "training_method": "Quantised LoRA",
+  "validation_examples": 100,
+  "validation_loss": 2.161764144897461,
+  "validation_perplexity": 8.686448302845571,
+  "status": "Experimental release candidate",
+  "independent_test_completed": false,
+  "checksums": {
+    "adapters.safetensors": "6b86168bb8396cfa1f8798d0f9324f75906c012d473a44d9a26a32f991e40d0a",
+    "adapter_config.json": "2d6470445e4d0ae3c3f6d3c11ce865c7af72dc3df40f39220083747a8515a612"
+  }
+}

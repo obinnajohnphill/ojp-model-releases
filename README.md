@@ -8,13 +8,16 @@
 
 OJP Model is built on the **Muse Glimmer 1.5** foundation model. It is not a foundation model trained from scratch. OJP Applications Ltd's contribution is the task-specific fine-tuning, runtime, tool protocol, reasoning policy, computational engine and evaluation work described in this repository.
 
+The preserved public baseline is the experimental **OJP Model v0.3.0-RC3** MLX pre-release. The latest cross-platform CLI pre-release is **OJP Model v0.3.1-RC1**, which adds llama.cpp/GGUF command-line runners for macOS universal, Linux x86_64 and Windows x86_64 without changing the RC3 weights, configurations, benchmarks or licences.
+
 > **Release classification:** experimental public pre-release. Not production-ready. Not comprehensively independently validated.
 
 <p>
-  <a href="https://github.com/obinnajohnphill/ojp-model-releases/releases/tag/v0.3.0-rc3"><img alt="Release" src="https://img.shields.io/badge/release-v0.3.0--rc3%20experimental-orange"></a>
+  <a href="https://github.com/obinnajohnphill/ojp-model-releases/releases/tag/v0.3.1-rc1"><img alt="Release" src="https://img.shields.io/badge/release-v0.3.1--rc1%20cross--platform%20pre--release-orange"></a>
+  <a href="https://github.com/obinnajohnphill/ojp-model-releases/releases/tag/v0.3.0-rc3"><img alt="RC3 baseline" src="https://img.shields.io/badge/baseline-v0.3.0--rc3%20MLX-blue"></a>
   <img alt="Licence" src="https://img.shields.io/badge/licence-Apache%202.0-blue">
   <img alt="Foundation" src="https://img.shields.io/badge/foundation-Muse%20Glimmer%201.5-007bff">
-  <img alt="Platform" src="https://img.shields.io/badge/platform-Apple%20Silicon%20MLX-00bfff">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows%20CLI-00bfff">
 </p>
 
 **Quick links**
@@ -23,6 +26,40 @@ OJP Model is built on the **Muse Glimmer 1.5** foundation model. It is not a fou
 - Official releases and downloads: [github.com/obinnajohnphill/ojp-model-releases](https://github.com/obinnajohnphill/ojp-model-releases)
 - Company website: [ojpapps.com](https://ojpapps.com/)
 - Initial release: [OJP Model v0.3.0-RC3 — Initial Public Release](https://github.com/obinnajohnphill/ojp-model-releases/releases/tag/v0.3.0-rc3)
+- Latest cross-platform pre-release: [OJP Model v0.3.1-RC1 — Cross-Platform CLI Pre-Release](https://github.com/obinnajohnphill/ojp-model-releases/releases/tag/v0.3.1-rc1)
+
+---
+
+## New cross-platform CLI pre-release: v0.3.1-RC1
+
+The experimental **OJP Model v0.3.1-RC1** pre-release adds a cross-platform command-line runner (`ojp-model`) backed by a pinned llama.cpp/GGUF runtime for macOS universal (Apple Silicon + Intel), Linux x86_64 and Windows x86_64. It preserves the RC3 MLX adapter, fine-tuning configurations, benchmarks, research documents and licences unchanged. It is not production-approved and is not a desktop application.
+
+**Release page:** <https://github.com/obinnajohnphill/ojp-model-releases/releases/tag/v0.3.1-rc1>
+
+| Platform | Runtime asset | Minimum requirements | Verification status |
+|---|---|---|---|
+| macOS arm64 + x86_64 | `ojp-runtime-macos-universal.zip` | macOS 12+, Universal Mach-O, Metal on Apple Silicon; CPU or available acceleration on Intel | arm64 verified locally on Apple M3 Pro with Metal, CPU fallback and full 30B `IQ2_M`; x86_64 verified natively on GitHub `macos-15-intel` with tiny-model backend smoke, install, `doctor`, launcher and uninstall |
+| Linux x86_64 | `ojp-runtime-linux-x86_64.zip` | Ubuntu 22.04/24.04 or compatible, x86-64-v3 CPU (AVX2/FMA/F16C/BMI2) | Built natively on Ubuntu 22.04 with tiny-model runtime smoke and `doctor`; runtime smoke, CLI, install/`doctor`/uninstall verified natively on Ubuntu 24.04 |
+| Windows x86_64 | `ojp-runtime-windows-x86_64.zip` | Windows 10/11 x86_64, x86-64-v3 CPU, PowerShell or CMD | Built natively on `windows-latest` with tiny-model runtime smoke, install/uninstall, `doctor` and CMD/PowerShell launcher tests |
+
+Release assets include the three runtime archives, the sanitised public source/CLI package (`ojp-model-v0.3.1-rc1-public.zip`), `RELEASE_MANIFEST.json`, `MODEL_CARD.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `ojp-model-banner.png` and `SHA256SUMS`. Foundation weights are **not** bundled: `ojp-model download iq2_m` downloads the pinned ~9.2 GiB GGUF from `mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF` and verifies its size and SHA-256 before use. Only `IQ2_M` has full 30B inference evidence (local Apple M3 Pro, macOS arm64 Metal: ~71 prompt tokens/s, ~9.3 generation tokens/s); other pinned quantisations are download-verifiable only. The free CI hosts (macOS x86_64, Ubuntu 22.04/24.04 and Windows x86_64) verify runtime transport with a pinned ~19 MB tiny GGUF model plus CPU fallback, not the 30B weights. Windows ARM64, Linux ARM64, CUDA and Vulkan are not built or verified.
+
+Quick start after verifying `SHA256SUMS` and extracting the public package and platform runtime archive:
+
+```sh
+python3.12 scripts/ojp_install.py install --runtime-archive /path/to/ojp-runtime-<platform>.zip
+export PATH="$HOME/.local/share/ojp-model/bin:$PATH"   # PowerShell/CMD on Windows
+ojp-model --version
+ojp-model doctor
+ojp-model download iq2_m
+ojp-model ask "In one sentence, what is OJP Model?"
+ojp-model ask --reasoning high --tools always "Calculate 17 * 23"
+ojp-model chat
+ojp-model benchmark --runs 1 --max-tokens 64 --output benchmark.json
+ojp-model smoke
+```
+
+See [docs/CROSS_PLATFORM_CLI.md](docs/CROSS_PLATFORM_CLI.md), [INSTALLATION.md](INSTALLATION.md) and [COMPATIBILITY.md](COMPATIBILITY.md) for the full CLI reference, configuration/environment variables, Unicode-path handling, installation and clean uninstall. The RC3 MLX baseline documentation below remains unchanged and v0.4.0 research remains unreleased.
 
 ---
 
@@ -587,4 +624,4 @@ OJP Applications Ltd builds intelligent systems and secure software. OJP Model i
 - Source and development (private): [https://github.com/obinnajohnphill/ojp-model](https://github.com/obinnajohnphill/ojp-model)
 - Releases and downloads: [https://github.com/obinnajohnphill/ojp-model-releases](https://github.com/obinnajohnphill/ojp-model-releases)
 
-**OJP Model v0.3.0-RC3 — Initial Public Release.** Experimental. Not production-ready. Not comprehensively independently validated.
+**OJP Model v0.3.1-RC1 — Cross-Platform CLI Pre-Release.** Experimental. Not production-ready. Not comprehensively independently validated. The preserved RC3 MLX baseline is documented above and in the v0.3.0-RC3 release.

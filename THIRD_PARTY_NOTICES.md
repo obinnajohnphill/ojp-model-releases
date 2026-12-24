@@ -1,6 +1,6 @@
 # Third-party notices and upstream attribution
 
-OJP Model v0.3.0-RC3 is a customisation of the Muse Glimmer 1.5 foundation. OJP Applications Ltd's contributions are licensed under the Apache License 2.0. The following upstream works and notices are preserved.
+OJP Model v0.3.0-RC3 and v0.3.1-RC1 are customisations/runtimes based on the Muse Glimmer 1.5 foundation. OJP Applications Ltd's contributions are licensed under the Apache License 2.0. The following upstream works and notices are preserved.
 
 ## Muse Glimmer 1.5 30B
 
@@ -10,6 +10,21 @@ OJP Model v0.3.0-RC3 is a customisation of the Muse Glimmer 1.5 foundation. OJP 
 - **Usage policy:** The Muse Glimmer Usage Policy applies to access and use of Muse Glimmer and derivative models. A copy is preserved in [`licenses/Muse-Glimmer-Usage-Policy.md`](licenses/Muse-Glimmer-Usage-Policy.md). The current upstream copy is at [https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/USAGE_POLICY.md](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/USAGE_POLICY.md).
 - **Relationship:** OJP Model is a derivative customisation of Muse Glimmer 1.5. OJP Applications Ltd is not affiliated with Meta. OJP Model is not an official Meta product.
 - **Bundling:** Foundation weights are not distributed in this repository or its release assets. The installer retrieves the authorised quantised checkpoint from Hugging Face.
+
+
+## llama.cpp / ggml runtime (v0.3.1-RC1)
+
+- **Owner:** ggml-org and the llama.cpp contributors.
+- **Repository:** [https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp).
+- **Licence:** MIT License. The upstream licence text is included in each bundled runtime archive as `LICENSE` (under `runtime/<platform-key>/`).
+- **Use:** A pinned llama.cpp `v1.2.0` build (`13368`, commit `7b923e60af99239b876f33c192b736623ab573cf`) is compiled into the `llama-server` executable used by the v0.3.1-RC1 cross-platform CLI. The preserved RC3 MLX runtime does not use llama.cpp.
+
+## Muse Glimmer 1.5 30B GGUF conversion (v0.3.1-RC1)
+
+- **Owner:** mradermacher (community GGUF quantisation).
+- **Repository:** [https://huggingface.co/mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF](https://huggingface.co/mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF).
+- **Licence and usage:** Derived from Muse Glimmer 1.5 30B under the Apache License 2.0 and subject to the Muse Glimmer Usage Policy. OJP Applications Ltd did not create this GGUF conversion.
+- **Bundling:** GGUF foundation weights are not distributed in this repository or its release assets. The CLI downloads the pinned quantisation on demand and verifies its size and SHA-256 before use.
 
 ## oQe mixed-precision MLX quantisation
 

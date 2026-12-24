@@ -21,38 +21,25 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Download verified release adapter assets
+      - name: Download preserved RC3 adapter assets
         run: |
           chmod +x scripts/*.sh
           ./scripts/download_adapter.sh
 
-      - name: Verify checksums and deterministic tests
+      - name: Verify checksums, deterministic baseline and cross-platform tests
         run: |
           python -m venv .venv
           ./scripts/verify.sh --skip-foundation
 
-      - name: Check adapter manifest consistency
+      - name: Verify release manifest, RC3 baseline and public checksums
         run: |
-          python - <<'PY'
-          import hashlib, json
-          from pathlib import Path
-          manifest = json.loads(Path("RELEASE_MANIFEST.json").read_text())
-          adapter = Path(manifest["adapter"]["path"])
-          config = Path(manifest["adapter"]["config_path"])
-          assert hashlib.sha256(adapter.read_bytes()).hexdigest() == manifest["adapter"]["sha256"]
-          assert hashlib.sha256(config.read_bytes()).hexdigest() == manifest["adapter"]["config_sha256"]
-          print("Adapter checksums match RELEASE_MANIFEST.json")
-          PY
-
-      - name: Verify build script reproduces archive checksums
-        run: |
-          python scripts/build_release.py --version 0.3.0-rc3 --tag v0.3.0-rc3
-          (cd dist && shasum -a 256 -c SHA256SUMS)
+          python scripts/build_release.py --verify --version 0.3.1-rc1 --tag v0.3.1-rc1
 
       - name: Check for accidental secrets or foundation weights
         run: |
-          if find . -maxdepth 4 \( -name '*.safetensors' -o -name '*.gguf' \) ! -path './adapters/*' ! -path './dist/*' ! -path './.git/*' | grep -q .; then
-            echo "Unexpected weight file found" >&2
+          if find . -maxdepth 4 \( -name '*.safetensors' -o -name '*.gguf' -o -name '*.zip' \) \
+              ! -path './adapters/*' ! -path './dist/*' ! -path './.git/*' | grep -q .; then
+            echo "Unexpected weight or archive file found" >&2
             exit 1
           fi
-          echo "No bundled foundation weights found"
+          echo "No bundled foundation weights or archives found"
