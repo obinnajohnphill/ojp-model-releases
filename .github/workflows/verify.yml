@@ -33,7 +33,7 @@ jobs:
 
       - name: Verify release manifest, RC3 baseline and public checksums
         run: |
-          python scripts/build_release.py --verify --version 0.3.1-rc1 --tag v0.3.1-rc1
+          python scripts/build_release.py --verify --version 0.3.2-rc1 --tag v0.3.2-rc1
 
       - name: Check for accidental secrets or foundation weights
         run: |

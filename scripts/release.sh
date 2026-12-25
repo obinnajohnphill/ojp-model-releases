@@ -6,12 +6,12 @@
 #     scripts/release.sh [VERSION] [TAG] [--publish]
 #
 # Example:
-#   OJP_PACKAGED_DIR=dist/input scripts/release.sh 0.3.1 v0.3.1 --publish
+#   OJP_PACKAGED_DIR=/path/to/packaged-assets scripts/release.sh 0.3.2-rc1 v0.3.2-rc1 --publish
 
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VERSION="${1:-0.3.1}"
+VERSION="${1:-0.3.2-rc1}"
 TAG="${2:-v${VERSION}}"
 PUBLISH=0
 

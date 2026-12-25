@@ -32,6 +32,8 @@ import ojp_platform as plat  # noqa: E402
 APP_SCRIPTS = [
     "ojp_cli.py",
     "ojp_backend.py",
+    "ojp_cpu.py",
+    "ojp_gpu.py",
     "ojp_models.py",
     "ojp_platform.py",
     "ojp_compute.py",
@@ -42,6 +44,7 @@ APP_SCRIPTS = [
     "inspect_binary.py",
     "ojp_install.py",
     "smoke_backend.py",
+    "benchmark_matrix.py",
 ]
 APP_CONFIGS = [
     "ojp-chat-template.jinja",
@@ -164,6 +167,42 @@ def validate_runtime_dir(
                 raise InstallError("runtime.json llama_cpp_build does not match pinned build")
             if metadata.get("llama_cpp_commit") not in (None, plat.LLAMA_CPP_COMMIT, plat.LLAMA_CPP_COMMIT_SHORT):
                 raise InstallError("runtime.json llama_cpp_commit does not match pinned commit")
+    variants_info = {}
+    raw_variants = metadata.get("variants") if isinstance(metadata, dict) else None
+    if isinstance(raw_variants, dict):
+        for name, raw_spec in raw_variants.items():
+            spec = {"path": raw_spec} if isinstance(raw_spec, str) else raw_spec
+            if not isinstance(spec, dict):
+                raise InstallError(f"Invalid runtime variant metadata for {name!r}")
+            rel = str(spec.get("path") or exe_name).replace("\\", "/")
+            candidate_path = (runtime_dir / rel).resolve()
+            if runtime_dir.resolve() not in candidate_path.parents and candidate_path != runtime_dir.resolve():
+                raise InstallError(f"Unsafe runtime variant path for {name!r}: {rel}")
+            if not candidate_path.is_file():
+                raise InstallError(f"Runtime variant {name!r} binary is missing: {rel}")
+            variant_info = inspect_binary.inspect(candidate_path)
+            if variant_info["format"] != EXPECTED_FORMATS[platform_key]:
+                raise InstallError(
+                    f"Runtime variant {name!r} format {variant_info['format']} does not match "
+                    f"expected {EXPECTED_FORMATS[platform_key]}"
+                )
+            if set(variant_info["architectures"]) != EXPECTED_ARCHITECTURES[platform_key]:
+                raise InstallError(
+                    f"Runtime variant {name!r} architectures do not match expected "
+                    f"{sorted(EXPECTED_ARCHITECTURES[platform_key])}"
+                )
+            recorded = spec.get("binary_sha256")
+            if recorded and recorded != sha256_file(candidate_path):
+                raise InstallError(
+                    f"runtime.json variant {name!r} binary_sha256 does not match {rel}"
+                )
+            variants_info[str(name)] = {
+                "path": rel,
+                "binary_sha256": sha256_file(candidate_path),
+                "binary_bytes": candidate_path.stat().st_size,
+                "backend": str(spec.get("backend") or "cpu"),
+                "requires": list(spec.get("requires") or []),
+            }
     version = None
     if execute_version:
         version = plat.server_version(binary, timeout=60)
@@ -196,6 +235,7 @@ def validate_runtime_dir(
         "architectures": sorted(info["architectures"]),
         "version": version,
         "metadata": metadata,
+        "variants": variants_info,
     }
 
 
@@ -405,6 +445,7 @@ def install(
                 "llama_cpp_version": plat.LLAMA_CPP_VERSION,
                 "llama_cpp_build": plat.LLAMA_CPP_BUILD,
                 "llama_cpp_commit": plat.LLAMA_CPP_COMMIT,
+                "variants": sorted(runtime_info.get("variants", {})),
             },
             "launchers": [f"bin/{name}" for name in LAUNCHERS],
             "files": files,

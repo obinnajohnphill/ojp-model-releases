@@ -5,6 +5,32 @@ only material eligible for public distribution under the v0.3.0-rc3 experimental
 pre-release. Internal development history, local dependencies and unresolved
 research material are excluded.
 
+## v0.3.2-rc1 cross-platform hardware expansion
+
+The v0.3.2-rc1 experimental pre-release adds the following eligible public
+materials while preserving the RC3 baseline and all historical v0.3.0/v0.3.1
+release artefacts:
+
+- CPU runtime variants and feature detection (baseline x86-64, x86-64-v2 and
+  x86-64-v3/AVX2/FMA/F16C/BMI2 on Linux; build profiles for AVX/AVX-512) with
+  conservative fallback and clear incompatibility diagnostics.
+- Memory profiles (`low-memory`, `balanced`, `performance`, `gpu`), KV-cache
+  type and batch controls, mmap/mlock/flash-attention controls.
+- Streaming SSE response support, multi-turn/recovery reliability checks, a
+  repeatable benchmark/reliability suite, and an internal security assessment.
+- Expanded GGUF quantisation registry including the upstream Q6_K conversion;
+  Q8_0 is documented as not published in the pinned upstream repository.
+- Updated compatibility, evaluation, benchmark and limitations documentation.
+
+GPU runtime builds (CUDA/Vulkan) are build-supported in `build_runtime.py` but
+only published as verified when hardware and driver verification are available.
+Windows x86_64 runtime remains the previously verified x86-64-v3 build; native
+Windows 30B inference verification is hardware-dependent and explicitly not
+claimed where untested. Linux x86_64 runtime packages include baseline,
+x86-64-v2 and x86-64-v3 binaries; full 30B verification is reported separately
+from tiny-model/transport verification. Native ARM64 distributions remain
+unbuilt and unverified.
+
 ## v0.3.1 cross-platform additions
 
 The v0.3.1 pre-release adds/promotes the following eligible public materials while

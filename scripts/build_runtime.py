@@ -32,6 +32,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import inspect_binary  # noqa: E402
+import ojp_cpu  # noqa: E402
 import ojp_platform as plat  # noqa: E402
 
 LLAMA_CPP_TARBALL_SHA256 = (
@@ -222,7 +223,81 @@ def _windows_generator() -> list[str]:
     return []
 
 
-def cmake_options(platform_key: str) -> list[str]:
+CPU_VARIANT_REQUIREMENTS = {
+    name: list(requirements)
+    for name, requirements in ojp_cpu.VARIANT_REQUIREMENTS.items()
+}
+
+
+def _cpu_variant_flags(variant: str, platform_key: str) -> list[str]:
+    if platform_key == "macos-universal":
+        return []
+    if variant not in CPU_VARIANT_REQUIREMENTS:
+        raise RuntimeError(f"Unsupported CPU variant: {variant}")
+    features = {
+        "sse42": False,
+        "avx": False,
+        "avx2": False,
+        "bmi2": False,
+        "fma": False,
+        "f16c": False,
+        "avx512": False,
+    }
+    if variant == "x86-64-v2":
+        features["sse42"] = True
+    elif variant == "avx":
+        features.update({"sse42": True, "avx": True})
+    elif variant == "x86-64-v3":
+        features.update(
+            {"sse42": True, "avx": True, "avx2": True, "bmi2": True, "fma": True, "f16c": True}
+        )
+    elif variant == "avx512":
+        features.update(
+            {
+                "sse42": True,
+                "avx": True,
+                "avx2": True,
+                "bmi2": True,
+                "fma": True,
+                "f16c": True,
+                "avx512": True,
+            }
+        )
+    flags = [
+        f"-DGGML_SSE42={'ON' if features['sse42'] else 'OFF'}",
+        f"-DGGML_AVX={'ON' if features['avx'] else 'OFF'}",
+        f"-DGGML_AVX2={'ON' if features['avx2'] else 'OFF'}",
+        f"-DGGML_BMI2={'ON' if features['bmi2'] else 'OFF'}",
+        f"-DGGML_AVX512={'ON' if features['avx512'] else 'OFF'}",
+    ]
+    if platform_key != "windows-x86_64":
+        # MSVC enables FMA/F16C implicitly with AVX2; other toolchains need
+        # explicit flags and baseline/v2/avx builds must keep them disabled.
+        flags.extend(
+            [
+                f"-DGGML_FMA={'ON' if features['fma'] else 'OFF'}",
+                f"-DGGML_F16C={'ON' if features['f16c'] else 'OFF'}",
+            ]
+        )
+    return flags
+
+
+def cmake_options(
+    platform_key: str,
+    *,
+    cpu_variant: str | None = None,
+    backend: str | None = None,
+) -> list[str]:
+    if cpu_variant is None:
+        cpu_variant = "x86-64-v3" if platform_key != "macos-universal" else "universal"
+    if backend is None:
+        backend = "metal" if platform_key == "macos-universal" else "cpu"
+    if backend not in ("cpu", "metal", "cuda", "vulkan"):
+        raise RuntimeError(f"Unsupported backend: {backend}")
+    if platform_key == "macos-universal" and backend not in ("metal", "cpu"):
+        raise RuntimeError("macOS runtime supports the Metal embedded backend or CPU")
+    if backend == "metal" and platform_key != "macos-universal":
+        raise RuntimeError("Metal backend is only available on macOS")
     options = [
         "-DCMAKE_BUILD_TYPE=Release",
         "-DLLAMA_BUILD_TESTS=OFF",
@@ -238,36 +313,28 @@ def cmake_options(platform_key: str) -> list[str]:
         "-DGGML_OPENMP=OFF",
         "-DGGML_BACKEND_DL=OFF",
         "-DGGML_CPU_ALL_VARIANTS=OFF",
-        "-DGGML_SSE42=ON",
-        "-DGGML_AVX=ON",
-        "-DGGML_AVX2=ON",
-        "-DGGML_BMI2=ON",
-        "-DGGML_AVX512=OFF",
         "-DGGML_AVX_VNNI=OFF",
     ]
-    if platform_key != "windows-x86_64":
-        # MSVC enables FMA/F16C implicitly with AVX2.
-        options.extend(["-DGGML_FMA=ON", "-DGGML_F16C=ON"])
+    options.extend(_cpu_variant_flags(cpu_variant, platform_key))
     if platform_key == "macos-universal":
         options.extend(
             [
                 "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64",
                 "-DCMAKE_OSX_DEPLOYMENT_TARGET=12.0",
-                "-DGGML_METAL=ON",
+                f"-DGGML_METAL={'ON' if backend == 'metal' else 'OFF'}",
                 "-DGGML_METAL_EMBED_LIBRARY=ON",
             ]
         )
     elif platform_key == "windows-x86_64":
+        options.append("-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded")
+    if platform_key != "macos-universal":
         options.extend(
             [
-                "-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded",
-                "-DGGML_VULKAN=OFF",
-                "-DGGML_CUDA=OFF",
+                f"-DGGML_VULKAN={'ON' if backend == 'vulkan' else 'OFF'}",
+                f"-DGGML_CUDA={'ON' if backend == 'cuda' else 'OFF'}",
             ]
         )
-    elif platform_key == "linux-x86_64":
-        options.extend(["-DGGML_VULKAN=OFF", "-DGGML_CUDA=OFF"])
-    else:
+    if platform_key not in ("windows-x86_64", "linux-x86_64", "macos-universal"):
         raise RuntimeError(f"Unsupported platform key: {platform_key}")
     return options
 
@@ -292,6 +359,20 @@ def build_runtime(args) -> dict:
     platform_key = args.platform_key or plat.platform_key()
     if platform_key not in EXPECTED_ARCHITECTURES:
         raise RuntimeError(f"Unsupported platform key: {platform_key}")
+    cpu_variant = getattr(args, "cpu_variant", None)
+    if not cpu_variant:
+        cpu_variant = "universal" if platform_key == "macos-universal" else "x86-64-v3"
+    if platform_key == "macos-universal":
+        if cpu_variant != "universal":
+            raise RuntimeError("macOS universal build requires --cpu-variant universal")
+    elif cpu_variant not in CPU_VARIANT_REQUIREMENTS:
+        raise RuntimeError(f"Unsupported CPU variant for {platform_key}: {cpu_variant}")
+    backend = getattr(args, "backend", None) or (
+        "metal" if platform_key == "macos-universal" else "cpu"
+    )
+    variant_name = getattr(args, "variant_name", None)
+    if variant_name is None:
+        variant_name = cpu_variant
     if args.output_dir:
         output_root = Path(args.output_dir).expanduser().resolve()
     else:
@@ -303,6 +384,7 @@ def build_runtime(args) -> dict:
     )
     work_dir.mkdir(parents=True, exist_ok=True)
     print(f"Platform: {platform_key}")
+    print(f"CPU variant: {cpu_variant} (name: {variant_name}); backend: {backend}")
     print(f"Work directory: {work_dir}")
 
     if args.source_dir:
@@ -315,13 +397,14 @@ def build_runtime(args) -> dict:
         )
         source_root = _safe_extract_tarball(tarball, work_dir / "src")
 
-    build_dir = work_dir / "build"
+    build_dir = work_dir / (f"build-{variant_name}" if getattr(args, "variant_name", None) else "build")
     if build_dir.exists() and args.clean:
         shutil.rmtree(build_dir)
     configure = ["cmake", "-S", str(source_root), "-B", str(build_dir)]
     if platform_key == "windows-x86_64":
         configure.extend(_windows_generator())
-    configure.extend(cmake_options(platform_key))
+    options = cmake_options(platform_key, cpu_variant=cpu_variant, backend=backend)
+    configure.extend(options)
     _run(configure)
 
     jobs = str(args.jobs or os.cpu_count() or 4)
@@ -371,11 +454,26 @@ def build_runtime(args) -> dict:
         )
 
     destination = output_root / "runtime" / platform_key
-    if destination.exists():
-        shutil.rmtree(destination)
-    destination.mkdir(parents=True)
+    adding_variant = bool(getattr(args, "variant_name", None))
+    if adding_variant:
+        if not (destination / ("llama-server.exe" if platform_key == "windows-x86_64" else "llama-server")).is_file():
+            raise RuntimeError(
+                "Cannot add a variant to an empty runtime directory; build the default "
+                "variant first (omit --variant-name)."
+            )
+        destination.mkdir(parents=True, exist_ok=True)
+    else:
+        if destination.exists():
+            shutil.rmtree(destination)
+        destination.mkdir(parents=True)
     exe_name = "llama-server.exe" if platform_key == "windows-x86_64" else "llama-server"
-    staged_binary = destination / exe_name
+    if adding_variant:
+        staged_binary = destination / "variants" / variant_name / exe_name
+        staged_binary.parent.mkdir(parents=True, exist_ok=True)
+        relative_binary = staged_binary.relative_to(destination).as_posix()
+    else:
+        staged_binary = destination / exe_name
+        relative_binary = exe_name
     shutil.copy2(binary, staged_binary)
     if platform_key != "windows-x86_64":
         staged_binary.chmod(0o755)
@@ -385,57 +483,92 @@ def build_runtime(args) -> dict:
     shutil.copy2(license_source, destination / "LICENSE")
 
     binary_sha = sha256_file(staged_binary)
-    metadata = {
-        "schema": 1,
-        "name": "OJP Model llama.cpp runtime",
-        "version": plat.OJP_VERSION,
-        "tag": plat.OJP_TAG,
-        "platform_key": platform_key,
-        "platform_description": plat.PLATFORM_DESCRIPTIONS[platform_key],
-        "executable": exe_name,
+    existing_metadata = {}
+    metadata_path = destination / "runtime.json"
+    if adding_variant and metadata_path.is_file():
+        try:
+            existing_metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            existing_metadata = {}
+    variants = dict(existing_metadata.get("variants") or {}) if adding_variant else {}
+    variant_entry = {
+        "path": relative_binary,
+        "backend": backend,
+        "requires": CPU_VARIANT_REQUIREMENTS.get(cpu_variant, []),
+        "cpu_isa_baseline": ojp_cpu.variant_description(cpu_variant),
         "binary_format": binary_info["format"],
         "binary_kind": binary_info["kind"],
         "architectures": sorted(binary_info["architectures"]),
         "binary_bytes": staged_binary.stat().st_size,
         "binary_sha256": binary_sha,
-        "llama_cpp_version": version["version"],
-        "llama_cpp_build": version["build"],
-        "llama_cpp_commit": plat.LLAMA_CPP_COMMIT,
-        "llama_cpp_commit_short": plat.LLAMA_CPP_COMMIT_SHORT,
-        "llama_cpp_source_url": plat.LLAMA_CPP_SOURCE_URL,
-        "llama_cpp_source_sha256": LLAMA_CPP_TARBALL_SHA256,
-        "target": version.get("target"),
-        "built_with": version.get("raw", "").splitlines()[1]
-        if len(version.get("raw", "").splitlines()) > 1
-        else None,
-        "cmake_options": cmake_options(platform_key),
-        "built_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "built_on_host": {
-            "system": std_platform.system(),
-            "machine": std_platform.machine(),
-            "platform": std_platform.platform(),
-        },
-        "licence": "MIT (llama.cpp); see LICENSE",
-        "features": {
-            "metal": platform_key == "macos-universal",
-            "cuda": False,
-            "vulkan": False,
-            "cpu_fallback": True,
-            "cpu_isa_baseline": "x86-64-v3 (AVX2/FMA/F16C/BMI2)",
-        },
     }
-    (destination / "runtime.json").write_text(
+    variants[variant_name] = variant_entry
+    if adding_variant:
+        metadata = dict(existing_metadata)
+        metadata["variants"] = variants
+        metadata.setdefault("default_variant", next(iter(variants)))
+    else:
+        metadata = {
+            "schema": 1,
+            "name": "OJP Model llama.cpp runtime",
+            "version": plat.OJP_VERSION,
+            "tag": plat.OJP_TAG,
+            "platform_key": platform_key,
+            "platform_description": plat.PLATFORM_DESCRIPTIONS[platform_key],
+            "executable": exe_name,
+            "default_variant": variant_name,
+            "variants": variants,
+            "binary_format": binary_info["format"],
+            "binary_kind": binary_info["kind"],
+            "architectures": sorted(binary_info["architectures"]),
+            "binary_bytes": staged_binary.stat().st_size,
+            "binary_sha256": binary_sha,
+            "llama_cpp_version": version["version"],
+            "llama_cpp_build": version["build"],
+            "llama_cpp_commit": plat.LLAMA_CPP_COMMIT,
+            "llama_cpp_commit_short": plat.LLAMA_CPP_COMMIT_SHORT,
+            "llama_cpp_source_url": plat.LLAMA_CPP_SOURCE_URL,
+            "llama_cpp_source_sha256": LLAMA_CPP_TARBALL_SHA256,
+            "target": version.get("target"),
+            "built_with": version.get("raw", "").splitlines()[1]
+            if len(version.get("raw", "").splitlines()) > 1
+            else None,
+            "cmake_options": options,
+            "built_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "built_on_host": {
+                "system": std_platform.system(),
+                "machine": std_platform.machine(),
+                "platform": std_platform.platform(),
+            },
+            "licence": "MIT (llama.cpp); see LICENSE",
+            "features": {
+                "metal": backend == "metal",
+                "cuda": backend == "cuda",
+                "vulkan": backend == "vulkan",
+                "cpu_fallback": True,
+                "cpu_isa_baseline": ojp_cpu.variant_description(cpu_variant),
+            },
+        }
+    metadata["variants"] = variants
+    metadata_path.write_text(
         json.dumps(metadata, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     lines = []
-    for name in sorted(["LICENSE", exe_name, "runtime.json"]):
-        file_path = destination / name
-        lines.append(f"{sha256_file(file_path)}  {name}")
+    for file_path in sorted(destination.rglob("*")):
+        if not file_path.is_file():
+            continue
+        relative = file_path.relative_to(destination).as_posix()
+        if relative == "SHA256SUMS":
+            continue
+        lines.append(f"{sha256_file(file_path)}  {relative}")
     (destination / "SHA256SUMS").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     report = {
         "ok": True,
         "platform_key": platform_key,
+        "cpu_variant": cpu_variant,
+        "variant_name": variant_name,
+        "backend": backend,
         "runtime_dir": str(destination),
         "binary": str(staged_binary),
         "binary_sha256": binary_sha,
@@ -455,6 +588,20 @@ def build_runtime(args) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--platform-key", choices=sorted(EXPECTED_ARCHITECTURES))
+    parser.add_argument(
+        "--cpu-variant",
+        choices=("universal",) + tuple(sorted(CPU_VARIANT_REQUIREMENTS)),
+        help="CPU ISA variant to build (baseline, x86-64-v2, avx, x86-64-v3, avx512 or universal on macOS)",
+    )
+    parser.add_argument(
+        "--variant-name",
+        help="Optional additional variant name to add under variants/<name>/ in an existing runtime",
+    )
+    parser.add_argument(
+        "--backend",
+        choices=("cpu", "metal", "cuda", "vulkan"),
+        help="Acceleration backend (default: metal on macOS, cpu elsewhere)",
+    )
     parser.add_argument("--source-dir", help="Existing pinned llama.cpp source tree")
     parser.add_argument("--work-dir", help="Work directory for source download/build")
     parser.add_argument(

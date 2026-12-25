@@ -121,7 +121,7 @@ def ensure_tiny_model(path: Path | None, cache_dir: Path, *, download: bool = Tr
 def _prepare_unicode_paths(
     root: Path, model: Path, template: Path
 ) -> tuple[Path, Path]:
-    unicode_dir = root / "OJP-Ünicode-模型-Δ"
+    unicode_dir = root / "OJP Ünicode 模型 日本語 العربية Δ"
     unicode_dir.mkdir(parents=True, exist_ok=True)
     model_target = unicode_dir / model.name
     template_target = unicode_dir / "smoke-template.jinja"

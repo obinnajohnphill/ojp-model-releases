@@ -4,12 +4,17 @@
 
 | Version | Status | Security support |
 |---|---|---|
+| `v0.3.2-rc1` | Experimental cross-platform CLI pre-release | Best-effort fixes only |
 | `v0.3.1` | Experimental cross-platform CLI pre-release | Best-effort fixes only |
 | `v0.3.0-rc3` | Experimental MLX pre-release | Best-effort fixes only |
 | `v0.4.0` | Unreleased, evaluation incomplete | Not supported |
 
 No release is production-approved. OJP Model is experimental local research
 software and has not received an independent production security audit.
+
+For the v0.3.2-rc1 internal security assessment, threat model summary and
+regression-test references see [docs/SECURITY_ASSESSMENT.md](docs/SECURITY_ASSESSMENT.md).
+It is an internal engineering review, not an independent production audit.
 
 ## Reporting a vulnerability
 

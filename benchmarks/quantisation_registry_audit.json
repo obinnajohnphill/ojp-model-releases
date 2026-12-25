@@ -1,0 +1,199 @@
+{
+  "architecture_expected": "muse-glimmer",
+  "entries": [
+    {
+      "filename": "Muse-Glimmer-1.5-30B.i1-IQ1_M.gguf",
+      "key": "iq1_m",
+      "local": {
+        "architecture": "muse-glimmer",
+        "architecture_matches": true,
+        "error": null,
+        "filename": "Muse-Glimmer-1.5-30B.i1-IQ1_M.gguf",
+        "sha256": "ac66b502395919ac248ac75fa1a29fff153e2e4b7caf9d452dfb408023bbdce5",
+        "sha256_matches": true,
+        "size": 7062222144,
+        "size_matches": true,
+        "verified": true
+      },
+      "pinned_sha256": "ac66b502395919ac248ac75fa1a29fff153e2e4b7caf9d452dfb408023bbdce5",
+      "pinned_size": 7062222144,
+      "quant": "IQ1_M",
+      "repo": "mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF",
+      "upstream": {
+        "revision": "183ae6038c4156354ce5997ebfc64a900822c71b",
+        "sha256": "ac66b502395919ac248ac75fa1a29fff153e2e4b7caf9d452dfb408023bbdce5",
+        "sha256_matches": true,
+        "size": 7062222144,
+        "size_matches": true,
+        "source": "https://huggingface.co/api/models/mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF?blobs=true"
+      },
+      "url": "https://huggingface.co/mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF/resolve/main/Muse-Glimmer-1.5-30B.i1-IQ1_M.gguf",
+      "verified_inference": false
+    },
+    {
+      "filename": "Muse-Glimmer-1.5-30B.i1-IQ2_XS.gguf",
+      "key": "iq2_xs",
+      "local": null,
+      "pinned_sha256": "ca2fb22680a267a3017d8877f47b97abaff1e8309e498bbbccb8e709aa2f6cd6",
+      "pinned_size": 8713868608,
+      "quant": "IQ2_XS",
+      "repo": "mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF",
+      "upstream": {
+        "revision": "183ae6038c4156354ce5997ebfc64a900822c71b",
+        "sha256": "ca2fb22680a267a3017d8877f47b97abaff1e8309e498bbbccb8e709aa2f6cd6",
+        "sha256_matches": true,
+        "size": 8713868608,
+        "size_matches": true,
+        "source": "https://huggingface.co/api/models/mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF?blobs=true"
+      },
+      "url": "https://huggingface.co/mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF/resolve/main/Muse-Glimmer-1.5-30B.i1-IQ2_XS.gguf",
+      "verified_inference": false
+    },
+    {
+      "filename": "Muse-Glimmer-1.5-30B.i1-IQ2_S.gguf",
+      "key": "iq2_s",
+      "local": null,
+      "pinned_sha256": "53e5327e52e2578bbd9cc45f1743485e1f00c6111b6900a061f8c68da215d04a",
+      "pinned_size": 9130803776,
+      "quant": "IQ2_S",
+      "repo": "mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF",
+      "upstream": {
+        "revision": "183ae6038c4156354ce5997ebfc64a900822c71b",
+        "sha256": "53e5327e52e2578bbd9cc45f1743485e1f00c6111b6900a061f8c68da215d04a",
+        "sha256_matches": true,
+        "size": 9130803776,
+        "size_matches": true,
+        "source": "https://huggingface.co/api/models/mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF?blobs=true"
+      },
+      "url": "https://huggingface.co/mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF/resolve/main/Muse-Glimmer-1.5-30B.i1-IQ2_S.gguf",
+      "verified_inference": false
+    },
+    {
+      "filename": "Muse-Glimmer-1.5-30B.i1-IQ2_M.gguf",
+      "key": "iq2_m",
+      "local": {
+        "architecture": "muse-glimmer",
+        "architecture_matches": true,
+        "error": null,
+        "filename": "Muse-Glimmer-1.5-30B.i1-IQ2_M.gguf",
+        "sha256": "3fe4635089eecfee05275f76d68f40507c670dfbc8fe1979a29c257e18b505bc",
+        "sha256_matches": true,
+        "size": 9845178944,
+        "size_matches": true,
+        "verified": true
+      },
+      "pinned_sha256": "3fe4635089eecfee05275f76d68f40507c670dfbc8fe1979a29c257e18b505bc",
+      "pinned_size": 9845178944,
+      "quant": "IQ2_M",
+      "repo": "mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF",
+      "upstream": {
+        "revision": "183ae6038c4156354ce5997ebfc64a900822c71b",
+        "sha256": "3fe4635089eecfee05275f76d68f40507c670dfbc8fe1979a29c257e18b505bc",
+        "sha256_matches": true,
+        "size": 9845178944,
+        "size_matches": true,
+        "source": "https://huggingface.co/api/models/mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF?blobs=true"
+      },
+      "url": "https://huggingface.co/mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF/resolve/main/Muse-Glimmer-1.5-30B.i1-IQ2_M.gguf",
+      "verified_inference": true
+    },
+    {
+      "filename": "Muse-Glimmer-1.5-30B.i1-IQ3_M.gguf",
+      "key": "iq3_m",
+      "local": null,
+      "pinned_sha256": "7ae0a55ae05f4958ece13ad954602e2c79072c9b366c7734e8ac6a913c655eda",
+      "pinned_size": 12818297664,
+      "quant": "IQ3_M",
+      "repo": "mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF",
+      "upstream": {
+        "revision": "183ae6038c4156354ce5997ebfc64a900822c71b",
+        "sha256": "7ae0a55ae05f4958ece13ad954602e2c79072c9b366c7734e8ac6a913c655eda",
+        "sha256_matches": true,
+        "size": 12818297664,
+        "size_matches": true,
+        "source": "https://huggingface.co/api/models/mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF?blobs=true"
+      },
+      "url": "https://huggingface.co/mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF/resolve/main/Muse-Glimmer-1.5-30B.i1-IQ3_M.gguf",
+      "verified_inference": false
+    },
+    {
+      "filename": "Muse-Glimmer-1.5-30B.i1-Q3_K_M.gguf",
+      "key": "q3_k_m",
+      "local": null,
+      "pinned_sha256": "81b431e9bc9ab7b04b8d331fff5dd88f956467114521498bd7bdcc627bb0bb98",
+      "pinned_size": 13680542528,
+      "quant": "Q3_K_M",
+      "repo": "mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF",
+      "upstream": {
+        "revision": "183ae6038c4156354ce5997ebfc64a900822c71b",
+        "sha256": "81b431e9bc9ab7b04b8d331fff5dd88f956467114521498bd7bdcc627bb0bb98",
+        "sha256_matches": true,
+        "size": 13680542528,
+        "size_matches": true,
+        "source": "https://huggingface.co/api/models/mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF?blobs=true"
+      },
+      "url": "https://huggingface.co/mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF/resolve/main/Muse-Glimmer-1.5-30B.i1-Q3_K_M.gguf",
+      "verified_inference": false
+    },
+    {
+      "filename": "Muse-Glimmer-1.5-30B.i1-Q4_K_M.gguf",
+      "key": "q4_k_m",
+      "local": null,
+      "pinned_sha256": "649c142e889a0ad2a8fe52e9fe47617d1aa8d59c0286c956ec7b14bcd5f49a66",
+      "pinned_size": 16935316544,
+      "quant": "Q4_K_M",
+      "repo": "mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF",
+      "upstream": {
+        "revision": "183ae6038c4156354ce5997ebfc64a900822c71b",
+        "sha256": "649c142e889a0ad2a8fe52e9fe47617d1aa8d59c0286c956ec7b14bcd5f49a66",
+        "sha256_matches": true,
+        "size": 16935316544,
+        "size_matches": true,
+        "source": "https://huggingface.co/api/models/mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF?blobs=true"
+      },
+      "url": "https://huggingface.co/mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF/resolve/main/Muse-Glimmer-1.5-30B.i1-Q4_K_M.gguf",
+      "verified_inference": false
+    },
+    {
+      "filename": "Muse-Glimmer-1.5-30B.i1-Q5_K_M.gguf",
+      "key": "q5_k_m",
+      "local": null,
+      "pinned_sha256": "b17a3df9479fd24c1d47f1597d8a2a3c4cdb284457091139f7edc920044df5d8",
+      "pinned_size": 19811400768,
+      "quant": "Q5_K_M",
+      "repo": "mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF",
+      "upstream": {
+        "revision": "183ae6038c4156354ce5997ebfc64a900822c71b",
+        "sha256": "b17a3df9479fd24c1d47f1597d8a2a3c4cdb284457091139f7edc920044df5d8",
+        "sha256_matches": true,
+        "size": 19811400768,
+        "size_matches": true,
+        "source": "https://huggingface.co/api/models/mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF?blobs=true"
+      },
+      "url": "https://huggingface.co/mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF/resolve/main/Muse-Glimmer-1.5-30B.i1-Q5_K_M.gguf",
+      "verified_inference": false
+    },
+    {
+      "filename": "Muse-Glimmer-1.5-30B.i1-Q6_K.gguf",
+      "key": "q6_k",
+      "local": null,
+      "pinned_sha256": "ba6bdca037647007a9d485a1cf0849b7b0b7a3f14f220620ad5052b8998c7d80",
+      "pinned_size": 22867240256,
+      "quant": "Q6_K",
+      "repo": "mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF",
+      "upstream": {
+        "revision": "183ae6038c4156354ce5997ebfc64a900822c71b",
+        "sha256": "ba6bdca037647007a9d485a1cf0849b7b0b7a3f14f220620ad5052b8998c7d80",
+        "sha256_matches": true,
+        "size": 22867240256,
+        "size_matches": true,
+        "source": "https://huggingface.co/api/models/mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF?blobs=true"
+      },
+      "url": "https://huggingface.co/mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF/resolve/main/Muse-Glimmer-1.5-30B.i1-Q6_K.gguf",
+      "verified_inference": false
+    }
+  ],
+  "q8_0_status": "not published in the pinned upstream GGUF repository",
+  "schema": 1,
+  "timestamp_utc": "2026-12-25T01:12:51Z"
+}

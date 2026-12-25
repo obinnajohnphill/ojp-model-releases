@@ -225,6 +225,149 @@ def chat_completion(base_url: str, payload: dict, timeout: float) -> ChatResult:
     return parse_chat_response(parsed)
 
 
+def _parse_loopback_url(base_url: str) -> tuple[str, int]:
+    if not base_url.startswith("http://"):
+        raise BackendError("Only local http:// llama-server URLs are supported")
+    rest = base_url[len("http://") :]
+    host_port, _, _ = rest.partition("/")
+    host, _, port_text = host_port.partition(":")
+    if not host or not port_text.isdigit():
+        raise BackendError(f"Malformed backend URL: {base_url}")
+    return host, int(port_text)
+
+
+def stream_chat_completion(base_url: str, payload: dict, timeout: float):
+    """Yield raw OpenAI-style SSE event objects from a streaming request."""
+    host, port = _parse_loopback_url(base_url)
+    connection = http.client.HTTPConnection(host, port, timeout=timeout)
+    data = json.dumps({**payload, "stream": True}, ensure_ascii=False).encode("utf-8")
+    headers = {
+        "Accept": "text/event-stream",
+        "Content-Type": "application/json",
+    }
+    try:
+        connection.request("POST", "/v1/chat/completions", body=data, headers=headers)
+        response = connection.getresponse()
+        if response.status != 200:
+            raw = response.read().decode("utf-8", errors="replace")
+            detail = raw.strip() or f"HTTP {response.status}"
+            try:
+                parsed_error = json.loads(raw)
+            except ValueError:
+                parsed_error = None
+            if isinstance(parsed_error, dict):
+                error = parsed_error.get("error")
+                if isinstance(error, dict) and error.get("message"):
+                    detail = str(error["message"])
+                elif isinstance(error, str):
+                    detail = error
+            raise BackendError(f"llama-server returned HTTP {response.status}: {detail}")
+        while True:
+            raw_line = response.readline()
+            if not raw_line:
+                break
+            line = raw_line.decode("utf-8", errors="replace").strip()
+            if not line or line.startswith(":"):
+                continue
+            if line.startswith("data:"):
+                line = line[len("data:") :].strip()
+            if line == "[DONE]":
+                break
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(event, dict):
+                if "error" in event and not event.get("choices"):
+                    error = event.get("error")
+                    message = error.get("message") if isinstance(error, dict) else str(error)
+                    raise BackendError(f"Backend error: {message}")
+                yield event
+    except (OSError, http.client.HTTPException) as exc:
+        raise BackendError(f"Streaming request to llama-server failed: {exc}") from exc
+    finally:
+        connection.close()
+
+
+def accumulate_stream(events) -> ChatResult:
+    """Collect streaming delta events into a ChatResult compatible object."""
+    content_parts: list[str] = []
+    reasoning_parts: list[str] = []
+    tool_calls: dict[int, dict] = {}
+    finish_reason = None
+    usage: dict = {}
+    timings: dict = {}
+    response_id = None
+    for event in events:
+        if not isinstance(event, dict):
+            continue
+        if event.get("id") and response_id is None:
+            response_id = str(event.get("id"))
+        if isinstance(event.get("usage"), dict):
+            usage = event["usage"]
+        if isinstance(event.get("timings"), dict):
+            timings = event["timings"]
+        for choice in event.get("choices") or []:
+            if not isinstance(choice, dict):
+                continue
+            delta = choice.get("delta") or choice.get("message") or {}
+            if not isinstance(delta, dict):
+                continue
+            piece = delta.get("content")
+            if piece:
+                content_parts.append(_as_text(piece))
+            reasoning_piece = (
+                delta.get("reasoning_content")
+                if delta.get("reasoning_content") is not None
+                else delta.get("reasoning")
+            )
+            if reasoning_piece:
+                reasoning_parts.append(_as_text(reasoning_piece))
+            for raw_call in delta.get("tool_calls") or []:
+                if not isinstance(raw_call, dict):
+                    continue
+                index = int(raw_call.get("index") or 0)
+                entry = tool_calls.setdefault(
+                    index,
+                    {
+                        "id": raw_call.get("id") or f"call_stream_{index}",
+                        "type": "function",
+                        "function": {"name": "", "arguments": ""},
+                    },
+                )
+                if raw_call.get("id"):
+                    entry["id"] = raw_call["id"]
+                function = raw_call.get("function") or {}
+                if isinstance(function, dict):
+                    if function.get("name"):
+                        entry["function"]["name"] = (
+                            entry["function"]["name"] + str(function["name"])
+                            if not entry["function"]["name"].endswith(str(function["name"]))
+                            else entry["function"]["name"]
+                        )
+                    if function.get("arguments") is not None:
+                        args_piece = function["arguments"]
+                        if isinstance(args_piece, dict):
+                            args_piece = json.dumps(args_piece, ensure_ascii=False)
+                        entry["function"]["arguments"] += str(args_piece)
+            if choice.get("finish_reason"):
+                finish_reason = choice["finish_reason"]
+    message = {
+        "role": "assistant",
+        "content": "".join(content_parts),
+        "reasoning_content": "".join(reasoning_parts),
+    }
+    if tool_calls:
+        message["tool_calls"] = [tool_calls[key] for key in sorted(tool_calls)]
+    payload = {
+        "id": response_id,
+        "choices": [{"message": message, "finish_reason": finish_reason}],
+        "usage": usage,
+        "timings": timings,
+    }
+    return parse_chat_response(payload)
+
+
 def health_check(base_url: str, timeout: float = 2.0) -> bool:
     """Return True when llama-server reports healthy."""
     rest = base_url[len("http://") :] if base_url.startswith("http://") else ""
@@ -417,20 +560,37 @@ class LlamaServer:
         ctx_size: int = 4096,
         gpu_layers: int | str = "auto",
         threads: int | None = None,
+        batch_size: int | None = None,
+        ubatch_size: int | None = None,
+        cache_type_k: str | None = None,
+        cache_type_v: str | None = None,
+        mmap: bool = True,
+        mlock: bool = False,
+        flash_attn: str = "auto",
         startup_timeout: int = 300,
         log_path: Path | None = None,
         alias: str = "ojp-model",
         port: int | None = None,
         extra_args: list[str] | None = None,
         env: dict | None = None,
+        fallback_binary: Path | None = None,
     ):
         self.binary = Path(binary)
+        self.fallback_binary = Path(fallback_binary) if fallback_binary else None
+        self.fallback_used = False
         self.model_path = Path(model_path)
         self.chat_template = Path(chat_template)
         self.platform = platform or platform_key()
         self.ctx_size = int(ctx_size)
         self.gpu_layers = gpu_layers
         self.threads = threads
+        self.batch_size = batch_size
+        self.ubatch_size = ubatch_size
+        self.cache_type_k = cache_type_k
+        self.cache_type_v = cache_type_v
+        self.mmap = bool(mmap)
+        self.mlock = bool(mlock)
+        self.flash_attn = flash_attn
         self.startup_timeout = int(startup_timeout)
         self.log_path = Path(log_path) if log_path else None
         self.alias = alias
@@ -476,6 +636,20 @@ class LlamaServer:
             command.extend(["--gpu-layers", str(self.gpu_layers)])
         if self.threads is not None:
             command.extend(["--threads", str(self.threads)])
+        if self.batch_size:
+            command.extend(["--batch-size", str(self.batch_size)])
+        if self.ubatch_size:
+            command.extend(["--ubatch-size", str(self.ubatch_size)])
+        if self.cache_type_k and self.cache_type_k != "f16":
+            command.extend(["--cache-type-k", str(self.cache_type_k)])
+        if self.cache_type_v and self.cache_type_v != "f16":
+            command.extend(["--cache-type-v", str(self.cache_type_v)])
+        if not self.mmap:
+            command.append("--no-mmap")
+        if self.mlock:
+            command.append("--mlock")
+        if self.flash_attn and self.flash_attn != "auto":
+            command.extend(["--flash-attn", str(self.flash_attn)])
         command.extend(self.extra_args)
         return command
 
@@ -489,6 +663,27 @@ class LlamaServer:
         return "\n".join(text.splitlines()[-lines:])
 
     def start(self) -> "LlamaServer":
+        try:
+            return self._start_once()
+        except ServerStartupError as first_error:
+            if (
+                self.fallback_binary
+                and self.fallback_binary.resolve() != self.binary.resolve()
+                and self.gpu_layers != 0
+            ):
+                self.binary = self.fallback_binary
+                self.gpu_layers = 0
+                self.fallback_used = True
+                try:
+                    return self._start_once()
+                except ServerStartupError as second_error:
+                    raise ServerStartupError(
+                        f"GPU backend failed and CPU fallback also failed.\n"
+                        f"GPU error: {first_error}\nCPU fallback error: {second_error}"
+                    ) from second_error
+            raise
+
+    def _start_once(self) -> "LlamaServer":
         if self.process is not None:
             raise BackendError("llama-server is already running")
         if self.log_path:
@@ -531,8 +726,16 @@ class LlamaServer:
             if exit_code is not None:
                 tail = self._tail_log()
                 self.process = None
+                hint = ""
+                if exit_code in (-4, 132, 3221225501, -1073741795):
+                    hint = (
+                        "\nDiagnostic: illegal instruction (CPU lacks instructions required by "
+                        "the selected runtime variant). Install a baseline/x86-64-v2 runtime "
+                        "variant or set OJP_CPU_VARIANT to a compatible variant."
+                    )
                 raise ServerStartupError(
                     f"llama-server exited during startup with code {exit_code}."
+                    + hint
                     + (f"\nRecent log output:\n{tail}" if tail else "")
                 )
             if health_check(self.base_url, timeout=2.0):
@@ -571,6 +774,16 @@ class LlamaServer:
 
     def chat(self, payload: dict, timeout: float = 1800.0) -> ChatResult:
         return chat_completion(self.base_url, payload, timeout=timeout)
+
+    def chat_stream(self, payload: dict, timeout: float = 1800.0, on_event=None) -> ChatResult:
+        """Perform a streaming request, optionally forwarding delta events."""
+        def events():
+            for event in stream_chat_completion(self.base_url, payload, timeout=timeout):
+                if on_event is not None:
+                    on_event(event)
+                yield event
+
+        return accumulate_stream(events())
 
     def __enter__(self) -> "LlamaServer":
         return self.start()

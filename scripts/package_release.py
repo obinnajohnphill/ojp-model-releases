@@ -11,6 +11,9 @@ Creates:
 
 Runtime archives contain only runtime/<platform-key>/... and never include
 foundation weights. All zips use fixed timestamps for reproducible output.
+CPU runtime variants (baseline, x86-64-v2, x86-64-v3) and their metadata are
+preserved under runtime/<platform-key>/variants/. The public source archive is
+built from the sanitised private release tree and excludes weights and secrets.
 """
 
 from __future__ import annotations
@@ -108,8 +111,8 @@ def write_runtime_zip(runtime_dir: Path, platform_key: str, output: Path) -> dic
         for path in members:
             rel = path.relative_to(runtime_dir).as_posix()
             arcname = f"runtime/{platform_key}/{rel}"
-            mode = 0o755 if rel == exe_name else (path.stat().st_mode & 0o777) or 0o644
-            if rel == exe_name:
+            mode = 0o755 if path.name == exe_name else (path.stat().st_mode & 0o777) or 0o644
+            if path.name == exe_name:
                 mode = 0o755
             _zip_add_file(zf, arcname, path, mode)
     os.replace(temp, output)
@@ -127,6 +130,7 @@ def write_runtime_zip(runtime_dir: Path, platform_key: str, output: Path) -> dic
         "runtime_binary_bytes": validation["binary_bytes"],
         "runtime_format": validation["format"],
         "runtime_architectures": validation["architectures"],
+        "runtime_variants": validation.get("variants", {}),
         "members": [f"runtime/{platform_key}/{p.relative_to(runtime_dir).as_posix()}" for p in members],
     }
 

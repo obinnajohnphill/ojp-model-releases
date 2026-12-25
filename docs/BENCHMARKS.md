@@ -1,5 +1,27 @@
 # Benchmarks and evaluation evidence
 
+## Cross-platform CLI v0.3.2-rc1 evidence
+
+The cross-platform GGUF/llama.cpp CLI pre-release records its own repeatable
+benchmark, reliability and quantisation-provenance evidence separately from the
+preserved RC3 MLX baseline below:
+
+- `benchmarks/platform-benchmark-macos-arm64-iq2m.json` — native Apple Silicon
+  macOS arm64 (`IQ2_M`, `balanced` and `low-memory` profiles; prompt suite,
+  streaming, multi-turn, invalid-input recovery, load/unload, peak process RSS).
+- `benchmarks/platform-benchmark-macos-arm64-iq1m.json` — `IQ1_M` load/token
+  generation diagnostic; OJP structured response parsing failed and the
+  quantisation is not recommended.
+- `benchmarks/platform-benchmark-linux-x86_64-iq1m-translated.json` —
+  x86_64 Ubuntu container/Rosetta-translated evidence, explicitly **not** native
+  x86_64 hardware verification.
+- `benchmarks/quantisation_registry_audit.json` — upstream pinned size/SHA-256
+  provenance audit and local full-hash verification for downloaded weights.
+
+See [EVALUATION.md](EVALUATION.md) for the full verification matrix, hardware
+dependencies and limitations.
+
+
 This document records the evaluation evidence shipped with OJP Model v0.3.0-RC3. All results are **internal engineering evaluations with small samples**. They are published for auditability and reproducibility, not as evidence of general intelligence, comprehensive capability, safety or fitness for consequential decisions.
 
 The evidence files are in [`../benchmarks/`](../benchmarks/). Commands below assume the repository root and an activated `.venv`.

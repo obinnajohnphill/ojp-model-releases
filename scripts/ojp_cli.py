@@ -18,6 +18,7 @@ import json
 import os
 import platform as std_platform
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -26,6 +27,8 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import ojp_backend as backend  # noqa: E402
+import ojp_cpu  # noqa: E402
+import ojp_gpu  # noqa: E402
 import ojp_models as models  # noqa: E402
 import ojp_platform as plat  # noqa: E402
 from ojp_atem import parse_generation  # noqa: E402
@@ -102,10 +105,52 @@ def _effective(paths: dict[str, Path], args, *, overrides: dict | None = None) -
 def _add_config_overrides(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--model", help="Quantisation registry key (for example iq2_m)")
     parser.add_argument("--model-path", help="Path to a verified local Muse Glimmer GGUF file")
+    parser.add_argument(
+        "--profile",
+        choices=models.PROFILE_CHOICES,
+        help="Runtime memory profile: low-memory, balanced, performance or gpu",
+    )
     parser.add_argument("--ctx-size", type=int, help="Context window size (default: 8192)")
     parser.add_argument("--max-tokens", type=int, help="Maximum generated tokens per request")
+    parser.add_argument("--batch-size", help="Prompt batch size or auto")
+    parser.add_argument("--ubatch-size", help="Micro-batch size or auto")
+    parser.add_argument(
+        "--cache-type-k",
+        help="KV cache type for K (f16, q8_0, q4_0, ...)",
+    )
+    parser.add_argument(
+        "--cache-type-v",
+        help="KV cache type for V (f16, q8_0, q4_0, ...)",
+    )
     parser.add_argument("--gpu-layers", help="GPU layers: auto, cpu/0, or an integer")
+    parser.add_argument(
+        "--backend",
+        choices=models.BACKEND_CHOICES,
+        help="Inference backend: auto, cpu, cuda, vulkan, metal or rocm",
+    )
+    parser.add_argument(
+        "--cpu-variant",
+        choices=("auto",) + models.CPU_VARIANT_CHOICES,
+        help="Force a bundled CPU runtime variant",
+    )
     parser.add_argument("--threads", type=int, help="CPU threads for generation (default: automatic)")
+    parser.add_argument(
+        "--mmap",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="Use memory-mapped model loading (default: enabled)",
+    )
+    parser.add_argument(
+        "--mlock",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="Lock model in RAM with mlock (default: disabled)",
+    )
+    parser.add_argument(
+        "--flash-attn",
+        choices=models.FLASH_ATTN_CHOICES,
+        help="Flash attention mode (auto, on, off)",
+    )
     parser.add_argument("--temperature", type=float, help="Sampling temperature (default: 0.0)")
     parser.add_argument("--seed", type=int, help="Sampling seed (default: 42)")
     parser.add_argument(
@@ -138,6 +183,11 @@ def _add_runtime_options(parser: argparse.ArgumentParser) -> None:
         "--show-reasoning",
         action="store_true",
         help="Print internal reasoning to stderr",
+    )
+    parser.add_argument(
+        "--stream",
+        action="store_true",
+        help="Stream response tokens as they are generated (text output only)",
     )
     parser.add_argument("--json", action="store_true", help="Print machine-readable JSON")
 
@@ -233,14 +283,31 @@ def _make_server(
         template = backend.resolve_template_path(root, getattr(args, "chat_template", None))
     except plat.PlatformError as exc:
         raise CLIError(str(exc)) from exc
+    gpu_layers = config["gpu_layers"]
+    if config.get("backend") == "cpu" and gpu_layers == "auto":
+        gpu_layers = 0
+    fallback_binary = None
+    if config.get("backend", "auto") == "auto":
+        try:
+            fallback_binary = plat.select_cpu_fallback(binary, config=config, env=os.environ)
+        except Exception:
+            fallback_binary = None
     return backend.LlamaServer(
         binary=binary,
+        fallback_binary=fallback_binary,
         model_path=model_path,
         chat_template=template,
         platform=plat.platform_key(),
         ctx_size=config["ctx_size"],
-        gpu_layers=config["gpu_layers"],
+        gpu_layers=gpu_layers,
         threads=config["threads"],
+        batch_size=config.get("batch_size"),
+        ubatch_size=config.get("ubatch_size"),
+        cache_type_k=config.get("cache_type_k"),
+        cache_type_v=config.get("cache_type_v"),
+        mmap=config.get("mmap", True),
+        mlock=config.get("mlock", False),
+        flash_attn=config.get("flash_attn", "auto"),
         startup_timeout=config["startup_timeout"],
         log_path=paths["logs"] / "llama-server.log",
     )
@@ -285,6 +352,8 @@ def _agent_turn(
     config: dict,
     effort: str,
     tools_enabled: bool,
+    stream: bool = False,
+    on_delta=None,
 ) -> dict:
     working = [dict(message) for message in messages]
     reasoning_parts: list[str] = []
@@ -303,7 +372,20 @@ def _agent_turn(
             tools_enabled=tools_enabled,
         )
         try:
-            result = server.chat(payload, timeout=float(config["request_timeout"]))
+            if stream and hasattr(server, "chat_stream") and on_delta is not None:
+                def forward(event):
+                    for choice in event.get("choices") or []:
+                        delta = choice.get("delta") or {}
+                        if isinstance(delta, dict) and delta.get("content"):
+                            on_delta(str(delta.get("content")))
+
+                result = server.chat_stream(
+                    payload,
+                    timeout=float(config["request_timeout"]),
+                    on_event=forward,
+                )
+            else:
+                result = server.chat(payload, timeout=float(config["request_timeout"]))
         except backend.BackendError as exc:
             raise BackendCLIError(str(exc)) from exc
         rounds += 1
@@ -377,6 +459,8 @@ def _conversation_turn(
     effort: str,
     effort_source: str,
     tools_enabled: bool,
+    stream: bool = False,
+    on_delta=None,
 ) -> dict:
     """Run one conversation turn, adapting reasoning on incomplete output."""
     current = effort
@@ -394,6 +478,8 @@ def _conversation_turn(
             config=config,
             effort=current,
             tools_enabled=tools_enabled,
+            stream=stream,
+            on_delta=on_delta,
         )
         total_rounds += turn["rounds"]
         for key in total_usage:
@@ -497,6 +583,7 @@ def _run_ask(
     runtime_info = {
         "path": str(binary),
         "source": source,
+        "requested_path": str(binary),
         "version": version.get("version"),
         "build": version.get("build"),
         "commit": version.get("commit"),
@@ -514,6 +601,14 @@ def _run_ask(
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": question},
     ]
+    stream = bool(getattr(args, "stream", False)) and not bool(getattr(args, "json", False))
+    streamed = {"active": False}
+
+    def on_delta(text: str) -> None:
+        streamed["active"] = True
+        sys.stdout.write(text)
+        sys.stdout.flush()
+
     started_server = False
     try:
         server.start()
@@ -525,10 +620,19 @@ def _run_ask(
             effort=effort,
             effort_source=effort_info.get("source", "adaptive"),
             tools_enabled=bool(policy["enabled"]),
+            stream=stream,
+            on_delta=on_delta if stream else None,
         )
     finally:
         if started_server:
             server.stop()
+    runtime_info["fallback_used"] = bool(getattr(server, "fallback_used", False))
+    runtime_info["effective_path"] = str(getattr(server, "binary", binary))
+    runtime_info["effective_gpu_layers"] = getattr(server, "gpu_layers", config["gpu_layers"])
+    if streamed["active"]:
+        sys.stdout.write("\n")
+        sys.stdout.flush()
+        base["streamed"] = True
 
     if not (turn["answer"] or "").strip() and not turn["tool_executions"]:
         raise BackendCLIError(
@@ -577,7 +681,8 @@ def cmd_ask(args) -> int:
             print("--- reasoning ---", file=sys.stderr)
             print(reasoning, file=sys.stderr)
             print("--- answer ---", file=sys.stderr)
-    print(result["answer"])
+    if not result.get("streamed"):
+        print(result["answer"])
     return EXIT_OK
 
 
@@ -680,6 +785,7 @@ def cmd_chat(args) -> int:
             run_config = dict(config)
             run_config["reasoning"] = reasoning_mode
             run_config["tool_policy"] = tool_mode
+            streamed_answer = False
             fast = route_request(question) if run_config["fast_path"] else None
             if fast is not None:
                 answer = fast["answer"]
@@ -694,6 +800,14 @@ def cmd_chat(args) -> int:
                     + history
                     + [{"role": "user", "content": question}]
                 )
+                stream = bool(getattr(args, "stream", False))
+                streamed = {"active": False}
+
+                def on_delta(text: str) -> None:
+                    streamed["active"] = True
+                    sys.stdout.write(text)
+                    sys.stdout.flush()
+
                 try:
                     turn = _conversation_turn(
                         active,
@@ -702,10 +816,16 @@ def cmd_chat(args) -> int:
                         effort=reasoning_info["effort"],
                         effort_source=reasoning_info.get("source", "adaptive"),
                         tools_enabled=bool(policy["enabled"]),
+                        stream=stream,
+                        on_delta=on_delta if stream else None,
                     )
                 except KeyboardInterrupt:
                     print("\nCancelled.", file=sys.stderr)
                     continue
+                if streamed["active"]:
+                    sys.stdout.write("\n")
+                    sys.stdout.flush()
+                    streamed_answer = True
                 answer = turn["answer"]
                 reasoning = turn["reasoning"]
                 tool_executions = turn["tool_executions"]
@@ -723,8 +843,9 @@ def cmd_chat(args) -> int:
                 print("--- reasoning ---", file=sys.stderr)
                 print(reasoning, file=sys.stderr)
                 print("--- answer ---", file=sys.stderr)
-            print(answer)
-            sys.stdout.flush()
+            if not streamed_answer:
+                print(answer)
+                sys.stdout.flush()
             history.append({"role": "user", "content": question})
             history.append({"role": "assistant", "content": answer})
             if len(history) > CHAT_HISTORY_MESSAGES:
@@ -964,6 +1085,8 @@ def _runtime_report(config: dict, paths: dict[str, Path]) -> dict:
         "found": False,
         "path": None,
         "source": None,
+        "variant": None,
+        "variant_description": None,
         "version": None,
         "build": None,
         "commit": None,
@@ -985,11 +1108,29 @@ def _runtime_report(config: dict, paths: dict[str, Path]) -> dict:
     if binary is None:
         return report
     version = plat.server_version(binary)
+    variant_name = None
+    try:
+        key = plat.platform_key()
+        runtime_root = plat.runtime_root_for_binary(Path(binary))
+        if runtime_root is not None:
+            variants = ojp_cpu.runtime_variants(runtime_root, key)
+            for name, spec in variants.items():
+                if Path(spec["path"]).resolve() == Path(binary).resolve():
+                    variant_name = name
+                    break
+            if variant_name is None and len(variants) == 1:
+                variant_name = next(iter(variants))
+    except Exception:
+        variant_name = None
     report.update(
         {
             "found": True,
             "path": str(binary),
             "source": source,
+            "variant": variant_name,
+            "variant_description": (
+                ojp_cpu.variant_description(variant_name) if variant_name else None
+            ),
             "version": version.get("version"),
             "build": version.get("build"),
             "commit": version.get("commit"),
@@ -1093,6 +1234,9 @@ def cmd_doctor(args) -> int:
     else:
         add("platform", "fail", platform_info.get("platform_error", "Unsupported platform"))
 
+    cpu_info = platform_info.get("cpu") or ojp_cpu.detect_cpu_features()
+    add("cpu", "ok", ojp_cpu.describe_cpu(cpu_info))
+
     if sys.version_info >= (3, 10):
         add("python", "ok", platform_info["python"])
         if sys.version_info[:2] != (3, 12):
@@ -1113,6 +1257,18 @@ def cmd_doctor(args) -> int:
     else:
         add("config", "ok", f"{paths['config']} ({'present' if paths['config'].is_file() else 'defaults'})")
 
+    try:
+        with tempfile.TemporaryDirectory(prefix="ojp-unicode-") as temp_dir:
+            unicode_dir = Path(temp_dir) / "OJP Ünicode 模型 日本語 العربية"
+            unicode_dir.mkdir()
+            probe = unicode_dir / "path-probe.txt"
+            probe.write_text("ok", encoding="utf-8")
+            if probe.read_text(encoding="utf-8") != "ok":
+                raise OSError("Unicode path probe returned unexpected content")
+        add("filesystem-unicode", "ok", "Unicode paths, spaces and non-ASCII filenames supported")
+    except OSError as exc:
+        add("filesystem-unicode", "fail", f"Unicode path probe failed: {exc}")
+
     runtime = _runtime_report(config or {}, paths)
     if not runtime["found"]:
         add(
@@ -1124,11 +1280,15 @@ def cmd_doctor(args) -> int:
     elif not runtime["ok"]:
         add("runtime", "fail", runtime.get("error") or f"llama-server failed at {runtime['path']}")
     else:
+        variant_note = (
+            f", variant {runtime['variant']}" if runtime.get("variant") else ""
+        )
         add(
             "runtime",
             "ok",
-            f"{runtime['path']} ({runtime['source']}, version {runtime['version']}, "
-            f"build {runtime['build']}, commit {runtime['commit']})",
+            f"{runtime['path']} ({runtime['source']}{variant_note}, "
+            f"version {runtime['version']}, build {runtime['build']}, "
+            f"commit {runtime['commit']})",
         )
         if not runtime["version_matches"]:
             add(
@@ -1167,6 +1327,10 @@ def cmd_doctor(args) -> int:
                     "No cached verified checksum yet; run 'ojp-model verify' to validate SHA-256",
                 )
 
+    probe_binary = runtime.get("path") if runtime.get("ok") else None
+    gpu_info = ojp_gpu.detect_gpus(probe_binary)
+    add("gpu", "ok", ojp_gpu.gpu_summary(gpu_info))
+
     fast = _fast_path_selftest()
     add("fast-path", "ok" if fast["ok"] else "fail", f"Calculate 4 * 7 -> {fast['detail']}")
 
@@ -1174,6 +1338,8 @@ def cmd_doctor(args) -> int:
         "version": plat.OJP_VERSION,
         "tag": plat.OJP_TAG,
         "platform": platform_info,
+        "cpu": cpu_info,
+        "gpu": gpu_info,
         "paths": {key: str(value) for key, value in paths.items()},
         "config": _config_report(paths, config, config_error),
         "runtime": runtime,
@@ -1341,10 +1507,19 @@ def cmd_benchmark(args) -> int:
             "commit": version.get("commit"),
         },
         "settings": {
+            "profile": config.get("profile"),
             "ctx_size": config["ctx_size"],
             "max_tokens": config["max_tokens"],
+            "batch_size": config.get("batch_size"),
+            "ubatch_size": config.get("ubatch_size"),
+            "cache_type_k": config.get("cache_type_k"),
+            "cache_type_v": config.get("cache_type_v"),
             "gpu_layers": config["gpu_layers"],
+            "backend": config.get("backend"),
+            "cpu_variant": config.get("cpu_variant"),
             "threads": config["threads"],
+            "mmap": config.get("mmap"),
+            "mlock": config.get("mlock"),
             "temperature": config["temperature"],
             "seed": config["seed"],
             "reasoning": config["reasoning"],

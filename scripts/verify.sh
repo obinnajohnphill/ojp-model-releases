@@ -67,6 +67,8 @@ if [[ -d "$ROOT/tests" ]]; then
     tests.test_ojp_backend \
     tests.test_ojp_cli \
     tests.test_ojp_install \
+    tests.test_ojp_cpu_gpu \
+    tests.test_streaming_security \
     tests.test_package_release
 fi
 

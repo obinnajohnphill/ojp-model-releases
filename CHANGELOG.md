@@ -2,6 +2,50 @@
 
 All notable public changes to OJP Model are recorded here. Dates are UTC.
 
+## [0.3.2-rc1] — 2026-12-25 — Cross-platform hardware expansion pre-release
+
+Experimental pre-release extending the v0.3.1 cross-platform CLI. RC3 baseline
+files, v0.3.0-rc3 history and v0.3.1 release assets remain unchanged; v0.4.0
+research remains unreleased.
+
+### Added
+
+- CPU runtime variants (`baseline`, `x86-64-v2`, `x86-64-v3`) for Linux x86-64
+  with automatic CPU feature detection (`scripts/ojp_cpu.py`) and clear
+  incompatibility diagnostics; AVX/AVX-512 build profiles in
+  `scripts/build_runtime.py`; runtime variant validation in the installer.
+- Memory profiles (`low-memory`, `balanced`, `performance`, `gpu`) with
+  batch/ubatch, KV cache type, mmap/mlock and flash-attention controls.
+- Streaming SSE chat completions (`--stream`) and multi-turn/recovery checks.
+- GPU discovery and fallback hooks (`scripts/ojp_gpu.py`) using
+  `llama-server --list-devices` and vendor tools; CUDA/Vulkan build profiles
+  (not published as verified until hardware-tested).
+- Repeatable benchmark/reliability suite (`scripts/benchmark_matrix.py`),
+  quantisation audit (`scripts/audit_quantisations.py`) and local security
+  scanner (`scripts/security_scan.py`) plus internal assessment
+  (`docs/SECURITY_ASSESSMENT.md`).
+- Upstream `Q6_K` quantisation entry (pinned size/SHA-256); `Q8_0` documented
+  as not published upstream.
+- Expanded Unicode path smoke including spaces, accents, Chinese, Japanese and
+  Arabic characters and a doctor filesystem Unicode probe.
+
+### Verification evidence
+
+- Apple Silicon macOS arm64 (Apple M3 Pro, 18 GiB, Metal): full 30B `IQ2_M`
+  profiles, streaming, multi-turn, invalid-input recovery, unload and benchmark
+  evidence; `IQ1_M` model loading/token generation tested, but its structured
+  OJP-template output failed parsing (degraded quality, not recommended).
+- Linux x86-64 variants: built on Ubuntu 22.04 glibc 2.35; runtime selection,
+  doctor, Unicode filesystem and tiny-model smoke verified in x86-64 Ubuntu
+  containers under Rosetta translation. Full 30B `IQ1_M` model loading and
+  token generation were exercised under translated x86-64 Linux; structured OJP
+  output failed parsing there too, and this is not native x86-64 hardware
+  verification.
+- Windows x86-64 runtime inherited from v0.3.1 build verification; native
+  Windows 10/11 30B inference remains unverified due to unavailable hardware.
+- Native Linux/Windows 30B hardware verification, CUDA/Vulkan hardware testing,
+  16 GiB empirical validation and ARM64 builds remain explicitly pending.
+
 ## [0.3.1] — 2026-12-24
 
 Cross-platform CLI release. Promotes the verified v0.3.1-rc1 engineering

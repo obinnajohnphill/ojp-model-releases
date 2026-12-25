@@ -216,7 +216,7 @@ class GGUFAndVerification(unittest.TestCase):
                 models.verify_managed_model(path, entry)
 
     def test_registry_entries_and_selection(self):
-        self.assertEqual(len(models.MODEL_REGISTRY), 8)
+        self.assertEqual(len(models.MODEL_REGISTRY), 9)
         verified = [k for k, v in models.MODEL_REGISTRY.items() if v["verified_inference"]]
         self.assertEqual(verified, ["iq2_m"])
         for entry in models.MODEL_REGISTRY.values():

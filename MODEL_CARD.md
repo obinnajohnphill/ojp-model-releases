@@ -1,32 +1,36 @@
-# OJP Model v0.3.1 — model card
+# OJP Model v0.3.2-rc1 — model card
 
-## Cross-platform CLI release note
+## Cross-platform CLI pre-release note
 
-**Release:** OJP Model v0.3.1 — Cross-platform GGUF CLI release  
-**Tag:** `v0.3.1`  
-**Status:** Experimental public release. Not production-approved.  
+**Release:** OJP Model v0.3.2-rc1 — Cross-platform hardware expansion pre-release  
+**Tag:** `v0.3.2-rc1`  
+**Status:** Experimental public pre-release. Not production-approved.  
 **Source:** <https://github.com/obinnajohnphill/ojp-model>  
 **Releases:** <https://github.com/obinnajohnphill/ojp-model-releases>  
 **Company:** <https://ojpapps.com/>
 
-v0.3.1 promotes the verified v0.3.1-rc1 cross-platform workstream. It does not
-retrain, merge, requantise or replace any OJP weights. It adds a cross-platform
-command-line runner (macOS universal, Linux x86_64 and Windows x86_64) that runs
-standard GGUF conversions of the Muse Glimmer 1.5 30B foundation through a pinned
-llama.cpp `v1.2.0` (build `13368`, commit `7b923e60a`) runtime, reusing the RC3
-deterministic compute engine, ATEM tool protocol, adaptive reasoning and tool
-policy. Foundation GGUF weights are **not bundled**; the CLI downloads the pinned
-upstream quantisation on demand and verifies its SHA-256. Only `IQ2_M` has full
-30B inference evidence in this release, recorded on Apple Silicon macOS arm64 with
-Metal; the other pinned quantisations are untested for quality and performance.
-macOS x86_64 (`macos-15-intel`), Linux x86_64 (built on Ubuntu 22.04) and Windows
-x86_64 (`windows-latest`) are native-verified for build, tiny-model backend smoke,
-Unicode paths, CPU fallback, installation, launchers, `doctor` and clean uninstall,
-with `doctor` also verified locally on macOS arm64; full 30B inference was not run
-on hosted CI runners. Windows ARM64, Linux ARM64, CUDA and Vulkan are not built or
-verified. The MLX adapter remains the RC3 baseline; no GGUF LoRA adapter or
-MLX-to-GGUF adapter conversion is published or verified. Experimental release
-only; not production-approved.
+v0.3.2-rc1 does not retrain, merge, requantise or replace any OJP weights. It
+extends the cross-platform command-line runner (macOS universal, Linux x86_64 and
+Windows x86_64) that runs standard GGUF conversions of the Muse Glimmer 1.5 30B
+foundation through a pinned llama.cpp `v1.2.0` (build `13368`, commit
+`7b923e60a`) runtime, reusing the RC3 deterministic compute engine, ATEM tool
+protocol, adaptive reasoning and tool policy. It adds Linux CPU runtime variants
+(baseline x86-64, x86-64-v2 and x86-64-v3/AVX2), automatic CPU feature detection
+and incompatibility diagnostics, memory profiles, streaming responses,
+multi-turn/recovery checks, a benchmark suite and an internal security
+assessment. Foundation GGUF weights are **not bundled**; the CLI downloads pinned
+upstream quantisations on demand and verifies size and SHA-256. The registry
+includes nine pinned quantisations including upstream `Q6_K`; `Q8_0` is not
+published upstream. `IQ2_M` has validated full 30B inference evidence on Apple
+Silicon macOS; `IQ1_M` load/token generation was tested but failed OJP structured
+response parsing (degraded quality, not recommended); other quantisations are
+download-verification only as recorded in [docs/EVALUATION.md](docs/EVALUATION.md). Native Windows 10/11 and native Linux x86_64 30B
+hardware verification, CUDA/Vulkan hardware testing, 16 GiB 30B `IQ2_M`
+validation and ARM64 builds remain pending suitable hardware. Metal is verified
+on Apple Silicon macOS arm64; CPU inference is available on all bundled runtimes.
+The MLX adapter remains the RC3 baseline; no GGUF LoRA adapter or MLX-to-GGUF
+adapter conversion is published or verified. Experimental pre-release only; not
+production-approved.
 
 The preserved RC3 model card follows for the baseline MLX adapter and runtime; no RC3 weights, configs, benchmarks or licences were changed.
 

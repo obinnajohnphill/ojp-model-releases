@@ -11,57 +11,63 @@
 OJP Model is an experimental local AI assistant customised by OJP Applications Ltd.
 It combines an OJP-authored LoRA adapter for the Meta Muse Glimmer 1.5 30B
 foundation with a deterministic tool runtime, adaptive reasoning selection and
-British English defaults. The current public baseline is the experimental
-pre-release **OJP Model v0.3.0-RC3**.
+British English defaults. The preserved public baseline is the experimental
+**OJP Model v0.3.0-RC3**; the latest cross-platform CLI pre-release is
+**OJP Model v0.3.2-rc1**.
 
-> **Status: experimental pre-release.** RC3 is not production-approved. The
-> foundation weights are **not** included and must be obtained separately. The
-> v0.4.0 experiments are incomplete and are **not** released. No verified Ollama
-> or GGUF build is included for RC3.
+> **Status: experimental pre-release.** Not production-approved. The foundation
+> weights are **not** included and must be obtained separately. The v0.4.0
+> research programme is incomplete and is **not** released.
 
-## Cross-platform CLI release: v0.3.1
+## Cross-platform CLI pre-release: v0.3.2-rc1
 
-The experimental **OJP Model v0.3.1** release adds a cross-platform
-command-line runner backed by a pinned llama.cpp/GGUF runtime while preserving
-the RC3 baseline, adapter, fine-tuning configurations, benchmarks and licences
-unchanged. It is not production-approved and is not a desktop application.
+The experimental **OJP Model v0.3.2-rc1** pre-release extends the
+cross-platform command-line runner backed by a pinned llama.cpp/GGUF runtime
+while preserving the RC3 baseline, adapter, fine-tuning configurations,
+benchmarks and licences unchanged. It adds CPU runtime variants and feature
+detection, memory profiles, streaming output, benchmark/reliability tooling and
+an internal security assessment. It is not production-approved and is not a
+desktop application.
 
-**Release page:** <https://github.com/obinnajohnphill/ojp-model-releases/releases/tag/v0.3.1>
+**Release page:** <https://github.com/obinnajohnphill/ojp-model-releases/releases/tag/v0.3.2-rc1>
 
 | Platform | Runtime asset | Minimum requirements | Verification status |
 |---|---|---|---|
-| macOS arm64 + x86_64 | `ojp-runtime-macos-universal.zip` | macOS 12+, Universal binary, Metal on Apple Silicon; CPU or available acceleration on Intel | arm64 verified locally on Apple M3 Pro (tiny-model smoke, CLI, `doctor`, full 30B IQ2_M Metal + CPU fallback); x86_64 verified natively on GitHub `macos-15-intel` with tiny-model backend smoke, install, `doctor`, launcher and uninstall |
-| Linux x86_64 | `ojp-runtime-linux-x86_64.zip` | Ubuntu 22.04/24.04 or compatible, x86-64-v3 CPU (AVX2/FMA/F16C/BMI2) | Built natively on Ubuntu 22.04 with tiny-model runtime smoke and `doctor`; runtime smoke, CLI, install/`doctor`/uninstall verified natively on Ubuntu 24.04 |
-| Windows x86_64 | `ojp-runtime-windows-x86_64.zip` | Windows 10/11, x86-64-v3 CPU, PowerShell or CMD | Built natively on `windows-latest` with tiny-model runtime smoke, install/uninstall, `doctor` and CMD/PowerShell launcher tests |
+| macOS arm64 + x86_64 | `ojp-runtime-macos-universal.zip` | macOS 12+, Universal Mach-O, Metal on Apple Silicon; CPU or available acceleration on Intel | arm64 verified locally on Apple M3 Pro (Metal, CPU fallback, full 30B IQ2_M inference, profiles, streaming, multi-turn, recovery; IQ1_M model load/token generation tested but OJP structured response parsing failed); x86_64 universal binary inherited from the v0.3.1 build-verified runtime; native Intel 30B inference not verified |
+| Linux x86_64 | `ojp-runtime-linux-x86_64.zip` | Ubuntu 22.04/24.04 or compatible (glibc 2.35 build baseline), x86_64 CPU; bundled baseline, x86-64-v2 and x86-64-v3/AVX2 variants selected automatically | Built in Ubuntu 22.04 (glibc 2.35); variant selection/doctor/Unicode/tiny smoke verified in x86_64 containers; full 30B evidence is labelled separately from native x86_64 hardware verification in [docs/EVALUATION.md](docs/EVALUATION.md) |
+| Windows x86_64 | `ojp-runtime-windows-x86_64.zip` | Windows 10/11 x86_64, x86-64-v3 CPU, PowerShell or CMD | x86-64-v3 runtime inherited from the verified v0.3.1 build (build/tiny-model smoke/launcher checks); native Windows 30B inference not verified |
 
-The public source package (`ojp-model-v0.3.1-public.zip`), runtime archives,
+The public source package (`ojp-model-v0.3.2-rc1-public.zip`), runtime archives,
 release manifest, documentation and `SHA256SUMS` are published on the release
 page. Foundation weights are **not** bundled: `ojp-model download iq2_m`
 downloads the pinned ~9.2 GiB GGUF from the upstream quantisation repository and
-verifies its SHA-256. Only `IQ2_M` has full 30B inference evidence; higher
-quantisations are pinned for download but not inference-tested, and Linux/Windows
-CI verifies runtime transport with the pinned tiny backend smoke model rather
-than the 30B weights. Windows ARM64, Linux ARM64, CUDA and Vulkan are not built
-or verified.
+verifies its SHA-256. The registry now includes nine pinned quantisations
+(including upstream `Q6_K`); `Q8_0` is not published upstream. Only
+quantisations explicitly marked inference-verified in
+[docs/EVALUATION.md](docs/EVALUATION.md) have full 30B evidence. Windows ARM64,
+Linux ARM64, CUDA and Vulkan are not published as verified runtimes; CUDA and
+Vulkan build profiles exist in `scripts/build_runtime.py` but require GPU
+hardware/driver verification before being advertised as supported.
 
 Quick start after verifying and extracting the public package and platform
 runtime archive:
 
 ```sh
 python3.12 scripts/ojp_install.py install --runtime-archive /path/to/ojp-runtime-<platform>.zip
-export PATH="$HOME/.local/share/ojp-model/bin:$PATH"
+export PATH="$HOME/.ojp-model/bin:$PATH"
 ojp-model --version
 ojp-model download iq2_m
 ojp-model doctor
-ojp-model ask "In one sentence, what is OJP Model?"
+ojp-model ask --stream "In one sentence, what is OJP Model?"
+ojp-model ask --profile low-memory "Reply with the single word READY."
 ```
 
 See [INSTALLATION.md](INSTALLATION.md), [COMPATIBILITY.md](COMPATIBILITY.md) and
 [docs/CROSS_PLATFORM_CLI.md](docs/CROSS_PLATFORM_CLI.md) for the CLI reference,
-configuration/environment variables, Unicode-path handling, installation and
-clean uninstall, and the distinction between native-verified and untested
-platforms. The RC3 MLX baseline remains documented below; no RC3 baseline file
-was altered and v0.4.0 remains unreleased.
+CPU variant selection, profiles, GPU discovery/fallback, configuration,
+Unicode-path handling, installation and clean uninstall, and the distinction
+between native-verified and untested platforms. The RC3 MLX baseline remains
+documented below; no RC3 baseline file was altered and v0.4.0 remains unreleased.
 
 ## Download v0.3.0-RC3
 

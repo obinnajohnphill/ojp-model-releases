@@ -14,9 +14,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+import ojp_cpu
+import ojp_gpu
+
 OJP_NAME = "OJP Model"
-OJP_VERSION = "0.3.1"
-OJP_TAG = "v0.3.1"
+OJP_VERSION = "0.3.2-rc1"
+OJP_TAG = "v0.3.2-rc1"
 
 LLAMA_CPP_VERSION = "1.2.0"
 LLAMA_CPP_BUILD = "13368"
@@ -42,7 +45,7 @@ SUPPORTED_PLATFORM_KEYS = (
 
 PLATFORM_DESCRIPTIONS = {
     "macos-universal": "macOS 12+ universal (arm64 + x86_64; Metal on Apple Silicon)",
-    "linux-x86_64": "Linux x86_64 (Ubuntu 22.04+; AVX2 CPU recommended)",
+    "linux-x86_64": "Linux x86_64 (baseline x86-64 through AVX-512 variants where bundled)",
     "windows-x86_64": "Windows 10/11 x86_64",
 }
 
@@ -136,6 +139,184 @@ def runtime_candidates(
     return candidates
 
 
+def _runtime_override(config: dict, env: dict) -> str | None:
+    return env.get("OJP_CPU_VARIANT") or config.get("cpu_variant")
+
+
+def _select_binary_in_runtime_dir(
+    runtime_dir: Path,
+    key: str,
+    exe: str,
+    *,
+    config: dict,
+    env: dict,
+    features: dict | None = None,
+) -> Path:
+    """Select the best compatible binary (CPU or GPU backend) in a runtime dir."""
+    metadata = ojp_cpu.read_runtime_metadata(runtime_dir)
+    variants = ojp_cpu.runtime_variants(runtime_dir, key)
+    if not metadata:
+        # Test/legacy directories may contain only the executable and no
+        # runtime.json; retain the historical direct lookup.
+        direct = runtime_dir / exe
+        if is_executable(direct):
+            return direct
+        raise ojp_cpu.CpuSelectionError(f"Runtime executable not found: {direct}")
+    if features is None:
+        features = ojp_cpu.detect_cpu_features()
+    override = _runtime_override(config, env)
+    requested_backend = (
+        env.get("OJP_BACKEND") or config.get("backend") or "auto"
+    ).strip().lower()
+    gpu_variants = {
+        name: spec
+        for name, spec in variants.items()
+        if str(spec.get("backend") or "cpu").lower() in ("cuda", "vulkan", "metal", "rocm", "sycl")
+    }
+    cpu_variants = {
+        name: spec
+        for name, spec in variants.items()
+        if str(spec.get("backend") or "cpu").lower() in ("cpu", "metal")
+    }
+    if override:
+        _variant_name, binary, _spec = ojp_cpu.select_runtime_variant(
+            runtime_dir,
+            key,
+            override=override,
+            features=features,
+        )
+        return binary
+    if requested_backend in ("cuda", "vulkan", "rocm", "sycl"):
+        matching = {
+            name: spec
+            for name, spec in gpu_variants.items()
+            if str(spec.get("backend")).lower() == requested_backend
+        }
+        if not matching:
+            raise PlatformError(
+                f"Requested GPU backend {requested_backend!r} is not present in this "
+                f"runtime package. Available variants: {', '.join(sorted(variants))}"
+            )
+        for name, spec in sorted(matching.items()):
+            probe = ojp_gpu.probe_devices(spec["path"])
+            if probe.get("ok") and probe.get("accelerators"):
+                _variant_name, binary, _meta = ojp_cpu.select_runtime_variant(
+                    runtime_dir, key, override=name, features=features
+                )
+                return binary
+        raise PlatformError(
+            f"Requested GPU backend {requested_backend!r} did not detect an accelerator "
+            "device. Use --backend auto/cpu or check GPU drivers."
+        )
+    if requested_backend == "auto" and gpu_variants:
+        # Prefer a GPU backend variant only if llama.cpp actually reports an
+        # accelerator device for that binary. Otherwise fall back to CPU.
+        for name, spec in sorted(gpu_variants.items()):
+            probe = ojp_gpu.probe_devices(spec["path"])
+            if probe.get("ok") and probe.get("accelerators"):
+                _variant_name, binary, _meta = ojp_cpu.select_runtime_variant(
+                    runtime_dir, key, override=name, features=features
+                )
+                return binary
+    if requested_backend == "cpu" and cpu_variants:
+        # Explicit CPU selection ignores GPU variants.
+        pass
+    if platform_key_matches_metal(key, variants) and requested_backend in ("auto", "metal"):
+        name = next(iter(variants))
+        _variant_name, binary, _meta = ojp_cpu.select_runtime_variant(
+            runtime_dir, key, override=name if name == "universal" else None, features=features
+        )
+        return binary
+    _variant_name, binary, _meta = ojp_cpu.select_runtime_variant(
+        runtime_dir, key, features=features, backend="cpu" if key != "macos-universal" else None
+    )
+    return binary
+
+
+def platform_key_matches_metal(platform_key: str, variants: dict) -> bool:
+    return platform_key == "macos-universal" and any(
+        str(spec.get("backend") or "").lower() == "metal" or name == "universal"
+        for name, spec in variants.items()
+    )
+
+
+def select_runtime_binary_in_dir(
+    runtime_dir: Path,
+    key: str,
+    *,
+    config: dict | None = None,
+    env: dict | None = None,
+) -> tuple[Path, str, dict]:
+    """Public helper for doctor/tests: select variant and return metadata."""
+    config = config or {}
+    env = env if env is not None else os.environ
+    features = ojp_cpu.detect_cpu_features()
+    exe = server_executable_name("Windows" if key.startswith("windows") else "Linux" if key.startswith("linux") else "Darwin")
+    binary = _select_binary_in_runtime_dir(
+        Path(runtime_dir), key, exe, config=config, env=env, features=features
+    )
+    variants = ojp_cpu.runtime_variants(Path(runtime_dir), key)
+    variant_name = "default"
+    for name, spec in variants.items():
+        if Path(spec["path"]) == binary:
+            variant_name = name
+            break
+    return binary, variant_name, {**variants.get(variant_name, {}), "features": features}
+
+
+def runtime_root_for_binary(binary: Path | None) -> Path | None:
+    if binary is None:
+        return None
+    binary = Path(binary).resolve()
+    for parent in [binary.parent, *binary.parent.parents]:
+        if (parent / "runtime.json").is_file():
+            return parent
+    return None
+
+
+def select_cpu_fallback(
+    binary: Path | None,
+    *,
+    config: dict | None = None,
+    env: dict | None = None,
+    system: str | None = None,
+) -> Path | None:
+    """Return a CPU fallback binary when *binary* is a GPU backend variant."""
+    if binary is None:
+        return None
+    binary = Path(binary).resolve()
+    runtime_root = runtime_root_for_binary(binary)
+    if runtime_root is None:
+        return None
+    try:
+        key = platform_key(system=system)
+    except PlatformError:
+        return None
+    try:
+        variants = ojp_cpu.runtime_variants(runtime_root, key)
+    except Exception:
+        return None
+    current = None
+    for name, spec in variants.items():
+        if Path(spec["path"]).resolve() == binary:
+            current = spec
+            break
+    if current is None:
+        return None
+    if str(current.get("backend") or "cpu").lower() not in ("cuda", "vulkan", "rocm", "sycl"):
+        return None
+    features = ojp_cpu.detect_cpu_features(system=system)
+    try:
+        _name, fallback, _spec = ojp_cpu.select_runtime_variant(
+            runtime_root, key, features=features, backend="cpu"
+        )
+    except Exception:
+        return None
+    if fallback.resolve() == binary:
+        return None
+    return fallback
+
+
 def discover_server_binary(
     config: dict | None = None,
     env: dict | None = None,
@@ -160,9 +341,26 @@ def discover_server_binary(
     except PlatformError:
         key = None
     if key is not None:
+        features = ojp_cpu.detect_cpu_features(system=system)
         for path, source in runtime_candidates(key=key, root=root, home=home, system=system):
-            if is_executable(path):
-                return path, source
+            runtime_dir = path.parent
+            if not runtime_dir.is_dir():
+                continue
+            if not is_executable(path) and not (runtime_dir / "runtime.json").is_file():
+                continue
+            try:
+                selected = _select_binary_in_runtime_dir(
+                    runtime_dir,
+                    key,
+                    path.name,
+                    config=config,
+                    env=env,
+                    features=features,
+                )
+            except ojp_cpu.CpuSelectionError as exc:
+                raise PlatformError(str(exc)) from exc
+            if is_executable(selected):
+                return selected, source
 
     found = shutil.which("llama-server")
     if found:
@@ -241,6 +439,7 @@ def server_version(binary: Path, timeout: float = 20.0) -> dict:
 def platform_report(system: str | None = None, machine: str | None = None) -> dict:
     system_name = system if system is not None else platform.system()
     raw_machine = machine if machine is not None else platform.machine()
+    cpu = ojp_cpu.detect_cpu_features(system=system_name, machine=raw_machine)
     report = {
         "system": system_name,
         "machine": raw_machine,
@@ -248,6 +447,7 @@ def platform_report(system: str | None = None, machine: str | None = None) -> di
         "platform": platform.platform(),
         "python": platform.python_version(),
         "python_executable": sys.executable,
+        "cpu": cpu,
     }
     try:
         report["platform_key"] = platform_key(system=system_name, machine=raw_machine)

@@ -1,0 +1,442 @@
+{
+  "cpu_features": {
+    "architecture": "arm64",
+    "feature_map": {
+      "arm64": true
+    },
+    "features": [
+      "arm64"
+    ],
+    "machine": "arm64",
+    "source": "architecture",
+    "system": "Darwin"
+  },
+  "gpu": {
+    "backends": [
+      "metal"
+    ],
+    "has_accelerator": true,
+    "host_tools": {
+      "backends": [],
+      "gpus": [],
+      "ok": true
+    },
+    "probe": {
+      "accelerators": [
+        {
+          "accelerator": true,
+          "backend": "metal",
+          "free_mib": 13639,
+          "id": "MTL0",
+          "name": "Apple M3 Pro",
+          "total_mib": 13639
+        }
+      ],
+      "backends": [
+        "blas",
+        "metal"
+      ],
+      "binary": "llama-server",
+      "devices": [
+        {
+          "accelerator": true,
+          "backend": "metal",
+          "free_mib": 13639,
+          "id": "MTL0",
+          "name": "Apple M3 Pro",
+          "total_mib": 13639
+        },
+        {
+          "accelerator": false,
+          "backend": "blas",
+          "free_mib": 0,
+          "id": "BLAS",
+          "name": "Accelerate",
+          "total_mib": 0
+        }
+      ],
+      "error": null,
+      "ok": true,
+      "raw": "Available devices:\n  MTL0: Apple M3 Pro (13639 MiB, 13639 MiB free)\n  BLAS: Accelerate (0 MiB, 0 MiB free)"
+    }
+  },
+  "host": {
+    "cpu_model": "Apple M3 Pro",
+    "machine": "arm64",
+    "memory_bytes": 19327352832,
+    "memory_gib": 18.0,
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "system": "Darwin",
+    "virtualization_note": "macOS arm64 (native Apple Silicon)"
+  },
+  "model": {
+    "key": "iq2_m",
+    "path": "Muse-Glimmer-1.5-30B.i1-IQ2_M.gguf",
+    "quant": "IQ2_M",
+    "sha256": "3fe4635089eecfee05275f76d68f40507c670dfbc8fe1979a29c257e18b505bc",
+    "size": 9845178944
+  },
+  "notes": [
+    "Native Apple Silicon macOS arm64 local engineering observation; single-host sample, not an independent benchmark or performance guarantee.",
+    "Prompt quality checks are rule-based smoke checks on small prompts; reasoning prompt returned incorrect bat-and-ball answer (£0.10 / 10p) and is recorded as check_passed=false.",
+    "Peak RSS sampled from the llama-server process via ps; Metal/unified-memory allocations may not be fully represented consistently between profiles.",
+    "Profile load timings vary with host cache/load state."
+  ],
+  "runs": [
+    {
+      "config": {
+        "backend": "auto",
+        "batch_size": null,
+        "cache_type_k": "f16",
+        "cache_type_v": "f16",
+        "cpu_variant": null,
+        "ctx_size": 8192,
+        "flash_attn": "auto",
+        "gpu_layers": "auto",
+        "max_tokens": 160,
+        "mlock": false,
+        "mmap": true,
+        "threads": null,
+        "ubatch_size": null
+      },
+      "invalid_input_recovery": {
+        "error": "llama-server returned HTTP 400: Expected 'messages' to be an array",
+        "healthy_after": true,
+        "invalid_request_rejected": true,
+        "recovered_answer": "READY",
+        "recovered_ok": true
+      },
+      "load_seconds": 20.685,
+      "multi_turn": {
+        "check_passed": true,
+        "turn1_answer": "OK",
+        "turn2_answer": "HORIZON",
+        "turn2_elapsed_seconds": 3.296,
+        "turn2_prompt_tokens": 642
+      },
+      "peak_rss": {
+        "peak_rss_mib": 382.4,
+        "samples": 201
+      },
+      "profile": "balanced",
+      "prompts": {
+        "coding": {
+          "answer": "def add(a, b):\n    return a + b",
+          "check_passed": true,
+          "completion_tokens": 40,
+          "elapsed_seconds": 4.904,
+          "finish_reason": "stop",
+          "generation_per_second": 9.47,
+          "prompt": "Write a Python function add(a, b) that returns the sum of two integers. Return only the code.",
+          "prompt_per_second": 38.92,
+          "prompt_tokens": 628,
+          "timings": {
+            "cache_n": 599,
+            "predicted_ms": 4120.408,
+            "predicted_n": 40,
+            "predicted_per_second": 9.465082098665956,
+            "predicted_per_token_ms": 105.65148717948719,
+            "prompt_ms": 745.079,
+            "prompt_n": 29,
+            "prompt_per_second": 38.922047192311155,
+            "prompt_per_token_ms": 25.692379310344826
+          },
+          "usage": {
+            "completion_tokens": 40,
+            "prompt_tokens": 628,
+            "prompt_tokens_details": {
+              "cached_tokens": 599
+            },
+            "total_tokens": 668
+          }
+        },
+        "instruction_following": {
+          "answer": "READY",
+          "check_passed": true,
+          "completion_tokens": 20,
+          "elapsed_seconds": 2.626,
+          "finish_reason": "stop",
+          "generation_per_second": 9.41,
+          "prompt": "Reply with exactly the uppercase word READY and nothing else.",
+          "prompt_per_second": 32.95,
+          "prompt_tokens": 618,
+          "timings": {
+            "cache_n": 599,
+            "predicted_ms": 2018.611,
+            "predicted_n": 20,
+            "predicted_per_second": 9.412412792757,
+            "predicted_per_token_ms": 106.24268421052632,
+            "prompt_ms": 576.575,
+            "prompt_n": 19,
+            "prompt_per_second": 32.95321510644755,
+            "prompt_per_token_ms": 30.34605263157895
+          },
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 618,
+            "prompt_tokens_details": {
+              "cached_tokens": 599
+            },
+            "total_tokens": 638
+          }
+        },
+        "reasoning": {
+          "answer": "£0.10",
+          "check_passed": false,
+          "completion_tokens": 112,
+          "elapsed_seconds": 20.909,
+          "finish_reason": "stop",
+          "generation_per_second": 9.36,
+          "prompt": "A bat and ball cost £1.10 in total. The bat costs £1.00 more than the ball. How much does the ball cost? Reply with the amount only.",
+          "prompt_per_second": 71.58,
+          "prompt_tokens": 643,
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 11856.063,
+            "predicted_n": 112,
+            "predicted_per_second": 9.362298429082234,
+            "predicted_per_token_ms": 106.81137837837838,
+            "prompt_ms": 8982.932,
+            "prompt_n": 643,
+            "prompt_per_second": 71.58019230246872,
+            "prompt_per_token_ms": 13.970345256609644
+          },
+          "usage": {
+            "completion_tokens": 112,
+            "prompt_tokens": 643,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 755
+          }
+        },
+        "summarisation": {
+          "answer": "Verified software builds pin dependencies and check hashes before release.",
+          "check_passed": true,
+          "completion_tokens": 99,
+          "elapsed_seconds": 11.15,
+          "finish_reason": "stop",
+          "generation_per_second": 9.41,
+          "prompt": "Summarise in one sentence: Verified software builds pin dependencies and check hashes before release.",
+          "prompt_per_second": 34.66,
+          "prompt_tokens": 624,
+          "timings": {
+            "cache_n": 599,
+            "predicted_ms": 10411.272,
+            "predicted_n": 99,
+            "predicted_per_second": 9.412874814912145,
+            "predicted_per_token_ms": 106.23746938775511,
+            "prompt_ms": 721.365,
+            "prompt_n": 25,
+            "prompt_per_second": 34.65651923783383,
+            "prompt_per_token_ms": 28.8546
+          },
+          "usage": {
+            "completion_tokens": 99,
+            "prompt_tokens": 624,
+            "prompt_tokens_details": {
+              "cached_tokens": 599
+            },
+            "total_tokens": 723
+          }
+        }
+      },
+      "run": 1,
+      "stability": {
+        "errors": [],
+        "server_stopped": true
+      },
+      "streaming": {
+        "answer": "Local inference runs models directly on your device. It avoids sending data to external servers. This improves privacy, speed, and reliability.",
+        "chunks": 26,
+        "elapsed_seconds": 5.227,
+        "finish_reason": "stop",
+        "ok": true,
+        "time_to_first_token_seconds": 2.44
+      },
+      "unload_seconds": 0.147
+    },
+    {
+      "config": {
+        "backend": "auto",
+        "batch_size": 256,
+        "cache_type_k": "q4_0",
+        "cache_type_v": "q4_0",
+        "cpu_variant": null,
+        "ctx_size": 2048,
+        "flash_attn": "auto",
+        "gpu_layers": "auto",
+        "max_tokens": 160,
+        "mlock": false,
+        "mmap": true,
+        "threads": null,
+        "ubatch_size": 128
+      },
+      "invalid_input_recovery": {
+        "error": "llama-server returned HTTP 400: Expected 'messages' to be an array",
+        "healthy_after": true,
+        "invalid_request_rejected": true,
+        "recovered_answer": "READY",
+        "recovered_ok": true
+      },
+      "load_seconds": 2.642,
+      "multi_turn": {
+        "check_passed": true,
+        "turn1_answer": "OK",
+        "turn2_answer": "HORIZON",
+        "turn2_elapsed_seconds": 3.34,
+        "turn2_prompt_tokens": 642
+      },
+      "peak_rss": {
+        "peak_rss_mib": 8977.5,
+        "samples": 200
+      },
+      "profile": "low-memory",
+      "prompts": {
+        "coding": {
+          "answer": "def add(a, b):\n    return a + b",
+          "check_passed": true,
+          "completion_tokens": 39,
+          "elapsed_seconds": 4.835,
+          "finish_reason": "stop",
+          "generation_per_second": 9.36,
+          "prompt": "Write a Python function add(a, b) that returns the sum of two integers. Return only the code.",
+          "prompt_per_second": 39.13,
+          "prompt_tokens": 628,
+          "timings": {
+            "cache_n": 599,
+            "predicted_ms": 4061.903,
+            "predicted_n": 39,
+            "predicted_per_second": 9.35522093954484,
+            "predicted_per_token_ms": 106.89218421052631,
+            "prompt_ms": 741.186,
+            "prompt_n": 29,
+            "prompt_per_second": 39.126481072227485,
+            "prompt_per_token_ms": 25.558137931034484
+          },
+          "usage": {
+            "completion_tokens": 39,
+            "prompt_tokens": 628,
+            "prompt_tokens_details": {
+              "cached_tokens": 599
+            },
+            "total_tokens": 667
+          }
+        },
+        "instruction_following": {
+          "answer": "READY",
+          "check_passed": true,
+          "completion_tokens": 20,
+          "elapsed_seconds": 2.633,
+          "finish_reason": "stop",
+          "generation_per_second": 9.26,
+          "prompt": "Reply with exactly the uppercase word READY and nothing else.",
+          "prompt_per_second": 34.97,
+          "prompt_tokens": 618,
+          "timings": {
+            "cache_n": 599,
+            "predicted_ms": 2051.017,
+            "predicted_n": 20,
+            "predicted_per_second": 9.263696985446733,
+            "predicted_per_token_ms": 107.94826315789473,
+            "prompt_ms": 543.395,
+            "prompt_n": 19,
+            "prompt_per_second": 34.965356692645315,
+            "prompt_per_token_ms": 28.599736842105262
+          },
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 618,
+            "prompt_tokens_details": {
+              "cached_tokens": 599
+            },
+            "total_tokens": 638
+          }
+        },
+        "reasoning": {
+          "answer": "10p",
+          "check_passed": false,
+          "completion_tokens": 106,
+          "elapsed_seconds": 20.13,
+          "finish_reason": "stop",
+          "generation_per_second": 9.32,
+          "prompt": "A bat and ball cost £1.10 in total. The bat costs £1.00 more than the ball. How much does the ball cost? Reply with the amount only.",
+          "prompt_per_second": 72.77,
+          "prompt_tokens": 643,
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 11267.851,
+            "predicted_n": 106,
+            "predicted_per_second": 9.318547076989214,
+            "predicted_per_token_ms": 107.31286666666668,
+            "prompt_ms": 8836.307,
+            "prompt_n": 643,
+            "prompt_per_second": 72.7679561156035,
+            "prompt_per_token_ms": 13.742312597200623
+          },
+          "usage": {
+            "completion_tokens": 106,
+            "prompt_tokens": 643,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 749
+          }
+        },
+        "summarisation": {
+          "answer": "Verified software builds pin dependencies and check hashes before release.",
+          "check_passed": true,
+          "completion_tokens": 100,
+          "elapsed_seconds": 11.388,
+          "finish_reason": "stop",
+          "generation_per_second": 9.31,
+          "prompt": "Summarise in one sentence: Verified software builds pin dependencies and check hashes before release.",
+          "prompt_per_second": 34.37,
+          "prompt_tokens": 624,
+          "timings": {
+            "cache_n": 599,
+            "predicted_ms": 10632.62,
+            "predicted_n": 100,
+            "predicted_per_second": 9.310969450615183,
+            "predicted_per_token_ms": 107.40020202020203,
+            "prompt_ms": 727.44,
+            "prompt_n": 25,
+            "prompt_per_second": 34.36709556801935,
+            "prompt_per_token_ms": 29.097600000000003
+          },
+          "usage": {
+            "completion_tokens": 100,
+            "prompt_tokens": 624,
+            "prompt_tokens_details": {
+              "cached_tokens": 599
+            },
+            "total_tokens": 724
+          }
+        }
+      },
+      "run": 1,
+      "stability": {
+        "errors": [],
+        "server_stopped": true
+      },
+      "streaming": {
+        "answer": "Local inference runs models directly on your device. It avoids sending data to a remote server. This can improve privacy and reduce latency.",
+        "chunks": 26,
+        "elapsed_seconds": 5.341,
+        "finish_reason": "stop",
+        "ok": true,
+        "time_to_first_token_seconds": 2.525
+      },
+      "unload_seconds": 0.262
+    }
+  ],
+  "runtime": {
+    "binary": "llama-server",
+    "build": "13368",
+    "commit": "7b923e60a",
+    "version": "1.2.0"
+  },
+  "schema": 1,
+  "timestamp_utc": "2026-12-25T01:10:48Z",
+  "version": "0.3.2-rc1"
+}

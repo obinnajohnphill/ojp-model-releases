@@ -1,7 +1,55 @@
-## Cross-platform CLI architecture (v0.3.1)
+## Cross-platform CLI architecture (v0.3.2-rc1)
 
-v0.3.1 adds a cross-platform CLI layer without modifying the RC3 MLX runtime
-or deterministic baseline modules:
+v0.3.2-rc1 extends the cross-platform CLI layer without modifying the RC3 MLX
+runtime or deterministic baseline modules. It adds CPU runtime variants and CPU
+feature selection, GPU backend discovery/fallback hooks, memory profiles,
+streaming transport, a benchmark/reliability suite and security regression
+coverage:
+
+```text
+user prompt / config / OJP_* environment
+  -> ojp_cli.py (argument parsing, profile/config, reasoning/tool policy, streaming/JSON output)
+    -> ojp_cpu.py CPU feature detection + runtime variant selection (baseline -> avx512)
+    -> ojp_gpu.py --list-devices / vendor GPU discovery + CPU fallback
+    -> ojp_compute.py deterministic fast path (when eligible)
+    -> ojp_backend.py LlamaServer lifecycle + loopback /v1/chat/completions or SSE stream
+       -> selected runtime variant (pinned llama.cpp v1.2.0 build 13368)
+          -> GGUF quantisation (muse-glimmer architecture, download-verified)
+          -> OJP chat template via --jinja --chat-template-file
+          -> reasoning/chat/tool rounds; usage/timings/peak-memory capture
+    -> ojp_atem.py + ojp_tool_registry.py validated deterministic tool execution
+    -> ojp_reasoning.py adaptive escalation / retry policy
+```
+
+Runtime metadata (`runtime.json`) records a map of variants with binary path,
+format, architecture, required CPU features and backend (`cpu`, `metal`, `cuda`,
+`vulkan`, `rocm`, `sycl`). The installer validates every bundled variant and
+records it in `install.json`. At launch `ojp_platform.py` selects the highest
+compatible x86-64 variant (or the macOS universal binary), prefers a GPU backend
+variant only when `llama-server --list-devices` actually reports an accelerator,
+and falls back to a compatible CPU variant when GPU startup fails. Unsupported
+CPU requirements fail before execution with a diagnostic instead of causing an
+illegal-instruction crash.
+
+Memory profiles are additive defaults (explicit config/env/CLI values win):
+`low-memory` (2048 context, small batches, q4_0 K/V cache), `balanced` (8192
+context, f16 K/V), `performance` (16384 context, larger batches) and `gpu`
+(offload-oriented defaults). `--profile`, `OJP_PROFILE`, `--batch-size`,
+`--ubatch-size`, `--cache-type-k/v`, `--mmap/--no-mmap`, `--mlock`,
+`--flash-attn`, `--backend` and `OJP_CPU_VARIANT` are supported.
+
+`scripts/build_runtime.py` supports `--cpu-variant` (`baseline`, `x86-64-v2`,
+`avx`, `x86-64-v3`, `avx512`; `universal` on macOS), `--variant-name` to add
+variants to an existing runtime, and `--backend` (`cpu`, `metal`, `cuda`,
+`vulkan`). `scripts/assemble_runtime_variants.py` registers previously built
+binaries (for example the verified v0.3.1 x86-64-v3 binary) alongside newly
+built baseline/v2 variants. `scripts/benchmark_matrix.py` runs the actual 30B
+GGUF through multi-turn, streaming, invalid-input recovery and prompt-category
+checks with host/GPU/load/time-to-first-token/RSS telemetry. This is internal
+engineering infrastructure; GPU and native Windows/Linux 30B verification
+remain hardware-dependent as recorded in `COMPATIBILITY.md`.
+
+The v0.3.1 baseline architecture remains as follows:
 
 ```text
 user prompt / config / OJP_* environment

@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "release": "0.3.2-rc1",
+  "platform_key": "linux-x86_64",
+  "verification_level": "container/emulated userspace (x86_64 Linux under Rosetta translation on Apple Silicon; NOT native x86_64 hardware)",
+  "environment": {
+    "host_machine": "Apple M3 Pro arm64, 18 GiB unified memory, macOS 27.2.1",
+    "guest": "OrbStack Ubuntu 22.04 x86_64 VM, glibc 2.35, Python 3.10.12",
+    "guest_memory_total_gib": 8.8,
+    "guest_cpu_vendor": "VirtualApple",
+    "guest_cpu_flags_reported": ["f16c", "fma", "popcnt", "sse4_1", "sse4_2", "ssse3"],
+    "translation_note": "Rosetta-translated x86_64 userspace; not native x86_64 hardware and not counted as native Linux verification"
+  },
+  "runtime": {
+    "version": "1.2.0",
+    "build": "13368",
+    "commit": "7b923e60a",
+    "selected_variant": "x86-64-v2",
+    "selection_reason": "automatic CPU feature detection chose x86-64-v2; x86-64-v3 requires AVX/AVX2/FMA/F16C/BMI2 and was not reported as available by guest CPU flags",
+    "runtime_sha256": "1261950d2f135a31f8cd306ae0ef06cbde70566a987d37ee04b09315465891a0"
+  },
+  "model": {
+    "key": "iq1_m",
+    "quant": "IQ1_M",
+    "filename": "Muse-Glimmer-1.5-30B.i1-IQ1_M.gguf",
+    "size": 7062222144,
+    "sha256": "ac66b502395919ac248ac75fa1a29fff153e2e4b7caf9d452dfb408023bbdce5",
+    "architecture": "muse-glimmer",
+    "sha256_verified": true
+  },
+  "config": {
+    "profile": "low-memory",
+    "ctx_size": 2048,
+    "batch_size": 256,
+    "ubatch_size": 128,
+    "cache_type_k": "q4_0",
+    "cache_type_v": "q4_0",
+    "threads": 4,
+    "mmap": true,
+    "mlock": false,
+    "reasoning": "low"
+  },
+  "results": {
+    "model_load_and_prompt_generation_with_ojp_template": {
+      "prompt_tokens": 191,
+      "completion_tokens": 32,
+      "prompt_seconds": 460.344,
+      "generation_seconds": 92.359,
+      "total_seconds": 552.703,
+      "prompt_per_second": 0.41,
+      "generation_per_second": 0.34,
+      "model_load_seconds": 14.459,
+      "model_generation_completed": true,
+      "final_answer": null,
+      "error": "Backend error: The model produced output that does not match the expected peg-native format",
+      "log_note": "llama-server log: unparsed peg-native output: to=self ... (short system prompt and IQ1_M did not follow the OJP/Harmony structured response protocol); actual prompt evaluation and token generation occurred"
+    },
+    "streaming_smoke_with_simple_chat_template": {
+      "chat_template": "configs/backend-smoke-chat-template.jinja",
+      "prompt_tokens": 26,
+      "completion_tokens": 24,
+      "prompt_seconds": 63.623,
+      "generation_seconds": 59.682,
+      "total_inference_seconds": 123.305,
+      "wall_seconds_including_load": 139,
+      "prompt_per_second": 0.41,
+      "generation_per_second": 0.39,
+      "model_load_seconds": 14.119,
+      "stream": true,
+      "output": "1. Hmm, let's see: the user wants a \"ready\" text. That's a bit of a \"ready",
+      "finish_reason": "length",
+      "result_note": "Streaming token generation completed and CLI shut down cleanly; output was reasoning-like and truncated at 24 tokens, so exact instruction-following was not achieved in this slow translated run"
+    }
+  },
+  "additional_checks": {
+    "doctor_auto_variant_selection": "passed (selected variants/x86-64-v2/llama-server; CPU features, Unicode filesystem probe and model metadata ok)",
+    "unicode_filesystem_probe": "passed",
+    "tiny_model_smoke_v2": "passed (binary-architecture, version, pinned-version, tiny-model, unicode-paths-prepared, chat-completion, cpu-fallback)",
+    "ubuntu_22_04_and_24_04_runtime_version": "passed for baseline, x86-64-v2 and x86-64-v3 binaries",
+    "unload_and_termination": "passed (CLI stopped llama-server cleanly after request; no lingering process)",
+    "multi_turn_and_representative_prompt_suite": "not run on Linux due translated performance (~0.4 prompt tok/s, ~0.4 generation tok/s); requires native x86_64 hardware"
+  },
+  "native_hardware_dependency": {
+    "required_for_native_linux_30b": "Native x86_64 Linux machine (Ubuntu 22.04/24.04 or compatible) with at least 18 GiB RAM for IQ2_M (16 GiB IQ2_M unverified), x86-64-v3 CPU or baseline/v2 variant; run scripts/benchmark_matrix.py with the published Linux runtime and model.",
+    "required_for_native_windows_30b": "Native Windows 10/11 x86_64 machine with Windows runtime, x86-64-v3 CPU and sufficient RAM (18 GiB recommended for IQ2_M); run scripts/benchmark_matrix.py and launcher/doctor checks."
+  }
+}

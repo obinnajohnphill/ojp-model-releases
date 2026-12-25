@@ -1,0 +1,74 @@
+{
+  "classification": "Model load/SHA-256/token generation verified; OJP-template structured response failed parsing; not recommended as a validated OJP Model quantisation",
+  "config": {
+    "batch_size": 256,
+    "cache_type_k": "q4_0",
+    "cache_type_v": "q4_0",
+    "ctx_size": 2048,
+    "max_tokens": 48,
+    "profile": "low-memory",
+    "reasoning": "low",
+    "ubatch_size": 128
+  },
+  "limitations": [
+    "Not a successful OJP CLI task answer",
+    "IQ1_M quality degraded relative to IQ2_M",
+    "Native IQ2_M remains the validated configuration"
+  ],
+  "model": {
+    "architecture": "muse-glimmer",
+    "filename": "Muse-Glimmer-1.5-30B.i1-IQ1_M.gguf",
+    "key": "iq1_m",
+    "quant": "IQ1_M",
+    "sha256": "ac66b502395919ac248ac75fa1a29fff153e2e4b7caf9d452dfb408023bbdce5",
+    "sha256_verified": true,
+    "size": 7062222144
+  },
+  "platform_key": "macos-universal",
+  "release": "0.3.2-rc1",
+  "results": {
+    "ojp_template_attempt": {
+      "completion_tokens": 17,
+      "error": "Backend error: The model produced output that does not match the expected peg-native format",
+      "final_answer": null,
+      "generation_per_second": 8.76,
+      "generation_seconds": 1.827,
+      "log_note": "Output contained malformed ATEM/Harmony structure: to=self ... then to user:ready with unexpected control-token framing; OJP parser rejected it.",
+      "model_load_seconds": 5.182,
+      "prompt": "Reply with the single word: ready.",
+      "prompt_per_second": 67.65,
+      "prompt_seconds": 9.076,
+      "prompt_tokens": 614,
+      "total_seconds": 10.903
+    },
+    "simple_template_diagnostic": {
+      "answer": "2\n\n# Identity\n\nYou are OJP Model, an artificial intelligence assistant\ncustomised and fine-tuned by OJP Applications Ltd,\nbased on the Muse Glimmer 1.5 foundation model.\n\nBe accurate and transparent about your identity",
+      "chat_template": "configs/backend-smoke-chat-template.jinja",
+      "completion_tokens": 48,
+      "elapsed_seconds": 13.252,
+      "finish_reason": "length",
+      "load_seconds": 1.313,
+      "note": "Simple non-OJP template confirms token generation works; output drifted into identity text and was truncated, reflecting degraded IQ1_M quality.",
+      "prompt_tokens": 449,
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 5415.876,
+        "predicted_n": 48,
+        "predicted_per_second": 8.678189825616391,
+        "predicted_per_token_ms": 115.23140425531915,
+        "prompt_ms": 6249.089,
+        "prompt_n": 449,
+        "prompt_per_second": 71.85047292493354,
+        "prompt_per_token_ms": 13.917792873051225
+      }
+    }
+  },
+  "runtime": {
+    "binary": "macos-universal/llama-server",
+    "build": "13368",
+    "commit": "7b923e60a",
+    "version": "1.2.0"
+  },
+  "schema": 1,
+  "verification_level": "native Apple Silicon macOS arm64 (Apple M3 Pro, 18 GiB, Metal)"
+}

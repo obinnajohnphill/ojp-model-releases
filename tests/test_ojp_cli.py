@@ -125,11 +125,11 @@ class BasicCommands(CLITestCase):
     def test_version_models_and_config(self):
         rc, out, err = self.run_cli(["--version"])
         self.assertEqual(rc, 0)
-        self.assertIn("OJP Model 0.3.1", out + err)
+        self.assertIn(f"OJP Model {plat.OJP_VERSION}", out + err)
 
         rc, payload, err = self.run_json(["models", "--json"])
         self.assertEqual(rc, 0, err)
-        self.assertEqual(len(payload["models"]), 8)
+        self.assertEqual(len(payload["models"]), 9)
         default = [row for row in payload["models"] if row["default"]]
         self.assertEqual(len(default), 1)
         self.assertEqual(default[0]["key"], "iq2_m")

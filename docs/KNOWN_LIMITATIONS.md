@@ -1,35 +1,58 @@
 # Known limitations and open risks
 
-## v0.3.1 cross-platform CLI limitations
+## v0.3.2-rc1 cross-platform CLI limitations
 
-- **Limited 30B platform coverage:** Full 30B `IQ2_M` inference was executed only
-  locally on Apple Silicon macOS arm64. macOS x86_64, Linux x86_64 and Windows
-  x86_64 are native-verified for build, tiny-model backend transport (Unicode
-  paths + CPU fallback), installer, launchers, `doctor` and clean uninstall; they
-  were not benchmarked with the 30B model because GitHub-hosted runners lack
-  memory and disk.
-- **CPU ISA floor:** Linux and Windows x86_64 runtimes require an x86-64-v3 CPU
-  (AVX2/FMA/F16C/BMI2). Older x86_64 CPUs are unsupported by the shipped builds.
-- **Acceleration scope:** Metal is enabled in the macOS universal build and works
-  on Apple Silicon; Intel macOS uses CPU. CUDA and Vulkan are disabled in shipped
-  runtimes. Optional GPU acceleration beyond Metal is untested.
-- **Quantisation evidence:** Only `IQ2_M` has full 30B inference evidence. Other
-  registry quantisations are pinned for download/verification but untested for
-  quality, speed and memory. No requantisation of local weights was performed.
+- **Native platform coverage is hardware-dependent:** Full 30B `IQ2_M`
+  inference and benchmark evidence is recorded on Apple Silicon macOS arm64.
+  Linux x86_64 CPU variants were built on Ubuntu 22.04 glibc 2.35 and exercised
+  in x86-64 Ubuntu containers under Rosetta translation on Apple Silicon; that is
+  translated userspace verification, **not** native x86_64 Linux hardware
+  verification. Native Linux x86_64 and Windows 10/11 30B hardware verification
+  remains pending suitable machines; the exact reproducible commands are in
+  `docs/EVALUATION.md`.
+- **Windows runtime variants:** The inherited Windows x86-64 runtime is
+  x86-64-v3 (AVX2/FMA/F16C/BMI2) only. Baseline/v2 Windows variants and native
+  Windows 30B verification were not completed; Windows 10 and Windows 11 were
+  not separately tested on this cycle.
+- **CPU variants:** Linux packages include baseline (SSE2), x86-64-v2
+  (SSSE3/SSE4.1/SSE4.2/POPCNT) and x86-64-v3 (AVX2/FMA/F16C/BMI2) variants with
+  automatic feature detection and clear incompatibility refusal. AVX-only and
+  AVX-512 binaries are supported by the build script but are not published as
+  verified without hardware execution evidence. ARM64 (Windows/Linux) is not
+  built and x86 emulation is not presented as native ARM64 support.
+- **GPU acceleration:** Metal is verified on Apple Silicon. CUDA/Vulkan/ROCm/SYCL
+  build flags and detection hooks exist, but no GPU runtime is advertised as
+  verified because no compatible GPU hardware/driver was available for actual
+  30B inference testing. CPU-only distributions remain functional without
+  GPU-specific dependencies; automatic fallback is implemented when a GPU
+  backend is absent or fails.
+- **Quantisation evidence:** `IQ2_M` has full validated 30B OJP-template
+  inference evidence. `IQ1_M` was downloaded, SHA-256 verified, loaded and
+  generated tokens on Apple Silicon macOS and translated x86-64 Linux, but its
+  degraded output failed the OJP structured-response parser in tested prompts;
+  it is not recommended as a validated OJP Model quantisation. The other pinned
+  registry entries (`IQ2_XS`, `IQ2_S`, `IQ3_M`, `Q3_K_M`, `Q4_K_M`, `Q5_K_M`,
+  `Q6_K`) are size/SHA-256 download-verifiable only. `Q8_0` is not published in
+  the pinned upstream repository. No re-quantisation or up-quantisation was
+  performed.
+- **Memory:** `IQ2_M` is ~9.2 GiB on disk; 18 GiB unified memory is verified on
+  Apple Silicon and 16 GiB is **not** empirically verified. Use low-memory
+  profiles where appropriate and validate on actual hardware; do not assume the
+  30B model supports 8 GiB or 16 GiB systems.
+- **Profiles:** Profiles are runtime defaults (context, batch/ubatch, KV cache
+  type, mmap/mlock/flash-attention); they do not change model weights. Peak RSS
+  measurement uses OS process RSS sampling and may not fully represent unified
+  GPU allocations on every backend.
 - **No GGUF adapter:** The RC3 MLX-LM adapter is preserved, but no GGUF LoRA
   adapter is published; MLX-to-GGUF LoRA conversion was not verified against MLX.
-- **Windows 10 and ARM:** `windows-latest` CI does not separately prove Windows 10
-  behaviour, and Windows ARM64/Linux ARM64 are not built or verified.
-- **Memory:** `IQ2_M` is ~9.2 GiB on disk; 18 GiB RAM/unified memory is recommended
-  and 16 GiB is not verified. Host load and memory pressure materially affect
-  latency; numbers in this release are single-host samples, not guarantees.
-- **CLI scope:** CLI is a local loopback runner only, no desktop app, no
-  production server, no authentication boundary, and heuristic reasoning/tool
-  policies remain as in RC3. Outputs can be inaccurate or unsafe.
-- **Unicode bridge:** Windows uses ASCII bridging for `llama-server` arguments;
-  unusual filesystems without 8.3 names, hardlinks, junctions or writable ASCII
-  temp directories may fall back to the original path and fail for non-ASCII model
-  paths.
+- **Unicode bridge:** Python/config paths are Unicode-native; Windows uses
+  ASCII bridging for the pinned narrow-C-argv `llama-server`, preferring 8.3
+  short paths/hardlinks/junctions and avoiding large model copies. Unusual
+  filesystems without those facilities may fall back or fail with a diagnostic.
+- **CLI scope/security:** CLI is a local loopback runner only, no desktop app,
+  no production server, no authentication boundary, and heuristic reasoning/tool
+  policies and prompt-injection risks remain as in RC3. The internal security
+  assessment is not an independent production audit.
 - **v0.4.0 and datasets:** Internal v0.4.0 research and datasets remain
   untouched, unreleased and excluded.
 

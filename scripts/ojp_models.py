@@ -119,7 +119,19 @@ MODEL_REGISTRY: dict[str, dict] = {
         "approx_bpw": 5.4,
         "min_memory_gib": 32,
         "verified_inference": False,
-        "notes": "Highest pinned i1 quantisation; requires a larger-memory host and is not inference-tested in this release.",
+        "notes": "High-quality i1 quantisation; requires a larger-memory host and is not inference-tested in this release.",
+    },
+    "q6_k": {
+        "quant": "Q6_K",
+        "filename": "Muse-Glimmer-1.5-30B.i1-Q6_K.gguf",
+        "size": 22_867_240_256,
+        "sha256": "ba6bdca037647007a9d485a1cf0849b7b0b7a3f14f220620ad5052b8998c7d80",
+        "repo": "mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF",
+        "url": "https://huggingface.co/mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF/resolve/main/Muse-Glimmer-1.5-30B.i1-Q6_K.gguf",
+        "approx_bpw": 6.2,
+        "min_memory_gib": 36,
+        "verified_inference": False,
+        "notes": "Published upstream Q6_K conversion; pinned for download/verification only and not inference-tested in this release. Q8_0 is not published in the pinned upstream repository.",
     },
 }
 
@@ -128,10 +140,20 @@ MUSE_ARCHITECTURE = "muse-glimmer"
 DEFAULT_CONFIG = {
     "model": DEFAULT_MODEL,
     "model_path": None,
+    "profile": "balanced",
     "ctx_size": 8192,
     "max_tokens": 2048,
+    "batch_size": None,
+    "ubatch_size": None,
+    "cache_type_k": "f16",
+    "cache_type_v": "f16",
     "gpu_layers": "auto",
+    "backend": "auto",
+    "cpu_variant": None,
     "threads": None,
+    "mmap": True,
+    "mlock": False,
+    "flash_attn": "auto",
     "temperature": 0.0,
     "seed": 42,
     "reasoning": "auto",
@@ -142,13 +164,72 @@ DEFAULT_CONFIG = {
     "server_binary": None,
 }
 
+PROFILE_CHOICES = ("low-memory", "balanced", "performance", "gpu")
+CACHE_TYPE_CHOICES = ("f32", "f16", "bf16", "q8_0", "q4_0", "q4_1", "iq4_nl")
+BACKEND_CHOICES = ("auto", "cpu", "cuda", "vulkan", "metal", "rocm")
+FLASH_ATTN_CHOICES = ("auto", "on", "off")
+CPU_VARIANT_CHOICES = (
+    "baseline",
+    "x86-64-v2",
+    "avx",
+    "x86-64-v3",
+    "avx512",
+)
+
+# Runtime profiles only set baseline defaults; explicit config/env/CLI values
+# always override them.
+PROFILE_PRESETS = {
+    "low-memory": {
+        "ctx_size": 2048,
+        "batch_size": 256,
+        "ubatch_size": 128,
+        "cache_type_k": "q4_0",
+        "cache_type_v": "q4_0",
+        "flash_attn": "auto",
+    },
+    "balanced": {
+        "ctx_size": 8192,
+        "batch_size": None,
+        "ubatch_size": None,
+        "cache_type_k": "f16",
+        "cache_type_v": "f16",
+        "flash_attn": "auto",
+    },
+    "performance": {
+        "ctx_size": 16384,
+        "batch_size": 2048,
+        "ubatch_size": 512,
+        "cache_type_k": "f16",
+        "cache_type_v": "f16",
+        "flash_attn": "auto",
+    },
+    "gpu": {
+        "ctx_size": 8192,
+        "batch_size": 2048,
+        "ubatch_size": 512,
+        "cache_type_k": "f16",
+        "cache_type_v": "f16",
+        "flash_attn": "auto",
+    },
+}
+
 ENV_CONFIG_MAP = {
     "OJP_MODEL": "model",
     "OJP_MODEL_PATH": "model_path",
+    "OJP_PROFILE": "profile",
     "OJP_CTX_SIZE": "ctx_size",
     "OJP_MAX_TOKENS": "max_tokens",
+    "OJP_BATCH_SIZE": "batch_size",
+    "OJP_UBATCH_SIZE": "ubatch_size",
+    "OJP_CACHE_TYPE_K": "cache_type_k",
+    "OJP_CACHE_TYPE_V": "cache_type_v",
     "OJP_GPU_LAYERS": "gpu_layers",
+    "OJP_BACKEND": "backend",
+    "OJP_CPU_VARIANT": "cpu_variant",
     "OJP_THREADS": "threads",
+    "OJP_MMAP": "mmap",
+    "OJP_MLOCK": "mlock",
+    "OJP_FLASH_ATTN": "flash_attn",
     "OJP_TEMPERATURE": "temperature",
     "OJP_SEED": "seed",
     "OJP_REASONING": "reasoning",
@@ -238,6 +319,10 @@ def parse_config_value(key: str, raw):
         if not isinstance(raw, str):
             raise ModelError("model_path must be a path string or null")
         return raw
+    if key == "profile":
+        if raw not in PROFILE_CHOICES:
+            raise ModelError(f"profile must be one of: {', '.join(PROFILE_CHOICES)}")
+        return raw
     if key == "ctx_size":
         try:
             value = int(raw)
@@ -246,6 +331,53 @@ def parse_config_value(key: str, raw):
         if isinstance(raw, bool) or not 256 <= value <= 1_048_576:
             raise ModelError("ctx_size must be between 256 and 1048576")
         return value
+    if key in ("batch_size", "ubatch_size"):
+        if raw is None or raw == "" or (isinstance(raw, str) and raw.strip().lower() in ("auto", "none")):
+            return None
+        try:
+            value = int(raw)
+        except (TypeError, ValueError) as exc:
+            raise ModelError(f"{key} must be null/auto or an integer") from exc
+        if isinstance(raw, bool) or not 1 <= value <= 131_072:
+            raise ModelError(f"{key} must be between 1 and 131072")
+        return value
+    if key in ("cache_type_k", "cache_type_v"):
+        text = str(raw).strip().lower()
+        if text not in CACHE_TYPE_CHOICES:
+            raise ModelError(
+                f"{key} must be one of: {', '.join(CACHE_TYPE_CHOICES)}"
+            )
+        return text
+    if key == "backend":
+        text = str(raw).strip().lower()
+        if text not in BACKEND_CHOICES:
+            raise ModelError(f"backend must be one of: {', '.join(BACKEND_CHOICES)}")
+        return text
+    if key == "cpu_variant":
+        if raw is None or raw == "" or str(raw).strip().lower() == "auto":
+            return None
+        text = str(raw).strip().lower()
+        aliases = {
+            "x64": "baseline",
+            "sse42": "x86-64-v2",
+            "avx2": "x86-64-v3",
+            "haswell": "x86-64-v3",
+        }
+        text = aliases.get(text, text)
+        if text not in CPU_VARIANT_CHOICES:
+            raise ModelError(
+                f"cpu_variant must be auto/null or one of: {', '.join(CPU_VARIANT_CHOICES)}"
+            )
+        return text
+    if key in ("mmap", "mlock"):
+        return _parse_bool(raw, key)
+    if key == "flash_attn":
+        text = str(raw).strip().lower()
+        if text not in FLASH_ATTN_CHOICES:
+            raise ModelError(
+                f"flash_attn must be one of: {', '.join(FLASH_ATTN_CHOICES)}"
+            )
+        return text
     if key == "max_tokens":
         try:
             value = int(raw)
@@ -369,9 +501,20 @@ def effective_config(
     stored: dict | None = None,
 ) -> dict:
     env = env if env is not None else os.environ
-    config = dict(DEFAULT_CONFIG)
     if stored is None:
         stored = load_stored_config(paths)
+    # Resolve the profile first so profile defaults are applied before explicit
+    # stored/env/CLI overrides.
+    profile = DEFAULT_CONFIG["profile"]
+    if "profile" in stored:
+        profile = parse_config_value("profile", stored["profile"])
+    if env.get("OJP_PROFILE"):
+        profile = parse_config_value("profile", env["OJP_PROFILE"])
+    if overrides and overrides.get("profile") is not None:
+        profile = parse_config_value("profile", overrides["profile"])
+    config = dict(DEFAULT_CONFIG)
+    config.update(PROFILE_PRESETS.get(profile, {}))
+    config["profile"] = profile
     config.update(stored)
     for env_name, key in ENV_CONFIG_MAP.items():
         if env_name in env and env[env_name] != "":
@@ -380,6 +523,7 @@ def effective_config(
         for key, value in overrides.items():
             if value is not None:
                 config[key] = parse_config_value(key, value)
+    config["profile"] = profile
     return validate_config(config)
 
 
