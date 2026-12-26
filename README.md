@@ -5,6 +5,8 @@
 # OJP Model
 
 **Source and development (private):** <https://github.com/obinnajohnphill/ojp-model>  
+**Signed ecosystem registry:** `registry/v2/ojp-model-registry.json` (`2026.12.26.2`, Ed25519 signature + verifier).
+
 **Official releases and downloads (public):** <https://github.com/obinnajohnphill/ojp-model-releases>  
 **Company:** [OJP Applications Ltd](https://ojpapps.com/)
 

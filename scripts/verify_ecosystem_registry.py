@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the signed OJP ecosystem model registry (v1)."""
+"""Verify the signed OJP ecosystem model registry (v2)."""
 from __future__ import annotations
 import base64
 import json
@@ -44,7 +44,7 @@ def verify(path: Path, signature_path: Path | None = None) -> dict:
 
 
 def main() -> int:
-    path = Path(sys.argv[1] if len(sys.argv) > 1 else 'registry/v1/ojp-model-registry.json')
+    path = Path(sys.argv[1] if len(sys.argv) > 1 else 'registry/v2/ojp-model-registry.json')
     registry = verify(path)
     print(f"Verified signed OJP registry {registry['registryVersion']} with {len(registry['models'])} OJP Model entries")
     for model in registry['models']:
