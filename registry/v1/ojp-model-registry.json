@@ -1,0 +1,1042 @@
+{
+  "schemaVersion": "1.0",
+  "registryVersion": "2026.12.26.1",
+  "publishedAt": "2026-12-26T20:00:00Z",
+  "publisher": "OJP Applications Ltd",
+  "website": "https://ojpapps.com",
+  "description": "Signed OJP ecosystem model registry for OJP Work, OJP IDE, OJP AI Platform and OJP Model. Only verified local OJP Model-family deployments are listed as selectable defaults.",
+  "integrity": {
+    "canonicalisation": "UTF-8 JSON; Ed25519 signature over the exact registry JSON bytes; public key pinned in each OJP product",
+    "signatureAlgorithm": "Ed25519",
+    "publicKeyBase64": "lVs/G3GoZLr1EoE6v6iG+MxjHMqS2cCIOeRSPzw3R04=",
+    "publicKeyId": "ojp-ecosystem-registry-v1",
+    "signingKeySource": "OJP release update signing key (existing authorized credential; private key not distributed)"
+  },
+  "policies": {
+    "defaultSelection": "ojp-auto",
+    "defaultInferencePolicy": "ojp-only",
+    "fallbackPolicy": "ojp-only",
+    "allowAutomaticExternalProviderSelection": false,
+    "allowAutomaticExternalFallback": false,
+    "externalProvidersRequireExplicitConsent": true,
+    "externalProvidersEnabledByDefault": false,
+    "localOnlyMustBlockRemote": true,
+    "visionCapabilityAvailable": false,
+    "ojpManagedRemoteInferenceDeployed": false,
+    "ojpManagedInferenceNote": "No OJP-managed hosted inference service is deployed. Local/private/air-gapped OJP Model deployments are supported; remote OJP-managed deployment remains a capacity/infrastructure blocker and must not be substituted with an external provider."
+  },
+  "externalProviders": [
+    {
+      "id": "openai",
+      "displayName": "OpenAI",
+      "kind": "openai-compatible",
+      "external": true,
+      "enabledByDefault": false
+    },
+    {
+      "id": "anthropic",
+      "displayName": "Anthropic Claude",
+      "kind": "anthropic",
+      "external": true,
+      "enabledByDefault": false
+    },
+    {
+      "id": "google",
+      "displayName": "Google Gemini",
+      "kind": "google",
+      "external": true,
+      "enabledByDefault": false
+    },
+    {
+      "id": "deepseek",
+      "displayName": "DeepSeek",
+      "kind": "openai-compatible",
+      "external": true,
+      "enabledByDefault": false
+    },
+    {
+      "id": "openrouter",
+      "displayName": "OpenRouter",
+      "kind": "openai-compatible",
+      "external": true,
+      "enabledByDefault": false
+    },
+    {
+      "id": "mistral",
+      "displayName": "Mistral",
+      "kind": "openai-compatible",
+      "external": true,
+      "enabledByDefault": false
+    },
+    {
+      "id": "azure",
+      "displayName": "Azure-hosted AI services",
+      "kind": "openai-compatible",
+      "external": true,
+      "enabledByDefault": false
+    },
+    {
+      "id": "huggingface",
+      "displayName": "Hugging Face Inference",
+      "kind": "openai-compatible",
+      "external": true,
+      "enabledByDefault": false
+    },
+    {
+      "id": "ollama",
+      "displayName": "Ollama (user-managed external endpoint)",
+      "kind": "ollama",
+      "external": true,
+      "enabledByDefault": false
+    },
+    {
+      "id": "lmstudio",
+      "displayName": "LM Studio",
+      "kind": "openai-compatible",
+      "external": true,
+      "enabledByDefault": false
+    },
+    {
+      "id": "custom",
+      "displayName": "Custom OpenAI-compatible endpoint",
+      "kind": "openai-compatible",
+      "external": true,
+      "enabledByDefault": false
+    }
+  ],
+  "executionProfiles": {
+    "auto": {
+      "default": true,
+      "description": "Automatically selects the appropriate verified OJP Model and execution profile from task requirements and available hardware."
+    },
+    "fast": {
+      "description": "Low-latency answers, simple coding and routine productivity.",
+      "maxOutputTokens": 512,
+      "preferredModels": [
+        "ojp-ai-model-0.8.0"
+      ]
+    },
+    "balanced": {
+      "description": "Everyday productivity, analysis and standard coding.",
+      "maxOutputTokens": 2048,
+      "preferredModels": [
+        "ojp-ai-model-0.8.0",
+        "ojp-model-v0.3.2-rc1"
+      ]
+    },
+    "advanced": {
+      "description": "Complex reasoning, engineering and detailed document analysis.",
+      "maxOutputTokens": 4096,
+      "preferredModels": [
+        "ojp-model-v0.3.2-rc1",
+        "ojp-ai-model-0.8.0"
+      ]
+    },
+    "deep-work": {
+      "description": "Complex autonomous tasks and multi-stage projects with bounded budgets.",
+      "maxOutputTokens": 4096,
+      "preferredModels": [
+        "ojp-model-v0.3.2-rc1",
+        "ojp-ai-model-0.8.0"
+      ]
+    }
+  },
+  "roles": {
+    "fast": {
+      "description": "Low-latency everyday assistance",
+      "preferredModels": [
+        "ojp-ai-model-0.8.0"
+      ],
+      "fallbackModels": [
+        "ojp-model-v0.3.2-rc1"
+      ],
+      "capabilityRequirements": [
+        "chat"
+      ]
+    },
+    "general": {
+      "description": "General conversation and productivity",
+      "preferredModels": [
+        "ojp-ai-model-0.8.0"
+      ],
+      "fallbackModels": [
+        "ojp-model-v0.3.2-rc1"
+      ],
+      "capabilityRequirements": [
+        "chat"
+      ]
+    },
+    "reasoning": {
+      "description": "Complex analysis and structured reasoning",
+      "preferredModels": [
+        "ojp-model-v0.3.2-rc1",
+        "ojp-ai-model-0.8.0"
+      ],
+      "fallbackModels": [],
+      "capabilityRequirements": [
+        "chat",
+        "reasoning"
+      ],
+      "notes": "Neither OJP model has established production-grade reasoning benchmark evidence; routing uses available OJP model and records experimental status."
+    },
+    "code": {
+      "description": "Software engineering and code generation",
+      "preferredModels": [
+        "ojp-ai-model-0.8.0",
+        "ojp-model-v0.3.2-rc1"
+      ],
+      "fallbackModels": [],
+      "capabilityRequirements": [
+        "chat",
+        "coding"
+      ]
+    },
+    "agent": {
+      "description": "Autonomous execution and tool calling",
+      "preferredModels": [
+        "ojp-ai-model-0.8.0",
+        "ojp-model-v0.3.2-rc1"
+      ],
+      "fallbackModels": [],
+      "capabilityRequirements": [
+        "chat",
+        "toolCalling"
+      ]
+    },
+    "document": {
+      "description": "Text document extraction and analysis",
+      "preferredModels": [
+        "ojp-ai-model-0.8.0",
+        "ojp-model-v0.3.2-rc1"
+      ],
+      "fallbackModels": [],
+      "capabilityRequirements": [
+        "chat",
+        "documentText"
+      ],
+      "notes": "Visual document understanding requires a vision model; no verified OJP vision model is available. Local OCR/text extraction remains deterministic and non-model."
+    },
+    "vision": {
+      "description": "Image and visual document understanding",
+      "preferredModels": [],
+      "fallbackModels": [],
+      "capabilityRequirements": [
+        "chat",
+        "vision"
+      ],
+      "unavailable": true,
+      "notes": "No verified OJP vision model exists. Requests requiring image understanding fail safely with actionable guidance and never auto-select an external provider."
+    },
+    "embedding": {
+      "description": "Semantic search and retrieval embeddings",
+      "preferredModels": [
+        "ojp-embedding-0.1.0"
+      ],
+      "fallbackModels": [],
+      "capabilityRequirements": [
+        "embedding"
+      ]
+    },
+    "reranker": {
+      "description": "Retrieval relevance optimisation",
+      "strategy": "embedding-lexical-v1",
+      "preferredModels": [
+        "ojp-embedding-0.1.0"
+      ],
+      "fallbackModels": [],
+      "capabilityRequirements": [
+        "embedding"
+      ],
+      "notes": "No dedicated OJP reranker weights exist; reranking uses OJP Embedding cosine similarity plus deterministic lexical scoring."
+    },
+    "local": {
+      "description": "Resource-efficient local inference",
+      "preferredModels": [
+        "ojp-ai-model-0.8.0"
+      ],
+      "fallbackModels": [
+        "ojp-model-v0.3.2-rc1"
+      ],
+      "capabilityRequirements": [
+        "chat"
+      ]
+    }
+  },
+  "workAreas": {
+    "general-chat": {
+      "roles": [
+        "general"
+      ],
+      "profile": "auto"
+    },
+    "quick-tasks": {
+      "roles": [
+        "fast"
+      ],
+      "profile": "fast"
+    },
+    "work-mode": {
+      "roles": [
+        "agent",
+        "general"
+      ],
+      "profile": "balanced"
+    },
+    "autonomous-mode": {
+      "roles": [
+        "agent"
+      ],
+      "profile": "auto"
+    },
+    "team-mode": {
+      "roles": [
+        "reasoning",
+        "agent"
+      ],
+      "profile": "advanced"
+    },
+    "research": {
+      "roles": [
+        "general",
+        "reasoning"
+      ],
+      "profile": "balanced"
+    },
+    "deep-research": {
+      "roles": [
+        "reasoning"
+      ],
+      "profile": "advanced"
+    },
+    "software-engineering": {
+      "roles": [
+        "code",
+        "agent"
+      ],
+      "profile": "auto"
+    },
+    "business-analysis": {
+      "roles": [
+        "reasoning",
+        "general"
+      ],
+      "profile": "balanced"
+    },
+    "financial-analysis": {
+      "roles": [
+        "reasoning"
+      ],
+      "profile": "advanced"
+    },
+    "credit-control": {
+      "roles": [
+        "agent",
+        "reasoning"
+      ],
+      "profile": "balanced"
+    },
+    "marketing": {
+      "roles": [
+        "general"
+      ],
+      "profile": "balanced"
+    },
+    "sales-assistance": {
+      "roles": [
+        "general"
+      ],
+      "profile": "balanced"
+    },
+    "personal-assistance": {
+      "roles": [
+        "general",
+        "agent"
+      ],
+      "profile": "balanced"
+    },
+    "document-analysis": {
+      "roles": [
+        "document"
+      ],
+      "profile": "balanced"
+    },
+    "pdf-processing": {
+      "roles": [
+        "document"
+      ],
+      "profile": "balanced"
+    },
+    "spreadsheet-analysis": {
+      "roles": [
+        "reasoning",
+        "document"
+      ],
+      "profile": "advanced"
+    },
+    "image-analysis": {
+      "roles": [
+        "vision"
+      ],
+      "profile": "balanced",
+      "requiresInputModality": "image",
+      "unavailable": true
+    },
+    "workflow-execution": {
+      "roles": [
+        "agent"
+      ],
+      "profile": "balanced"
+    },
+    "scheduled-tasks": {
+      "roles": [
+        "fast",
+        "agent"
+      ],
+      "profile": "fast"
+    },
+    "semantic-search": {
+      "roles": [
+        "embedding"
+      ],
+      "profile": "fast"
+    },
+    "task-verification": {
+      "roles": [
+        "reasoning"
+      ],
+      "profile": "balanced"
+    },
+    "final-summarisation": {
+      "roles": [
+        "fast"
+      ],
+      "profile": "fast"
+    }
+  },
+  "models": [
+    {
+      "id": "ojp-ai-model-0.8.0",
+      "displayName": "OJP AI Model 0.8.0",
+      "version": "0.8.0",
+      "family": "OJP Model",
+      "provenance": {
+        "classification": "ojp-adapted",
+        "developer": "OJP Applications Ltd",
+        "foundation": "Qwen3 8B (Qwen/Qwen3-8B)",
+        "upstreamUrl": "https://github.com/QwenLM/Qwen3",
+        "upstreamCopyright": "Copyright 2024 Alibaba Cloud",
+        "licence": "Apache-2.0",
+        "licenceFile": "models/QWEN-LICENSE-APACHE-2.0.txt",
+        "notices": "models/MODEL-LICENSING.md",
+        "adaptation": "OJP system prompt, grounded-answer configuration and pinned Ollama model release built from qwen3:8b; OJP did not train the foundation model.",
+        "productionApproved": true,
+        "experimental": false,
+        "disclosure": "OJP-adapted distribution of Qwen3 8B (Apache-2.0); not developed from scratch by OJP Applications Ltd."
+      },
+      "architecture": "qwen3",
+      "parameterCount": "8.2B",
+      "quantisation": "Q4_K_M",
+      "contextLength": 40960,
+      "verifiedContextLength": 8192,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "chat": {
+          "supported": true,
+          "verified": true
+        },
+        "streaming": {
+          "supported": true,
+          "verified": true
+        },
+        "toolCalling": {
+          "supported": true,
+          "verified": true,
+          "protocol": "Ollama/OpenAI tools (<tool_call> template)"
+        },
+        "structuredOutput": {
+          "supported": true,
+          "verified": true,
+          "notes": "OJP local benchmark returned valid JSON object with required keys; Ollama JSON/template support"
+        },
+        "coding": {
+          "supported": true,
+          "verified": true,
+          "notes": "OJP local benchmark produced syntactically valid Python for second_largest; basic verification only"
+        },
+        "reasoning": {
+          "supported": true,
+          "verified": true,
+          "notes": "OJP local benchmark answered one arithmetic reasoning task correctly; not a comprehensive reasoning benchmark"
+        },
+        "summarisation": {
+          "supported": true,
+          "verified": true
+        },
+        "documentText": {
+          "supported": true,
+          "verified": true,
+          "notes": "Text/prompt grounding in OJP AI Platform; no native file modality"
+        },
+        "vision": {
+          "supported": false,
+          "verified": false
+        },
+        "embedding": {
+          "supported": false,
+          "verified": false
+        },
+        "reranking": {
+          "supported": false,
+          "verified": false
+        }
+      },
+      "platforms": [
+        "macos-arm64",
+        "macos-x86_64",
+        "linux-x86_64",
+        "windows-x86_64"
+      ],
+      "hardware": {
+        "minimumRamGb": 8,
+        "recommendedRamGb": 16,
+        "verifiedRamGb": 18,
+        "accelerators": [
+          "cpu",
+          "metal"
+        ],
+        "diskBytes": 5225388335,
+        "verifiedEnvironments": [
+          "macOS arm64 local Ollama (18 GiB unified memory)"
+        ],
+        "autoSelectPlatforms": [
+          "macos-arm64",
+          "macos-x86_64",
+          "linux-x86_64",
+          "windows-x86_64"
+        ],
+        "unverifiedNotes": "Clean 8 GiB host and native Windows/Linux hardware not re-measured in this cycle"
+      },
+      "runtimes": [
+        {
+          "kind": "ollama",
+          "modelRef": "ojp-ai-model:0.8.0",
+          "deployment": "local",
+          "verified": true,
+          "source": "AI Platform pinned release (models/ojp-ai-model.Modelfile)"
+        }
+      ],
+      "deploymentLocations": [
+        "local-device",
+        "private-on-prem",
+        "air-gapped"
+      ],
+      "measuredPerformance": {
+        "releaseEvidence": [
+          "OJP AI Platform pinned OJP AI Model 0.8.0 digest lock; offline verification and network-verification documents record local inference and 1024-dim embedding; unit/integration tests passed"
+        ],
+        "ttftSeconds": null,
+        "tokensPerSecond": null,
+        "loadingSeconds": null,
+        "peakMemory": null,
+        "measured_at": "2026-12-26T19:31:18Z",
+        "measurement_environment": {
+          "host": "macOS arm64, Apple Silicon, 18 GiB unified memory",
+          "runtime": "local Ollama at 127.0.0.1:11434",
+          "request": "temperature 0, num_predict 120, think=false (non-thinking fast path); streaming; single run per task",
+          "task_count": 6,
+          "completed": 6
+        },
+        "our_ollama_benchmark": {
+          "general": {
+            "elapsed_seconds": 19.656,
+            "time_to_first_output_seconds": 19.532,
+            "output_tokens": 4,
+            "tokens_per_second": 30.49,
+            "load_seconds": 19.009,
+            "structured_valid": null,
+            "reasoning_correct": null,
+            "coding_syntax_valid": null,
+            "instruction_correct": true,
+            "tool_call_valid": null
+          },
+          "instruction": {
+            "elapsed_seconds": 2.673,
+            "time_to_first_output_seconds": 0.145,
+            "output_tokens": 61,
+            "tokens_per_second": 24.14,
+            "load_seconds": 0.002,
+            "structured_valid": null,
+            "reasoning_correct": null,
+            "coding_syntax_valid": null,
+            "instruction_correct": true,
+            "tool_call_valid": null
+          },
+          "reasoning": {
+            "elapsed_seconds": 2.798,
+            "time_to_first_output_seconds": 0.256,
+            "output_tokens": 60,
+            "tokens_per_second": 23.61,
+            "load_seconds": 0.003,
+            "structured_valid": null,
+            "reasoning_correct": true,
+            "coding_syntax_valid": null,
+            "instruction_correct": null,
+            "tool_call_valid": null
+          },
+          "coding": {
+            "elapsed_seconds": 2.413,
+            "time_to_first_output_seconds": 0.253,
+            "output_tokens": 50,
+            "tokens_per_second": 23.15,
+            "load_seconds": 0.001,
+            "structured_valid": null,
+            "reasoning_correct": null,
+            "coding_syntax_valid": true,
+            "instruction_correct": null,
+            "tool_call_valid": null
+          },
+          "structured": {
+            "elapsed_seconds": 1.305,
+            "time_to_first_output_seconds": 0.256,
+            "output_tokens": 25,
+            "tokens_per_second": 23.83,
+            "load_seconds": 0.001,
+            "structured_valid": true,
+            "reasoning_correct": null,
+            "coding_syntax_valid": null,
+            "instruction_correct": null,
+            "tool_call_valid": null
+          },
+          "tool_calling": {
+            "elapsed_seconds": 1.389,
+            "time_to_first_output_seconds": 1.308,
+            "output_tokens": 20,
+            "tokens_per_second": 25.07,
+            "load_seconds": 0.001,
+            "structured_valid": null,
+            "reasoning_correct": null,
+            "coding_syntax_valid": null,
+            "instruction_correct": null,
+            "tool_call_valid": true
+          }
+        }
+      },
+      "integrity": {
+        "ollamaDigest": "fdcb84f0bf14e4508448d5e61d4b0b85bf8bb4e4893ca22a16c6e2b0d0f30c36",
+        "baseModel": "qwen3:8b",
+        "baseDigest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "modelfileSha256": "7dd375d1dc98478da95936b08ebd6cd1a6f16f45598673f713b0da0c3ba99d46",
+        "lockRelease": "0.8.0",
+        "manifestSha256": "4c053b74f5f115339dab3985c7d44539a00342dec422afe83a02fb4d8d3f8584"
+      },
+      "availability": "available-local",
+      "deprecationStatus": "active",
+      "roleTags": [
+        "fast",
+        "general",
+        "local",
+        "agent-candidate",
+        "document-text"
+      ]
+    },
+    {
+      "id": "ojp-model-v0.3.2-rc1",
+      "displayName": "OJP Model v0.3.2-rc1 (30B IQ2_M)",
+      "version": "0.3.2-rc1",
+      "family": "OJP Model",
+      "provenance": {
+        "classification": "ojp-adapted",
+        "developer": "OJP Applications Ltd",
+        "foundation": "Muse Glimmer 1.5 30B (Meta), IQ2_M GGUF quantisation by mradermacher",
+        "upstreamUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+        "ggufRepository": "mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF",
+        "ggufRevision": "183ae6038c4156354ce5997ebfc64a900822c71b",
+        "licence": "Apache-2.0 with Muse Glimmer Usage Policy",
+        "licenceFiles": [
+          "LICENSE",
+          "NOTICE.md",
+          "THIRD_PARTY_NOTICES.md",
+          "licenses/Apache-2.0.txt",
+          "licenses/Muse-Glimmer-Usage-Policy.md"
+        ],
+        "adaptation": "OJP prompt/chat configuration, adaptive reasoning policy, ATEM tool protocol, deterministic computational engine, llama.cpp runtime and packaging. Release v0.3.2-rc1 GGUF/llama.cpp path does not apply the RC3 LoRA adapter; RC3 MLX adapter is preserved on v0.3.0-rc3. OJP did not train the foundation model.",
+        "productionApproved": false,
+        "experimental": true,
+        "disclosure": "Experimental public pre-release; not production-approved or independently validated; text-only; RC3 LoRA adapter is not applied on GGUF/llama.cpp path."
+      },
+      "architecture": "muse-glimmer",
+      "parameterCount": "27.9B text parameters (30B foundation)",
+      "quantisation": "IQ2_M",
+      "contextLength": 1048576,
+      "verifiedContextLength": 8192,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "chat": {
+          "supported": true,
+          "verified": true
+        },
+        "streaming": {
+          "supported": true,
+          "verified": true
+        },
+        "toolCalling": {
+          "supported": true,
+          "verified": true,
+          "protocol": "ATEM (OJP native) / Ollama tools; experimental, slow, not production-hardened",
+          "notes": "Native smoke 5/5 invocations in 4 prompts; average 56.95 s/prompt; prompt-injection and tool-misuse risks remain"
+        },
+        "structuredOutput": {
+          "supported": true,
+          "verified": true,
+          "notes": "OJP local benchmark returned valid JSON object with required keys; deterministic parser exists; IQ1_M parse failure documented"
+        },
+        "coding": {
+          "supported": true,
+          "verified": true,
+          "notes": "OJP local benchmark produced syntactically valid Python; basic coding smoke also passed; not a broad code benchmark"
+        },
+        "reasoning": {
+          "supported": true,
+          "verified": true,
+          "notes": "OJP local benchmark answered one arithmetic reasoning task correctly; native platform benchmark bat-and-ball check failed; not a comprehensive reasoning benchmark"
+        },
+        "summarisation": {
+          "supported": true,
+          "verified": true,
+          "notes": "Native summarisation smoke passed"
+        },
+        "documentText": {
+          "supported": true,
+          "verified": false,
+          "notes": "Intended for document analysis but no file/PDF/RAG evaluation; text prompts only"
+        },
+        "vision": {
+          "supported": false,
+          "verified": false,
+          "notes": "Vision tower stripped; no mmproj; text-only"
+        },
+        "embedding": {
+          "supported": false,
+          "verified": false
+        },
+        "reranking": {
+          "supported": false,
+          "verified": false
+        }
+      },
+      "platforms": [
+        "macos-arm64",
+        "macos-x86_64",
+        "linux-x86_64",
+        "windows-x86_64"
+      ],
+      "hardware": {
+        "minimumRamGb": 18,
+        "recommendedRamGb": 18,
+        "verifiedRamGb": 18,
+        "accelerators": [
+          "metal",
+          "cpu"
+        ],
+        "diskBytes": 9845178944,
+        "verifiedEnvironments": [
+          "macOS arm64 Apple M3 Pro 18 GiB unified memory, Metal (native verified; CPU fallback slow)"
+        ],
+        "autoSelectPlatforms": [
+          "macos-arm64"
+        ],
+        "unverifiedNotes": "Native Linux x86_64 and Windows 10/11 30B inference not verified; Linux evidence is container/Rosetta-translated; 16 GiB unverified; Intel macOS not run; CUDA/Vulkan/ROCm unverified"
+      },
+      "runtimes": [
+        {
+          "kind": "ojp-llama-cpp-cli",
+          "modelRef": "iq2_m",
+          "releaseTag": "v0.3.2-rc1",
+          "deployment": "local",
+          "verified": true,
+          "runtimeVersion": "llama.cpp v1.2.0 build 13368",
+          "runtimeAsset": "ojp-runtime-macos-universal.zip",
+          "runtimeAssetSha256": "ac011c994568cf0e573f73f910eca30f2c5d456a2f9ad5151958ba7314e409d5"
+        },
+        {
+          "kind": "ollama",
+          "modelRef": "ojp-model:latest",
+          "deployment": "local",
+          "verified": true,
+          "notes": "Local OJP Ollama packaging of the Muse Glimmer IQ2_M GGUF with OJP system prompt, renderer and parser; no RC3 LoRA adapter; not an official downloadable model tag"
+        }
+      ],
+      "deploymentLocations": [
+        "local-device",
+        "private-on-prem",
+        "air-gapped"
+      ],
+      "measuredPerformance": {
+        "releaseEvidence": [
+          "RC3 integrated suite 20/20 at 15.02 s average (adapter path, not GGUF/llama.cpp)",
+          "GGUF IQ2_M macOS arm64 Metal: coding/instruction/summarisation pass, reasoning bat-and-ball fail; ~9.26–9.47 gen tokens/s; prompt ~33–73 tok/s; TTFT 2.44–2.525 s; multi-turn/recovery pass; 18 GiB unified memory verified",
+          "CPU fallback answered ready at 0.70 gen tok/s / 98.94 s wall",
+          "RC3 native tool smoke 4/4 prompts, 5/5 invocations, average 56.95 s/prompt"
+        ],
+        "ttftSeconds": 2.44,
+        "tokensPerSecond": 9.47,
+        "loadingSeconds": 20.685,
+        "peakMemory": "18 GiB unified memory host verified; 16 GiB unverified",
+        "releaseManifestSha256": "8b85be517403aa1d78729db802194e7df042383d2a418c16016329b3d515e2bd",
+        "modelCardSha256": "f0c2566cfa46247c8eec71f0662e64baa2d6c9fff67973a5e204860bbab8a273",
+        "measured_at": "2026-12-26T19:31:18Z",
+        "measurement_environment": {
+          "host": "macOS arm64, Apple Silicon, 18 GiB unified memory",
+          "runtime": "local Ollama at 127.0.0.1:11434",
+          "request": "temperature 0, num_predict 120, think=false (non-thinking fast path); streaming; single run per task",
+          "task_count": 6,
+          "completed": 6
+        },
+        "our_ollama_benchmark": {
+          "general": {
+            "elapsed_seconds": 13.72,
+            "time_to_first_output_seconds": 11.056,
+            "output_tokens": 29,
+            "tokens_per_second": 9.65,
+            "load_seconds": 6.801,
+            "structured_valid": null,
+            "reasoning_correct": null,
+            "coding_syntax_valid": null,
+            "instruction_correct": true,
+            "tool_call_valid": null
+          },
+          "instruction": {
+            "elapsed_seconds": 11.474,
+            "time_to_first_output_seconds": 4.211,
+            "output_tokens": 72,
+            "tokens_per_second": 9.53,
+            "load_seconds": 0.01,
+            "structured_valid": null,
+            "reasoning_correct": null,
+            "coding_syntax_valid": null,
+            "instruction_correct": true,
+            "tool_call_valid": null
+          },
+          "reasoning": {
+            "elapsed_seconds": 17.13,
+            "time_to_first_output_seconds": 4.682,
+            "output_tokens": 119,
+            "tokens_per_second": 9.32,
+            "load_seconds": 0.049,
+            "structured_valid": null,
+            "reasoning_correct": true,
+            "coding_syntax_valid": null,
+            "instruction_correct": null,
+            "tool_call_valid": null
+          },
+          "coding": {
+            "elapsed_seconds": 15.009,
+            "time_to_first_output_seconds": 4.635,
+            "output_tokens": 97,
+            "tokens_per_second": 9.09,
+            "load_seconds": 0.024,
+            "structured_valid": null,
+            "reasoning_correct": null,
+            "coding_syntax_valid": true,
+            "instruction_correct": null,
+            "tool_call_valid": null
+          },
+          "structured": {
+            "elapsed_seconds": 11.373,
+            "time_to_first_output_seconds": 4.775,
+            "output_tokens": 64,
+            "tokens_per_second": 9.26,
+            "load_seconds": 0.043,
+            "structured_valid": true,
+            "reasoning_correct": null,
+            "coding_syntax_valid": null,
+            "instruction_correct": null,
+            "tool_call_valid": null
+          },
+          "tool_calling": {
+            "elapsed_seconds": 18.666,
+            "time_to_first_output_seconds": 10.842,
+            "output_tokens": 76,
+            "tokens_per_second": 9.34,
+            "load_seconds": 0.021,
+            "structured_valid": null,
+            "reasoning_correct": null,
+            "coding_syntax_valid": null,
+            "instruction_correct": null,
+            "tool_call_valid": true
+          }
+        }
+      },
+      "integrity": {
+        "ggufSha256": "3fe4635089eecfee05275f76d68f40507c670dfbc8fe1979a29c257e18b505bc",
+        "ggufSize": 9845178944,
+        "ggufFilename": "Muse-Glimmer-1.5-30B.i1-IQ2_M.gguf",
+        "ollamaDigest": "77731f78f9b4432dc5afd2ef570f7483eef500c0e1210e2493724008f2379981",
+        "releaseManifestSha256": "8b85be517403aa1d78729db802194e7df042383d2a418c16016329b3d515e2bd",
+        "adapterSha256": "6b86168bb8396cfa1f8798d0f9324f75906c012d473a44d9a26a32f991e40d0a",
+        "releaseTag": "v0.3.2-rc1",
+        "runtimeAssetSha256": "ac011c994568cf0e573f73f910eca30f2c5d456a2f9ad5151958ba7314e409d5"
+      },
+      "availability": "experimental-pre-release",
+      "deprecationStatus": "active",
+      "roleTags": [
+        "reasoning-candidate",
+        "code-candidate",
+        "agent-candidate",
+        "document-text-candidate"
+      ]
+    },
+    {
+      "id": "ojp-embedding-0.1.0",
+      "displayName": "OJP Embedding 0.1.0 (BAAI BGE-M3 distribution)",
+      "version": "0.1.0",
+      "family": "OJP Model",
+      "provenance": {
+        "classification": "ojp-distributed-foundation",
+        "developer": "BAAI (BGE-M3) distributed in the OJP Model family by OJP Applications Ltd",
+        "foundation": "BAAI BGE-M3",
+        "upstreamUrl": "https://huggingface.co/BAAI/bge-m3",
+        "licence": "MIT",
+        "adaptation": "OJP runtime alias/registry entry around the upstream BGE-M3 model; no OJP fine-tuning claimed.",
+        "productionApproved": true,
+        "experimental": false,
+        "disclosure": "OJP-distributed foundation model (BAAI BGE-M3, MIT); not developed or trained by OJP Applications Ltd."
+      },
+      "architecture": "bert (bge-m3)",
+      "parameterCount": "566.70M",
+      "quantisation": "F16",
+      "contextLength": 8192,
+      "verifiedContextLength": 8192,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      },
+      "capabilities": {
+        "chat": {
+          "supported": false,
+          "verified": false
+        },
+        "streaming": {
+          "supported": false,
+          "verified": false
+        },
+        "toolCalling": {
+          "supported": false,
+          "verified": false
+        },
+        "structuredOutput": {
+          "supported": false,
+          "verified": false
+        },
+        "coding": {
+          "supported": false,
+          "verified": false
+        },
+        "reasoning": {
+          "supported": false,
+          "verified": false
+        },
+        "summarisation": {
+          "supported": false,
+          "verified": false
+        },
+        "documentText": {
+          "supported": true,
+          "verified": true,
+          "notes": "Used for ingestion/retrieval embeddings in OJP AI Platform"
+        },
+        "vision": {
+          "supported": false,
+          "verified": false
+        },
+        "embedding": {
+          "supported": true,
+          "verified": true,
+          "dimensions": 1024
+        },
+        "reranking": {
+          "supported": false,
+          "verified": false,
+          "notes": "No dedicated reranker model; AI Platform uses OJP Embedding cosine + lexical reranking"
+        }
+      },
+      "platforms": [
+        "macos-arm64",
+        "macos-x86_64",
+        "linux-x86_64",
+        "windows-x86_64"
+      ],
+      "hardware": {
+        "minimumRamGb": 2,
+        "recommendedRamGb": 4,
+        "verifiedRamGb": 18,
+        "accelerators": [
+          "cpu"
+        ],
+        "diskBytes": 1157672605,
+        "verifiedEnvironments": [
+          "macOS arm64 local Ollama (18 GiB unified memory) and OJP AI Platform offline/network verification"
+        ],
+        "autoSelectPlatforms": [
+          "macos-arm64",
+          "macos-x86_64",
+          "linux-x86_64",
+          "windows-x86_64"
+        ],
+        "unverifiedNotes": "Low-memory host not separately measured"
+      },
+      "runtimes": [
+        {
+          "kind": "ollama",
+          "modelRef": "bge-m3:latest",
+          "deployment": "local",
+          "verified": true,
+          "notes": "OJP registry identifier maps to upstream BGE-M3 locally installed as bge-m3:latest"
+        }
+      ],
+      "deploymentLocations": [
+        "local-device",
+        "private-on-prem",
+        "air-gapped"
+      ],
+      "measuredPerformance": {
+        "releaseEvidence": [
+          "OJP AI Platform 1024-dimension embedding verified offline and network-verification docs; ingestion and retrieval tests"
+        ],
+        "ttftSeconds": null,
+        "tokensPerSecond": null,
+        "loadingSeconds": null,
+        "peakMemory": null,
+        "measurement_source": "OJP AI Platform offline/network verification documents; no standalone latency benchmark"
+      },
+      "integrity": {
+        "ollamaDigest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "upstreamModel": "BAAI/bge-m3"
+      },
+      "availability": "available-local",
+      "deprecationStatus": "active",
+      "roleTags": [
+        "embedding",
+        "retrieval-rerank-embedding"
+      ]
+    }
+  ]
+}
