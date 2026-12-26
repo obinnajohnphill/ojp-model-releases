@@ -1,0 +1,77 @@
+{
+  "qwen3_0.6b": "Qwen/Qwen3-0.6B-GGUF @ 23749fefcc72300e3a2ad315e1317431b06b590a",
+  "qwen3_1.7b": "Qwen/Qwen3-1.7B-GGUF @ 90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+  "qwen3_vl": "unsloth/Qwen3-VL-2B-Instruct-GGUF @ 8dcb98e52a1d1d02dce9249e5ab15bae8121c666",
+  "bge_reranker": "gpustack/bge-reranker-v2-m3-GGUF @ 3093af03b1a635e67b084b1d8c03c5f5e020fd05",
+  "source_metadata": {
+    "Qwen/Qwen3-0.6B-GGUF": {
+      "sha": "23749fefcc72300e3a2ad315e1317431b06b590a",
+      "license": "apache-2.0",
+      "files": {
+        "Qwen3-0.6B-Q8_0.gguf": {
+          "size": 639446688,
+          "oid": "11bf194c8059f3b03e4454376ac67813a1e0eb52",
+          "lfs": {
+            "oid": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+            "size": 639446688,
+            "pointerSize": 134
+          }
+        }
+      }
+    },
+    "Qwen/Qwen3-1.7B-GGUF": {
+      "sha": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+      "license": "apache-2.0",
+      "files": {
+        "Qwen3-1.7B-Q8_0.gguf": {
+          "size": 1834426016,
+          "oid": "53cddf830ca488f735739d5e0b43591544e9ad82",
+          "lfs": {
+            "oid": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+            "size": 1834426016,
+            "pointerSize": 135
+          }
+        }
+      }
+    },
+    "unsloth/Qwen3-VL-2B-Instruct-GGUF": {
+      "sha": "8dcb98e52a1d1d02dce9249e5ab15bae8121c666",
+      "license": "apache-2.0",
+      "files": {
+        "Qwen3-VL-2B-Instruct-Q4_K_M.gguf": {
+          "size": 1107410624,
+          "oid": "dd86cc8d989f95980c117b7a63a8f05f36921ecc",
+          "lfs": {
+            "oid": "858fcf2a39dc73b26dd86592cb0a5f949b59d1edb365d1dea98e46b02e955e56",
+            "size": 1107410624,
+            "pointerSize": 135
+          }
+        },
+        "mmproj-F16.gguf": {
+          "size": 819395232,
+          "oid": "5f0e6c2f4209875d29178b227242ad41af1ab4ce",
+          "lfs": {
+            "oid": "cd5a851d3928697fa1bd76d459d2cc409b6cf40c9d9682b2f5c8e7c6a9f9630f",
+            "size": 819395232,
+            "pointerSize": 134
+          }
+        }
+      }
+    },
+    "ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF": {
+      "sha": "a02f48bb4f057028298c21fa033da2b30d7742d5",
+      "license": "apache-2.0",
+      "files": {
+        "qwen3-reranker-0.6b-q8_0.gguf": {
+          "size": 639153184,
+          "oid": "544b7b7ccf8506f63c4214259c7dfe717465d60a",
+          "lfs": {
+            "oid": "22c9979ce4fbcdc5acdc310c6641c32797eff1aa980b8f7a2db8a8ea23429a48",
+            "size": 639153184,
+            "pointerSize": 134
+          }
+        }
+      }
+    }
+  }
+}
