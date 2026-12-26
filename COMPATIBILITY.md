@@ -9,8 +9,8 @@ userspace**, **build-verified only** or **download-verified only**.
 |---|---|---|
 | macOS universal (Apple Silicon arm64) | Native hardware verified locally on Apple M3 Pro (macOS 27.2.1, 18 GiB) | Metal + CPU fallback, full 30B `IQ2_M` inference, profiles, streaming, multi-turn, invalid-input recovery and clean unload; universal Mach-O `[x86_64, arm64]`, minimum macOS 12.0 |
 | macOS universal (Intel x86_64) | Build-verified only in this cycle | Universal x86_64 slice inherited from the v0.3.1 runtime (native Intel runner smoke/install verification previously recorded); no native Intel hardware was available for 30B inference in this cycle |
-| Linux x86_64 | Container/emulated userspace + Ubuntu 22.04 build; see EVALUATION.md for native vs translated evidence | Bundled CPU variants: `baseline` (SSE2), `x86-64-v2` (SSSE3/SSE4.1/SSE4.2/POPCNT), `x86-64-v3` (AVX2/FMA/F16C/BMI2); automatic feature detection and incompatible-CPU diagnostics; built on Ubuntu 22.04 glibc 2.35; `--version`/doctor/smoke exercised in x86_64 Ubuntu containers; full 30B evidence labelled separately where translated |
-| Windows x86_64 | Build-verified + tiny smoke/launcher checks inherited from v0.3.1; native 30B inference not verified | PE x86_64, static MSVC runtime, `x86-64-v3` only (no Windows baseline variant built); Unicode path bridge and install/doctor/launcher checks previously native-verified on `windows-latest`; Windows 10/11 30B hardware verification pending |
+| Linux x86_64 | **Native x86-64 hardware verified (26 December 2026)** on a GitHub `ubuntu-latest` runner (~4 vCPU, 16 GiB RAM, no swap): v0.3.2-rc1 public package install, full IQ2_M SHA-256 verification, and CPU-only `ojp-model ask --profile low-memory --backend cpu` returned `"ready"` in 207.9 s wall; max RSS 9,888,788 KiB, 0 swaps. Earlier container/translated evidence retained for build/variant checks. | Bundled CPU variants: `baseline` (SSE2), `x86-64-v2` (SSSE3/SSE4.1/SSE4.2/POPCNT), `x86-64-v3` (AVX2/FMA/F16C/BMI2); automatic feature detection and incompatible-CPU diagnostics; built on Ubuntu 22.04 glibc 2.35; `--version`/doctor/smoke exercised in x86_64 Ubuntu containers; full 30B evidence labelled separately where translated |
+| Windows x86_64 | Build-verified + tiny smoke/launcher checks inherited from v0.3.1; native 30B inference still not verified | PE x86_64, static MSVC runtime, `x86-64-v3` only (no Windows baseline variant built); Unicode path bridge and install/doctor/launcher checks previously native-verified on `windows-latest`; Windows 10/11 30B hardware verification pending |
 | Windows ARM64, Linux ARM64 | Unsupported/unbuilt | No native ARM64 distributions |
 | Python | 3.10+ standard library only; 3.12 verified locally; 3.10.12 exercised on Ubuntu 22.04 x86_64 | No third-party Python packages required for the CLI |
 | Runtime | Pinned llama.cpp `v1.2.0`, build `13368`, commit `7b923e60af99239b876f33c192b736623ab573cf` | Source tarball SHA-256 verified; MIT licence included |
@@ -23,7 +23,7 @@ userspace**, **build-verified only** or **download-verified only**.
 
 | Configuration | Status |
 |---|---|
-| Native Windows 10/11, native Linux x86_64 or native Intel macOS 30B inference | Not verified in this cycle — requires suitable hardware, GPU drivers and VRAM/RAM; reproducible commands are in `docs/EVALUATION.md` |
+| Native Windows 10/11 or native Intel macOS 30B inference | Not verified in this cycle — native Linux x86_64 CPU-only 30B inference is now verified (see above); Windows/Intel macOS, GPU and 16 GiB remain unverified |
 | Windows 10 vs Windows 11 separate matrix | Not separately tested; prior runtime verification used `windows-latest` (Windows Server 2025); Windows 10 wording remains build-verified only |
 | Windows/Linux ARM64 | Not built or verified; no x86 emulation is described as native ARM64 |
 | NVIDIA CUDA, AMD ROCm, Intel/Vulkan GPU inference | Build flags exist; no verified GPU memory/driver test; CPU fallback remains |
@@ -95,3 +95,12 @@ notices. OJP Applications Ltd does not redistribute the foundation model.
   they are not an interactive deployment path.
 - The loopback API enforces request limits and one-at-a-time local worker
   execution. It is not hardened for public exposure.
+
+
+## Update 26 December 2026 — native Linux x86_64 CPU-only 30B verification
+
+- Environment: GitHub `ubuntu-latest` native x86_64 runner, Intel/AMD CPU with AVX2/FMA/F16C/BMI2, 15.99 GiB RAM, no swap, no GPU.
+- Artefacts: immutable `v0.3.2-rc1` public source package + `ojp-runtime-linux-x86_64.zip`; IQ2_M GGUF downloaded and full SHA-256 verified (`3fe4635089eecfee05275f76d68f40507c670dfbc8fe1979a29c257e18b505bc`, 9,845,178,944 bytes).
+- Command: `ojp-model ask "Reply with the single word: ready" --profile low-memory --backend cpu --request-timeout 600 --startup-timeout 600 --json`.
+- Result: answer `ready`; elapsed 207.903 s; model load 4.516 s; 613 prompt tokens / 65 completion tokens; max RSS 9,888,788 KiB; 0 swaps. Workflow evidence: `ojp-work-releases` run 52015888941 (public log/artifacts).
+- Still unverified: Windows 10/11 30B inference, Intel macOS 30B, 16 GiB hosts, CUDA/Vulkan/ROCm/SYCL GPU acceleration, Windows/Linux ARM64, and RC3 LoRA-to-GGUF conversion/parity. The GGUF path still does not apply the RC3 adapter.

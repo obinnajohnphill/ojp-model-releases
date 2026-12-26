@@ -103,3 +103,10 @@ to the release, documentation and evidence.
   parity checks.
 - Foundation weights, tokenizer files and training data are not bundled.
 - v0.4.0 experiments and internal datasets remain unreleased; rights review is open.
+
+
+## Update 26 December 2026
+
+- Native Linux x86_64 CPU-only 30B IQ2_M inference is now verified (Ubuntu runner, 16 GiB RAM, 207.9 s, max RSS 9.89M KiB, 0 swaps). This does **not** verify GPU acceleration, Windows, Intel macOS, 16 GiB performance, or RC3 adapter conversion.
+- RC3 LoRA adapter remains an MLX-LM adapter on the preserved RC3 macOS Apple Silicon baseline; no verified GGUF/llama.cpp merge or conversion exists. Full 16-bit merge of the 27.85B-parameter foundation needs ~52 GiB plus overhead, exceeding this 18 GiB host.
+- OJP Vision 0.1.0, OJP Reranker 0.1.0 and experimental OJP Mobile 0.6B/1.7B artefacts are published separately in release `v0.4.0-capabilities`; see the signed registry `2026.12.26.2`. Mobile app native on-device runtime integration and physical-device verification remain outstanding.
