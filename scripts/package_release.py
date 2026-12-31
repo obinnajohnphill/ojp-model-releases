@@ -50,6 +50,9 @@ EXCLUDED_DIRS = {
     "build",
     ".local-verification",
     ".pytest_cache",
+    "work",
+    "release-assets",
+    "collected",
 }
 EXCLUDED_SUFFIXES = {
     ".gguf",
@@ -65,7 +68,12 @@ EXCLUDED_SUFFIXES = {
     ".pyc",
     ".pyo",
 }
-EXCLUDED_NAMES = {".DS_Store", "adapters.safetensors"}
+EXCLUDED_NAMES = {
+    ".DS_Store",
+    "adapters.safetensors",
+    "release-package.json",
+    "packaged-assets.json",
+}
 
 
 def sha256_file(path: Path) -> str:
@@ -135,11 +143,13 @@ def write_runtime_zip(runtime_dir: Path, platform_key: str, output: Path) -> dic
     }
 
 
-def discover_runtime_dirs(search_dir: Path) -> dict[str, Path]:
+def discover_runtime_dirs(
+    search_dir: Path, keys: tuple[str, ...] | list[str] = PLATFORM_KEYS
+) -> dict[str, Path]:
     """Find runtime/<key>/ directories under search_dir (recursively)."""
     found: dict[str, Path] = {}
     search_dir = Path(search_dir).resolve()
-    for key in PLATFORM_KEYS:
+    for key in keys:
         exe = "llama-server.exe" if key == "windows-x86_64" else "llama-server"
         matches = [
             binary.parent
@@ -163,6 +173,8 @@ def discover_runtime_dirs(search_dir: Path) -> dict[str, Path]:
 def _source_include(relative: Path) -> bool:
     parts = relative.parts
     if any(part in EXCLUDED_DIRS for part in parts):
+        return False
+    if parts and parts[0].startswith("transfer-"):
         return False
     if relative.as_posix() == "SHA256SUMS":
         # The public source archive gets its own generated checksum manifest.
@@ -241,16 +253,30 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output-dir", required=True)
     parser.add_argument("--version", default=plat.OJP_VERSION)
     parser.add_argument("--tag", default=plat.OJP_TAG)
+    parser.add_argument(
+        "--platforms",
+        default=",".join(PLATFORM_KEYS),
+        help="Comma-separated runtime platform keys to package (default: all)",
+    )
+    parser.add_argument(
+        "--skip-source",
+        action="store_true",
+        help="Skip the public source archive (used when only runtime archives are staged)",
+    )
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     try:
         output_dir = Path(args.output_dir).expanduser().resolve()
         output_dir.mkdir(parents=True, exist_ok=True)
+        platforms = [item.strip() for item in args.platforms.split(",") if item.strip()]
+        unknown = [item for item in platforms if item not in PLATFORM_KEYS]
+        if not platforms or unknown:
+            raise RuntimeError(f"Unsupported platforms: {unknown or args.platforms}")
         if args.discover_runtimes:
-            runtimes = discover_runtime_dirs(Path(args.discover_runtimes))
+            runtimes = discover_runtime_dirs(Path(args.discover_runtimes), platforms)
         elif args.runtime_root:
             root = Path(args.runtime_root).expanduser().resolve()
-            runtimes = {key: root / "runtime" / key for key in PLATFORM_KEYS}
+            runtimes = {key: root / "runtime" / key for key in platforms}
             for key, path in runtimes.items():
                 if not path.is_dir():
                     raise RuntimeError(f"Runtime directory not found: {path}")
@@ -259,7 +285,7 @@ def main(argv: list[str] | None = None) -> int:
 
         assets = []
         runtime_reports = {}
-        for key in PLATFORM_KEYS:
+        for key in platforms:
             report = write_runtime_zip(
                 runtimes[key], key, output_dir / f"ojp-runtime-{key}.zip"
             )
@@ -271,18 +297,19 @@ def main(argv: list[str] | None = None) -> int:
                 flush=True,
             )
 
-        source_report = write_public_source_zip(
-            Path(args.source_root),
-            output_dir / f"ojp-model-{args.tag}-public.zip",
-            args.version,
-            args.tag,
-        )
-        assets.append(source_report)
-        print(
-            f"Packaged {source_report['filename']} ({source_report['size']} bytes, "
-            f"sha256 {source_report['sha256']})",
-            flush=True,
-        )
+        if not args.skip_source:
+            source_report = write_public_source_zip(
+                Path(args.source_root),
+                output_dir / f"ojp-model-{args.tag}-public.zip",
+                args.version,
+                args.tag,
+            )
+            assets.append(source_report)
+            print(
+                f"Packaged {source_report['filename']} ({source_report['size']} bytes, "
+                f"sha256 {source_report['sha256']})",
+                flush=True,
+            )
 
         checksum_lines = [f"{asset['sha256']}  {asset['filename']}" for asset in assets]
         checksum_path = output_dir / "SHA256SUMS"
@@ -291,7 +318,7 @@ def main(argv: list[str] | None = None) -> int:
             "name": "OJP Model",
             "version": args.version,
             "tag": args.tag,
-            "platforms": list(PLATFORM_KEYS),
+            "platforms": list(platforms),
             "llama_cpp": {
                 "version": plat.LLAMA_CPP_VERSION,
                 "build": plat.LLAMA_CPP_BUILD,

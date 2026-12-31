@@ -18,8 +18,8 @@ import ojp_cpu
 import ojp_gpu
 
 OJP_NAME = "OJP Model"
-OJP_VERSION = "0.3.2-rc1"
-OJP_TAG = "v0.3.2-rc1"
+OJP_VERSION = "0.3.2-rc2"
+OJP_TAG = "v0.3.2-rc2"
 
 LLAMA_CPP_VERSION = "1.2.0"
 LLAMA_CPP_BUILD = "13368"

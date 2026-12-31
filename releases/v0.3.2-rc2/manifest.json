@@ -1,0 +1,800 @@
+{
+  "adapter": {
+    "config_path": "adapters/ojp-model-v0.3.0-rc1/adapter_config.json",
+    "config_sha256": "2d6470445e4d0ae3c3f6d3c11ce865c7af72dc3df40f39220083747a8515a612",
+    "effective_lora_scale": 2.0,
+    "format": "MLX-LM LoRA adapter",
+    "layer": 51,
+    "note": "Preserved RC3 MLX adapter metadata; adapter weights remain on the immutable v0.3.0-rc3 release.",
+    "parameters": 503808,
+    "path": "adapters/ojp-model-v0.3.0-rc1/adapters.safetensors",
+    "preserved_on": "v0.3.0-rc3",
+    "rank": 4,
+    "republished": false,
+    "sha256": "6b86168bb8396cfa1f8798d0f9324f75906c012d473a44d9a26a32f991e40d0a",
+    "strength": 0.25,
+    "tensors": 16,
+    "training_checkpoint": 100,
+    "training_method": "Quantised LoRA with Apple MLX"
+  },
+  "classification": "Experimental public pre-release",
+  "cli": {
+    "commands": [
+      "ask",
+      "chat",
+      "models",
+      "download",
+      "verify",
+      "doctor",
+      "smoke",
+      "benchmark",
+      "config"
+    ],
+    "entry_points": [
+      "launchers/ojp-model",
+      "launchers/ojp-model.cmd",
+      "launchers/ojp-model.ps1",
+      "scripts/ojp_cli.py"
+    ],
+    "features": [
+      "CPU feature detection and runtime variant selection",
+      "memory profiles low-memory/balanced/performance/gpu",
+      "batch/ubatch and KV-cache type controls",
+      "mmap/mlock/flash-attention controls",
+      "streaming SSE responses",
+      "multi-turn and invalid-input recovery checks",
+      "GPU device discovery and CPU fallback hooks",
+      "Windows Unicode path ASCII bridge with multilingual smoke path",
+      "install/upgrade/status/uninstall/purge preserving user data"
+    ],
+    "installer": "scripts/ojp_install.py",
+    "python": "3.10+ standard library only (3.12 verified; 3.10.12 exercised on Ubuntu 22.04 x86_64)"
+  },
+  "developer": "OJP Applications Ltd",
+  "files": "See release SHA256SUMS for uploaded release asset checksums and repository SHA256SUMS for public source tree checksums.",
+  "foundation": {
+    "bundled": false,
+    "download_on_demand": true,
+    "gguf_repository": "mradermacher/Muse-Glimmer-1.5-30B-i1-GGUF",
+    "gguf_revision": "183ae6038c4156354ce5997ebfc64a900822c71b",
+    "licence": "Apache-2.0",
+    "name": "Muse Glimmer 1.5 30B",
+    "q8_0_status": "Not published in the pinned upstream GGUF repository; not included.",
+    "quantisations": {
+      "iq1_m": {
+        "filename": "Muse-Glimmer-1.5-30B.i1-IQ1_M.gguf",
+        "inference_tested": false,
+        "local_full_hash_verified": true,
+        "notes": "Model load/SHA-256/token generation tested on macOS and translated Linux; OJP structured response parsing failed (degraded quality, not recommended).",
+        "provenance_verified": true,
+        "sha256": "ac66b502395919ac248ac75fa1a29fff153e2e4b7caf9d452dfb408023bbdce5",
+        "size": 7062222144
+      },
+      "iq2_m": {
+        "filename": "Muse-Glimmer-1.5-30B.i1-IQ2_M.gguf",
+        "inference_tested": true,
+        "local_full_hash_verified": true,
+        "notes": "Full validated 30B OJP-template inference evidence on Apple Silicon macOS.",
+        "provenance_verified": true,
+        "sha256": "3fe4635089eecfee05275f76d68f40507c670dfbc8fe1979a29c257e18b505bc",
+        "size": 9845178944
+      },
+      "iq2_s": {
+        "filename": "Muse-Glimmer-1.5-30B.i1-IQ2_S.gguf",
+        "inference_tested": false,
+        "local_full_hash_verified": false,
+        "notes": "Pinned download-verification only; not full inference-tested in this cycle.",
+        "provenance_verified": true,
+        "sha256": "53e5327e52e2578bbd9cc45f1743485e1f00c6111b6900a061f8c68da215d04a",
+        "size": 9130803776
+      },
+      "iq2_xs": {
+        "filename": "Muse-Glimmer-1.5-30B.i1-IQ2_XS.gguf",
+        "inference_tested": false,
+        "local_full_hash_verified": false,
+        "notes": "Pinned download-verification only; not full inference-tested in this cycle.",
+        "provenance_verified": true,
+        "sha256": "ca2fb22680a267a3017d8877f47b97abaff1e8309e498bbbccb8e709aa2f6cd6",
+        "size": 8713868608
+      },
+      "iq3_m": {
+        "filename": "Muse-Glimmer-1.5-30B.i1-IQ3_M.gguf",
+        "inference_tested": false,
+        "local_full_hash_verified": false,
+        "notes": "Pinned download-verification only; not full inference-tested in this cycle.",
+        "provenance_verified": true,
+        "sha256": "7ae0a55ae05f4958ece13ad954602e2c79072c9b366c7734e8ac6a913c655eda",
+        "size": 12818297664
+      },
+      "q3_k_m": {
+        "filename": "Muse-Glimmer-1.5-30B.i1-Q3_K_M.gguf",
+        "inference_tested": false,
+        "local_full_hash_verified": false,
+        "notes": "Pinned download-verification only; not full inference-tested in this cycle.",
+        "provenance_verified": true,
+        "sha256": "81b431e9bc9ab7b04b8d331fff5dd88f956467114521498bd7bdcc627bb0bb98",
+        "size": 13680542528
+      },
+      "q4_k_m": {
+        "filename": "Muse-Glimmer-1.5-30B.i1-Q4_K_M.gguf",
+        "inference_tested": false,
+        "local_full_hash_verified": false,
+        "notes": "Pinned download-verification only; not full inference-tested in this cycle.",
+        "provenance_verified": true,
+        "sha256": "649c142e889a0ad2a8fe52e9fe47617d1aa8d59c0286c956ec7b14bcd5f49a66",
+        "size": 16935316544
+      },
+      "q5_k_m": {
+        "filename": "Muse-Glimmer-1.5-30B.i1-Q5_K_M.gguf",
+        "inference_tested": false,
+        "local_full_hash_verified": false,
+        "notes": "Pinned download-verification only; not full inference-tested in this cycle.",
+        "provenance_verified": true,
+        "sha256": "b17a3df9479fd24c1d47f1597d8a2a3c4cdb284457091139f7edc920044df5d8",
+        "size": 19811400768
+      },
+      "q6_k": {
+        "filename": "Muse-Glimmer-1.5-30B.i1-Q6_K.gguf",
+        "inference_tested": false,
+        "local_full_hash_verified": false,
+        "notes": "Pinned download-verification only; not full inference-tested in this cycle.",
+        "provenance_verified": true,
+        "sha256": "ba6bdca037647007a9d485a1cf0849b7b0b7a3f14f220620ad5052b8998c7d80",
+        "size": 22867240256
+      }
+    },
+    "supported_model_format": "GGUF with muse-glimmer architecture",
+    "upstream": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+    "usage_policy": "third_party/Muse-Glimmer-1.5-30B/USAGE_POLICY.md"
+  },
+  "licence": "Apache-2.0",
+  "limitations": [
+    "Experimental public pre-release; not production-approved and not independently validated. Authenticode signing verifies publisher identity and integrity only; it is not a security certification, penetration test or government accreditation.",
+    "Only IQ2_M has full validated OJP-template 30B inference evidence; IQ1_M load/token generation tested but failed OJP structured parsing; other pinned quantisations download/verification only",
+    "Native Linux x86_64 and Windows 10/11 30B inference not verified; Linux evidence is container/Rosetta-translated and labelled accordingly",
+    "Windows runtime is x86-64-v3 only; Windows baseline/v2 variants not built",
+    "CUDA/Vulkan/ROCm/SYCL build profiles are not published as verified runtimes; no GPU hardware testing beyond Apple Silicon Metal",
+    "AVX/AVX-512 runtime profiles are build-supported but not published as verified binaries",
+    "16 GiB hosts not empirically verified for 30B IQ2_M; 18 GiB unified memory verified on Apple Silicon",
+    "Windows 10 and Windows 11 30B inference not separately tested in this cycle; Windows runtime build/signing/smoke/install were verified on Windows Server 2022 x86_64",
+    "Linux distribution coverage limited to Ubuntu 22.04 build baseline and Ubuntu 22.04/24.04 x86_64 container checks",
+    "Windows ARM64 and Linux ARM64 not built/verified",
+    "No GGUF LoRA adapter or MLX-to-GGUF conversion published or verified; RC3 MLX adapter remains on v0.3.0-rc3",
+    "Heuristic reasoning/tool policies and prompt-injection risks remain as in RC3; internal security review is not an independent audit",
+    "macOS and Linux runtime archives in v0.3.2-rc2 are byte-identical preserved assets from v0.3.2-rc1; only the Windows runtime and public source package are updated."
+  ],
+  "local_inference_evidence": {
+    "linux_x86_64_translated": {
+      "additional_checks": {
+        "doctor_auto_variant_selection": "passed (selected variants/x86-64-v2/llama-server; CPU features, Unicode filesystem probe and model metadata ok)",
+        "multi_turn_and_representative_prompt_suite": "not run on Linux due translated performance (~0.4 prompt tok/s, ~0.4 generation tok/s); requires native x86_64 hardware",
+        "tiny_model_smoke_v2": "passed (binary-architecture, version, pinned-version, tiny-model, unicode-paths-prepared, chat-completion, cpu-fallback)",
+        "ubuntu_22_04_and_24_04_runtime_version": "passed for baseline, x86-64-v2 and x86-64-v3 binaries",
+        "unicode_filesystem_probe": "passed",
+        "unload_and_termination": "passed (CLI stopped llama-server cleanly after request; no lingering process)"
+      },
+      "config": {
+        "batch_size": 256,
+        "cache_type_k": "q4_0",
+        "cache_type_v": "q4_0",
+        "ctx_size": 2048,
+        "mlock": false,
+        "mmap": true,
+        "profile": "low-memory",
+        "reasoning": "low",
+        "threads": 4,
+        "ubatch_size": 128
+      },
+      "environment": {
+        "guest": "OrbStack Ubuntu 22.04 x86_64 VM, glibc 2.35, Python 3.10.12",
+        "guest_cpu_flags_reported": [
+          "f16c",
+          "fma",
+          "popcnt",
+          "sse4_1",
+          "sse4_2",
+          "ssse3"
+        ],
+        "guest_cpu_vendor": "VirtualApple",
+        "guest_memory_total_gib": 8.8,
+        "host_machine": "Apple M3 Pro arm64, 18 GiB unified memory, macOS 27.2.1",
+        "translation_note": "Rosetta-translated x86_64 userspace; not native x86_64 hardware and not counted as native Linux verification"
+      },
+      "model": {
+        "architecture": "muse-glimmer",
+        "filename": "Muse-Glimmer-1.5-30B.i1-IQ1_M.gguf",
+        "key": "iq1_m",
+        "quant": "IQ1_M",
+        "sha256": "ac66b502395919ac248ac75fa1a29fff153e2e4b7caf9d452dfb408023bbdce5",
+        "sha256_verified": true,
+        "size": 7062222144
+      },
+      "native_hardware_dependency": {
+        "required_for_native_linux_30b": "Native x86_64 Linux machine (Ubuntu 22.04/24.04 or compatible) with at least 18 GiB RAM for IQ2_M (16 GiB IQ2_M unverified), x86-64-v3 CPU or baseline/v2 variant; run scripts/benchmark_matrix.py with the published Linux runtime and model.",
+        "required_for_native_windows_30b": "Native Windows 10/11 x86_64 machine with Windows runtime, x86-64-v3 CPU and sufficient RAM (18 GiB recommended for IQ2_M); run scripts/benchmark_matrix.py and launcher/doctor checks."
+      },
+      "platform_key": "linux-x86_64",
+      "release": "0.3.2-rc1",
+      "results": {
+        "model_load_and_prompt_generation_with_ojp_template": {
+          "completion_tokens": 32,
+          "error": "Backend error: The model produced output that does not match the expected peg-native format",
+          "final_answer": null,
+          "generation_per_second": 0.34,
+          "generation_seconds": 92.359,
+          "log_note": "llama-server log: unparsed peg-native output: to=self ... (short system prompt and IQ1_M did not follow the OJP/Harmony structured response protocol); actual prompt evaluation and token generation occurred",
+          "model_generation_completed": true,
+          "model_load_seconds": 14.459,
+          "prompt_per_second": 0.41,
+          "prompt_seconds": 460.344,
+          "prompt_tokens": 191,
+          "total_seconds": 552.703
+        },
+        "streaming_smoke_with_simple_chat_template": {
+          "chat_template": "configs/backend-smoke-chat-template.jinja",
+          "completion_tokens": 24,
+          "finish_reason": "length",
+          "generation_per_second": 0.39,
+          "generation_seconds": 59.682,
+          "model_load_seconds": 14.119,
+          "output": "1. Hmm, let's see: the user wants a \"ready\" text. That's a bit of a \"ready",
+          "prompt_per_second": 0.41,
+          "prompt_seconds": 63.623,
+          "prompt_tokens": 26,
+          "result_note": "Streaming token generation completed and CLI shut down cleanly; output was reasoning-like and truncated at 24 tokens, so exact instruction-following was not achieved in this slow translated run",
+          "stream": true,
+          "total_inference_seconds": 123.305,
+          "wall_seconds_including_load": 139
+        }
+      },
+      "runtime": {
+        "build": "13368",
+        "commit": "7b923e60a",
+        "runtime_sha256": "1261950d2f135a31f8cd306ae0ef06cbde70566a987d37ee04b09315465891a0",
+        "selected_variant": "x86-64-v2",
+        "selection_reason": "automatic CPU feature detection chose x86-64-v2; x86-64-v3 requires AVX/AVX2/FMA/F16C/BMI2 and was not reported as available by guest CPU flags",
+        "version": "1.2.0"
+      },
+      "schema": 1,
+      "verification_level": "container/emulated userspace (x86_64 Linux under Rosetta translation on Apple Silicon; NOT native x86_64 hardware)"
+    },
+    "macos_arm64_apple_m3_pro": {
+      "cpu_fallback_30b_earlier": "ready; 18 completion tokens, 614 prompt tokens, 98.943 s wall (earlier heavy-load run 320.422 s); 10.25 prompt tok/s, 0.70 generation tok/s",
+      "earlier_ask": "ready; 18 completion tokens, 614 prompt tokens, 27.513 s wall, load 16.304 s, 67.68 prompt tok/s, 9.21 generation tok/s",
+      "host": "Apple M3 Pro, arm64, 18 GiB unified memory, macOS 27.2.1, Metal",
+      "iq1_m": {
+        "ojp_template_attempt": {
+          "completion_tokens": 17,
+          "error": "Backend error: The model produced output that does not match the expected peg-native format",
+          "final_answer": null,
+          "generation_per_second": 8.76,
+          "generation_seconds": 1.827,
+          "log_note": "Output contained malformed ATEM/Harmony structure: to=self ... then to user:ready with unexpected control-token framing; OJP parser rejected it.",
+          "model_load_seconds": 5.182,
+          "prompt": "Reply with the single word: ready.",
+          "prompt_per_second": 67.65,
+          "prompt_seconds": 9.076,
+          "prompt_tokens": 614,
+          "total_seconds": 10.903
+        },
+        "simple_template_diagnostic": {
+          "answer": "2\n\n# Identity\n\nYou are OJP Model, an artificial intelligence assistant\ncustomised and fine-tuned by OJP Applications Ltd,\nbased on the Muse Glimmer 1.5 foundation model.\n\nBe accurate and transparent about your identity",
+          "chat_template": "configs/backend-smoke-chat-template.jinja",
+          "completion_tokens": 48,
+          "elapsed_seconds": 13.252,
+          "finish_reason": "length",
+          "load_seconds": 1.313,
+          "note": "Simple non-OJP template confirms token generation works; output drifted into identity text and was truncated, reflecting degraded IQ1_M quality.",
+          "prompt_tokens": 449,
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 5415.876,
+            "predicted_n": 48,
+            "predicted_per_second": 8.678189825616391,
+            "predicted_per_token_ms": 115.23140425531915,
+            "prompt_ms": 6249.089,
+            "prompt_n": 449,
+            "prompt_per_second": 71.85047292493354,
+            "prompt_per_token_ms": 13.917792873051225
+          }
+        }
+      },
+      "max_tokens": 160,
+      "model": "IQ2_M",
+      "runs": [
+        {
+          "config": {
+            "backend": "auto",
+            "batch_size": null,
+            "cache_type_k": "f16",
+            "cache_type_v": "f16",
+            "cpu_variant": null,
+            "ctx_size": 8192,
+            "flash_attn": "auto",
+            "gpu_layers": "auto",
+            "max_tokens": 160,
+            "mlock": false,
+            "mmap": true,
+            "threads": null,
+            "ubatch_size": null
+          },
+          "invalid_input_recovery": {
+            "error": "llama-server returned HTTP 400: Expected 'messages' to be an array",
+            "healthy_after": true,
+            "invalid_request_rejected": true,
+            "recovered_answer": "READY",
+            "recovered_ok": true
+          },
+          "load_seconds": 20.685,
+          "multi_turn": {
+            "check_passed": true,
+            "turn1_answer": "OK",
+            "turn2_answer": "HORIZON",
+            "turn2_elapsed_seconds": 3.296,
+            "turn2_prompt_tokens": 642
+          },
+          "peak_rss_mib": 382.4,
+          "profile": "balanced",
+          "prompts": {
+            "coding": {
+              "check_passed": true,
+              "completion_tokens": 40,
+              "elapsed_seconds": 4.904,
+              "finish_reason": "stop",
+              "generation_per_second": 9.47,
+              "prompt_per_second": 38.92,
+              "prompt_tokens": 628
+            },
+            "instruction_following": {
+              "check_passed": true,
+              "completion_tokens": 20,
+              "elapsed_seconds": 2.626,
+              "finish_reason": "stop",
+              "generation_per_second": 9.41,
+              "prompt_per_second": 32.95,
+              "prompt_tokens": 618
+            },
+            "reasoning": {
+              "check_passed": false,
+              "completion_tokens": 112,
+              "elapsed_seconds": 20.909,
+              "finish_reason": "stop",
+              "generation_per_second": 9.36,
+              "prompt_per_second": 71.58,
+              "prompt_tokens": 643
+            },
+            "summarisation": {
+              "check_passed": true,
+              "completion_tokens": 99,
+              "elapsed_seconds": 11.15,
+              "finish_reason": "stop",
+              "generation_per_second": 9.41,
+              "prompt_per_second": 34.66,
+              "prompt_tokens": 624
+            }
+          },
+          "stability": {
+            "errors": [],
+            "server_stopped": true
+          },
+          "streaming": {
+            "chunks": 26,
+            "elapsed_seconds": 5.227,
+            "finish_reason": "stop",
+            "ok": true,
+            "time_to_first_token_seconds": 2.44
+          },
+          "unload_seconds": 0.147
+        },
+        {
+          "config": {
+            "backend": "auto",
+            "batch_size": 256,
+            "cache_type_k": "q4_0",
+            "cache_type_v": "q4_0",
+            "cpu_variant": null,
+            "ctx_size": 2048,
+            "flash_attn": "auto",
+            "gpu_layers": "auto",
+            "max_tokens": 160,
+            "mlock": false,
+            "mmap": true,
+            "threads": null,
+            "ubatch_size": 128
+          },
+          "invalid_input_recovery": {
+            "error": "llama-server returned HTTP 400: Expected 'messages' to be an array",
+            "healthy_after": true,
+            "invalid_request_rejected": true,
+            "recovered_answer": "READY",
+            "recovered_ok": true
+          },
+          "load_seconds": 2.642,
+          "multi_turn": {
+            "check_passed": true,
+            "turn1_answer": "OK",
+            "turn2_answer": "HORIZON",
+            "turn2_elapsed_seconds": 3.34,
+            "turn2_prompt_tokens": 642
+          },
+          "peak_rss_mib": 8977.5,
+          "profile": "low-memory",
+          "prompts": {
+            "coding": {
+              "check_passed": true,
+              "completion_tokens": 39,
+              "elapsed_seconds": 4.835,
+              "finish_reason": "stop",
+              "generation_per_second": 9.36,
+              "prompt_per_second": 39.13,
+              "prompt_tokens": 628
+            },
+            "instruction_following": {
+              "check_passed": true,
+              "completion_tokens": 20,
+              "elapsed_seconds": 2.633,
+              "finish_reason": "stop",
+              "generation_per_second": 9.26,
+              "prompt_per_second": 34.97,
+              "prompt_tokens": 618
+            },
+            "reasoning": {
+              "check_passed": false,
+              "completion_tokens": 106,
+              "elapsed_seconds": 20.13,
+              "finish_reason": "stop",
+              "generation_per_second": 9.32,
+              "prompt_per_second": 72.77,
+              "prompt_tokens": 643
+            },
+            "summarisation": {
+              "check_passed": true,
+              "completion_tokens": 100,
+              "elapsed_seconds": 11.388,
+              "finish_reason": "stop",
+              "generation_per_second": 9.31,
+              "prompt_per_second": 34.37,
+              "prompt_tokens": 624
+            }
+          },
+          "stability": {
+            "errors": [],
+            "server_stopped": true
+          },
+          "streaming": {
+            "chunks": 26,
+            "elapsed_seconds": 5.341,
+            "finish_reason": "stop",
+            "ok": true,
+            "time_to_first_token_seconds": 2.525
+          },
+          "unload_seconds": 0.262
+        }
+      ],
+      "runtime_binary_sha256": "fb8fc482f551fe7b4ccb6c77a62fff973f31bd4b1aa752e0b0d0fdeffcee0b6f",
+      "sha256": "3fe4635089eecfee05275f76d68f40507c670dfbc8fe1979a29c257e18b505bc",
+      "size": 9845178944,
+      "verification_level": "native hardware"
+    },
+    "note": "Single-host internal engineering observations, not independent benchmarks or performance guarantees. Prompt small-sample checks include one reasoning failure (bat-and-ball answered incorrectly); see evidence files."
+  },
+  "name": "OJP Model",
+  "notices": [
+    "LICENSE",
+    "NOTICE",
+    "third_party/Muse-Glimmer-1.5-30B/LICENSE",
+    "third_party/Muse-Glimmer-1.5-30B/USAGE_POLICY.md"
+  ],
+  "prerelease": true,
+  "preserved_baseline": {
+    "baseline_entries": 21,
+    "manifest": "releases/v0.3.0-rc3/manifest.json",
+    "notes": "RC3 adapter/runtime/config/benchmark/licence baseline and all historical v0.3.0-rc3, v0.3.1 and v0.3.2-rc1 release artefacts remain unchanged; internal v0.4.0 research remains unreleased.",
+    "release_url": "https://github.com/obinnajohnphill/ojp-model-releases/releases/tag/v0.3.0-rc3",
+    "sha256sums": "releases/v0.3.0-rc3/SHA256SUMS",
+    "tag": "v0.3.0-rc3",
+    "unchanged": true,
+    "version": "0.3.0-rc3"
+  },
+  "production_approved": false,
+  "release_assets": {
+    "documentation_assets": [
+      "RELEASE_MANIFEST.json",
+      "MODEL_CARD.md",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
+      "ojp-model-banner.png",
+      "SHA256SUMS"
+    ],
+    "public_source_archive": {
+      "filename": "ojp-model-v0.3.2-rc2-public.zip",
+      "note": "Sanitised public source/CLI package without foundation weights; size and SHA-256 recorded in release SHA256SUMS."
+    },
+    "runtime_archives": [
+      {
+        "filename": "ojp-runtime-macos-universal.zip",
+        "platform_key": "macos-universal",
+        "runtime_binary": "llama-server",
+        "runtime_binary_bytes": 54011168,
+        "runtime_binary_sha256": "fb8fc482f551fe7b4ccb6c77a62fff973f31bd4b1aa752e0b0d0fdeffcee0b6f",
+        "runtime_variants": {
+          "universal": {
+            "backend": "metal",
+            "binary_bytes": 54011168,
+            "binary_sha256": "fb8fc482f551fe7b4ccb6c77a62fff973f31bd4b1aa752e0b0d0fdeffcee0b6f",
+            "path": "llama-server",
+            "requires": []
+          }
+        },
+        "sha256": "ac011c994568cf0e573f73f910eca30f2c5d456a2f9ad5151958ba7314e409d5",
+        "size": 20846846
+      },
+      {
+        "filename": "ojp-runtime-linux-x86_64.zip",
+        "platform_key": "linux-x86_64",
+        "runtime_binary": "llama-server",
+        "runtime_binary_bytes": 23331584,
+        "runtime_binary_sha256": "6b4037f5f1afcaa2d2bc84d6991393f2495dbd3438f29f44ce5837070e9a1c38",
+        "runtime_variants": {
+          "baseline": {
+            "backend": "cpu",
+            "binary_bytes": 22784384,
+            "binary_sha256": "916f2fca0c566894d1ea022eb89e614914e0ac532697ab4d639527034b31e0b4",
+            "path": "variants/baseline/llama-server",
+            "requires": []
+          },
+          "x86-64-v2": {
+            "backend": "cpu",
+            "binary_bytes": 22788360,
+            "binary_sha256": "1261950d2f135a31f8cd306ae0ef06cbde70566a987d37ee04b09315465891a0",
+            "path": "variants/x86-64-v2/llama-server",
+            "requires": [
+              "ssse3",
+              "sse4_1",
+              "sse4_2",
+              "popcnt"
+            ]
+          },
+          "x86-64-v3": {
+            "backend": "cpu",
+            "binary_bytes": 23331584,
+            "binary_sha256": "6b4037f5f1afcaa2d2bc84d6991393f2495dbd3438f29f44ce5837070e9a1c38",
+            "path": "llama-server",
+            "requires": [
+              "ssse3",
+              "sse4_1",
+              "sse4_2",
+              "popcnt",
+              "avx",
+              "avx2",
+              "fma",
+              "f16c",
+              "bmi2"
+            ]
+          }
+        },
+        "sha256": "1bd0bebce95d605ae6c6d91ed3e0e7ec2a4096d68bfb06970ef0a2f1fdc3cb96",
+        "size": 31572928
+      },
+      {
+        "filename": "ojp-runtime-windows-x86_64.zip",
+        "platform_key": "windows-x86_64",
+        "runtime_binary": "llama-server.exe",
+        "runtime_binary_bytes": 15851056,
+        "runtime_binary_sha256": "9829c08d540e88df55dec6292e35a7cc13ff30c116f5c5c035d5c1c5de267b8d",
+        "runtime_variants": {
+          "x86-64-v3": {
+            "backend": "cpu",
+            "binary_bytes": 15851056,
+            "binary_sha256": "9829c08d540e88df55dec6292e35a7cc13ff30c116f5c5c035d5c1c5de267b8d",
+            "path": "llama-server.exe",
+            "requires": [
+              "ssse3",
+              "sse4_1",
+              "sse4_2",
+              "popcnt",
+              "avx",
+              "avx2",
+              "fma",
+              "f16c",
+              "bmi2"
+            ]
+          }
+        },
+        "sha256": "a7d0078b910eea3d6c91d7f11e60d0659bf1777346cf54975cda68d91946ce4f",
+        "size": 8364426
+      }
+    ]
+  },
+  "release_date": "2026-12-31",
+  "release_title": "OJP Model v0.3.2-rc2 \u2014 Windows Authenticode-Signed Experimental Pre-Release",
+  "repositories": {
+    "development": "https://github.com/obinnajohnphill/ojp-model",
+    "development_access": "private",
+    "releases": "https://github.com/obinnajohnphill/ojp-model-releases"
+  },
+  "runtime": {
+    "inference_framework": "llama.cpp / GGUF (llama-server)",
+    "llama_cpp": {
+      "build": "13368",
+      "commit": "7b923e60af99239b876f33c192b736623ab573cf",
+      "licence": "MIT",
+      "source_sha256": "f9de435f3b356d0be32198a3db551c100dcf2f6a4c85afb9c0f69a986a422fc0",
+      "source_url": "https://github.com/ggml-org/llama.cpp/archive/7b923e60af99239b876f33c192b736623ab573cf.tar.gz",
+      "version": "v1.2.0"
+    },
+    "platforms": {
+      "linux-x86_64": {
+        "acceleration": "CPU only; CUDA and Vulkan disabled",
+        "architectures": [
+          "x86_64"
+        ],
+        "asset": "ojp-runtime-linux-x86_64.zip",
+        "asset_sha256": "1bd0bebce95d605ae6c6d91ed3e0e7ec2a4096d68bfb06970ef0a2f1fdc3cb96",
+        "asset_size": 31572928,
+        "binary": "llama-server",
+        "binary_bytes": 23331584,
+        "binary_sha256": "6b4037f5f1afcaa2d2bc84d6991393f2495dbd3438f29f44ce5837070e9a1c38",
+        "cpu_isa_baseline": "selected by CPU feature detection; bundled baseline, x86-64-v2, x86-64-v3 variants",
+        "format": "ELF",
+        "minimum_os": "Ubuntu 22.04/24.04 or compatible (glibc 2.35 build baseline)",
+        "native_verification": "Built in Ubuntu 22.04 glibc 2.35 containers; variant selection/doctor/Unicode/tiny smoke verified in x86_64 containers; 30B IQ1_M load/token generation exercised in translated x86_64 Ubuntu VM under Rosetta. Native x86_64 hardware 30B verification remains pending.",
+        "preserved_from": "0.3.2-rc1",
+        "variants": {
+          "baseline": {
+            "backend": "cpu",
+            "binary_bytes": 22784384,
+            "binary_sha256": "916f2fca0c566894d1ea022eb89e614914e0ac532697ab4d639527034b31e0b4",
+            "path": "variants/baseline/llama-server",
+            "requires": []
+          },
+          "x86-64-v2": {
+            "backend": "cpu",
+            "binary_bytes": 22788360,
+            "binary_sha256": "1261950d2f135a31f8cd306ae0ef06cbde70566a987d37ee04b09315465891a0",
+            "path": "variants/x86-64-v2/llama-server",
+            "requires": [
+              "ssse3",
+              "sse4_1",
+              "sse4_2",
+              "popcnt"
+            ]
+          },
+          "x86-64-v3": {
+            "backend": "cpu",
+            "binary_bytes": 23331584,
+            "binary_sha256": "6b4037f5f1afcaa2d2bc84d6991393f2495dbd3438f29f44ce5837070e9a1c38",
+            "path": "llama-server",
+            "requires": [
+              "ssse3",
+              "sse4_1",
+              "sse4_2",
+              "popcnt",
+              "avx",
+              "avx2",
+              "fma",
+              "f16c",
+              "bmi2"
+            ]
+          }
+        }
+      },
+      "macos-universal": {
+        "acceleration": "Metal embedded and enabled on Apple Silicon; CPU fallback verified",
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "asset": "ojp-runtime-macos-universal.zip",
+        "asset_sha256": "ac011c994568cf0e573f73f910eca30f2c5d456a2f9ad5151958ba7314e409d5",
+        "asset_size": 20846846,
+        "binary": "llama-server",
+        "binary_bytes": 54011168,
+        "binary_sha256": "fb8fc482f551fe7b4ccb6c77a62fff973f31bd4b1aa752e0b0d0fdeffcee0b6f",
+        "cpu_variants": [
+          "universal"
+        ],
+        "format": "Mach-O universal",
+        "minimum_os": "macOS 12.0",
+        "native_verification": "arm64 native verified locally on Apple M3 Pro (Metal, CPU fallback, full IQ2_M profiles/streaming/multi-turn/recovery, IQ1_M load/generation tested with parse failure). x86_64 slice inherited from v0.3.1 universal build; native Intel 30B not verified in this cycle.",
+        "preserved_from": "0.3.2-rc1"
+      },
+      "windows-x86_64": {
+        "acceleration": "CPU only; CUDA and Vulkan disabled",
+        "architectures": [
+          "x86_64"
+        ],
+        "asset": "ojp-runtime-windows-x86_64.zip",
+        "asset_sha256": "a7d0078b910eea3d6c91d7f11e60d0659bf1777346cf54975cda68d91946ce4f",
+        "asset_size": 8364426,
+        "binary": "llama-server.exe",
+        "binary_bytes": 15851056,
+        "binary_sha256": "9829c08d540e88df55dec6292e35a7cc13ff30c116f5c5c035d5c1c5de267b8d",
+        "cpu_isa_baseline": "x86-64-v3 (SSSE3/SSE4.1/SSE4.2/POPCNT/AVX/AVX2/FMA/F16C/BMI2) only",
+        "format": "PE",
+        "minimum_os": "Windows 10/11 x86_64",
+        "native_verification": "Built natively on Windows Server 2022 x64 (MSVC 19.44, CMake Visual Studio 17 2022 generator); signed llama-server.exe verified with SignTool /pa /all /v and PowerShell Get-AuthenticodeSignature (Status Valid, CN=OJP Applications Ltd, RFC 3161 timestamp); real tiny-model Unicode-path smoke, CPU fallback, install/doctor/PowerShell/CMD launcher/uninstall passed. Windows 10/11 30B inference not verified in this cycle.",
+        "packaging_note": "CI staged the signed runtime archive (SHA-256 6405d907d979fbc6eb42d3306d33618fb817b640687b754f71755be508a2a52b); the public release archive was re-packed deterministically with fixed ZIP timestamps and compression level 9 during release assembly. The embedded signed llama-server.exe is byte-identical (SHA-256 9829c08d540e88df55dec6292e35a7cc13ff30c116f5c5c035d5c1c5de267b8d).",
+        "signing": {
+          "certificate_profile": "ojp-public-trust",
+          "file_digest": "SHA256",
+          "publisher": "OJP Applications Ltd",
+          "service": "Azure Artifact Signing",
+          "status": "Authenticode signed and verified (Azure Artifact Signing Public Trust)",
+          "timestamp_digest": "SHA256",
+          "timestamp_rfc3161": "http://timestamp.acs.microsoft.com",
+          "verified_at_utc": "2026-12-31T07:34:15Z"
+        },
+        "variants": {
+          "x86-64-v3": {
+            "backend": "cpu",
+            "binary_bytes": 15851056,
+            "binary_sha256": "9829c08d540e88df55dec6292e35a7cc13ff30c116f5c5c035d5c1c5de267b8d",
+            "path": "llama-server.exe",
+            "requires": [
+              "ssse3",
+              "sse4_1",
+              "sse4_2",
+              "popcnt",
+              "avx",
+              "avx2",
+              "fma",
+              "f16c",
+              "bmi2"
+            ]
+          }
+        },
+        "workflow_staged_asset_sha256": "6405d907d979fbc6eb42d3306d33618fb817b640687b754f71755be508a2a52b"
+      }
+    }
+  },
+  "status": "Experimental public pre-release",
+  "tag": "v0.3.2-rc2",
+  "verification_evidence": {
+    "build_verified_only": [
+      "macOS universal x86_64 slice inherited from v0.3.1 build (preserved v0.3.2-rc1 runtime asset)",
+      "Windows 10/11 30B inference not verified; Windows 11 desktop not separately tested"
+    ],
+    "container_emulated_platforms": [
+      "linux-x86_64 (OrbStack Ubuntu 22.04 x86_64 under Rosetta translation)"
+    ],
+    "evidence_files": [
+      "benchmarks/platform-benchmark-macos-arm64-iq2m.json",
+      "benchmarks/platform-benchmark-macos-arm64-iq1m.json",
+      "benchmarks/platform-benchmark-linux-x86_64-iq1m-translated.json",
+      "benchmarks/quantisation_registry_audit.json"
+    ],
+    "github_actions": "Windows signed-runtime job run 52923552738 completed successfully on a protected self-hosted Windows runner with Azure Artifact Signing (https://github.com/obinnajohnphill/ojp-model/actions/runs/52923552738); existing cross-platform CI workflow definitions preserved and pinned.",
+    "native_platforms": [
+      "macOS universal arm64 (Apple M3 Pro) \u2014 builds and earlier inference evidence preserved from v0.3.2-rc1",
+      "Windows Server 2022 x86_64 \u2014 native llama.cpp runtime build, Authenticode signing, tiny-model Unicode-path smoke, install/doctor/launchers/uninstall verification (v0.3.2-rc2 workflow run 52923552738)"
+    ],
+    "pending_native_hardware": [
+      "native Linux x86_64 30B inference",
+      "native Windows 10/11 30B inference",
+      "Intel macOS 30B inference",
+      "CUDA/Vulkan/ROCm GPU inference",
+      "16 GiB 30B IQ2_M",
+      "Windows/Linux ARM64"
+    ],
+    "security_scan": "scripts/security_scan.py passed 0 findings on source tree; pip-audit -r requirements.txt: 39 dependencies, 0 vulnerabilities"
+  },
+  "version": "0.3.2-rc2",
+  "website": "https://ojpapps.com/",
+  "windows_signing": {
+    "account": "ojpapplications",
+    "added_in": "0.3.2-rc2",
+    "certificate_profile": "ojp-public-trust",
+    "endpoint": "https://plc.codesigning.azure.net/",
+    "file_digest": "SHA256",
+    "publisher": "OJP Applications Ltd",
+    "service": "Azure Artifact Signing",
+    "signed_binaries": [
+      "llama-server.exe"
+    ],
+    "signing_integrity": "Signature verified with SignTool /pa /all /v and PowerShell Get-AuthenticodeSignature (Status Valid, signer CN=OJP Applications Ltd, timestamp present); runtime.json and SHA256SUMS regenerated from the signed executable before packaging; archive-internal executable re-verified after packaging.",
+    "timestamp_digest": "SHA256",
+    "timestamp_rfc3161": "http://timestamp.acs.microsoft.com",
+    "workflow_run": "https://github.com/obinnajohnphill/ojp-model/actions/runs/52923552738"
+  }
+}

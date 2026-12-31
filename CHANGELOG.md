@@ -2,6 +2,28 @@
 
 All notable public changes to OJP Model are recorded here. Dates are UTC.
 
+## [0.3.2-rc2] — 2026-12-30 — Windows Authenticode-signed pre-release
+
+Experimental pre-release that adds authenticated Windows code signing to the
+v0.3.2 cross-platform CLI. The release remains experimental and is **not**
+production-approved (`prerelease: true`, `production_approved: false`); the
+experimental 30B model and other unverified artefacts are not promoted.
+
+### Changed
+
+- Windows x86_64 `llama-server.exe` is signed with Azure Artifact Signing
+  (Public Trust certificate profile `ojp-public-trust`), SHA-256 file and
+  timestamp digests and the RFC 3161 timestamp service
+  `http://timestamp.acs.microsoft.com`.
+- Signatures are verified with SignTool `/pa /all /v` and PowerShell
+  `Get-AuthenticodeSignature` (Status Valid, publisher `OJP Applications Ltd`,
+  timestamp present) before smoke testing and packaging.
+- `runtime.json`, `SHA256SUMS` and packaged runtime archives are regenerated
+  after signing so the recorded binary digest and archive digest match the
+  signed executable.
+- Public source package version updated to 0.3.2-rc2. macOS and Linux runtime
+  archives are preserved unchanged from v0.3.2-rc1.
+
 ## [0.3.2-rc1] — 2026-12-25 — Cross-platform hardware expansion pre-release
 
 Experimental pre-release extending the v0.3.1 cross-platform CLI. RC3 baseline

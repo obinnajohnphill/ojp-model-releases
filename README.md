@@ -6,7 +6,6 @@
 
 **Source and development (private):** <https://github.com/obinnajohnphill/ojp-model>  
 **Signed ecosystem registry:** `registry/v2/ojp-model-registry.json` (`2026.12.26.2`, Ed25519 signature + verifier).
-
 **Official releases and downloads (public):** <https://github.com/obinnajohnphill/ojp-model-releases>  
 **Company:** [OJP Applications Ltd](https://ojpapps.com/)
 
@@ -15,11 +14,32 @@ It combines an OJP-authored LoRA adapter for the Meta Muse Glimmer 1.5 30B
 foundation with a deterministic tool runtime, adaptive reasoning selection and
 British English defaults. The preserved public baseline is the experimental
 **OJP Model v0.3.0-RC3**; the latest cross-platform CLI pre-release is
-**OJP Model v0.3.2-rc1**.
+**OJP Model v0.3.2-rc2**.
 
 > **Status: experimental pre-release.** Not production-approved. The foundation
 > weights are **not** included and must be obtained separately. The v0.4.0
 > research programme is incomplete and is **not** released.
+
+## Windows Authenticode-signed pre-release: v0.3.2-rc2
+
+The experimental **OJP Model v0.3.2-rc2** pre-release adds authenticated Windows
+code signing to the cross-platform command-line runner. The Windows x86_64
+`llama-server.exe` runtime is built natively from the pinned llama.cpp source
+and Authenticode signed by OJP Applications Ltd using Azure Artifact Signing
+(Public Trust certificate profile `ojp-public-trust`), SHA-256 digests and an
+RFC 3161 timestamp. Signatures are verified with SignTool and PowerShell
+`Get-AuthenticodeSignature` before packaging, and runtime metadata and
+checksums are regenerated from the signed executable. The macOS and Linux
+runtime archives are preserved from v0.3.2-rc1; the Windows runtime and the
+public source package are updated.
+
+**Release page:** <https://github.com/obinnajohnphill/ojp-model-releases/releases/tag/v0.3.2-rc2>
+
+> **Status: experimental pre-release.** Digital signing does not change model
+> readiness: this release remains **not production-approved**, the experimental
+> 30B model is not promoted to stable, and foundation weights are not included.
+> Windows ARM64, Linux ARM64, CUDA, Vulkan, native Windows 30B inference and
+> government accreditation are not claimed.
 
 ## Cross-platform CLI pre-release: v0.3.2-rc1
 
@@ -64,7 +84,7 @@ ojp-model ask --stream "In one sentence, what is OJP Model?"
 ojp-model ask --profile low-memory "Reply with the single word READY."
 ```
 
-See [INSTALLATION.md](INSTALLATION.md), [COMPATIBILITY.md](COMPATIBILITY.md) and
+See [INSTALLATION.md](INSTALLATION.md), [COMPATIBILITY.md](COMPATIBILITY.md), [docs/WINDOWS_CODE_SIGNING.md](docs/WINDOWS_CODE_SIGNING.md) and
 [docs/CROSS_PLATFORM_CLI.md](docs/CROSS_PLATFORM_CLI.md) for the CLI reference,
 CPU variant selection, profiles, GPU discovery/fallback, configuration,
 Unicode-path handling, installation and clean uninstall, and the distinction

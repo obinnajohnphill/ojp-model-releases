@@ -193,6 +193,10 @@ def _windows_features(platform_module=platform) -> set[str]:
     # Windows does not expose a separate IsProcessorFeaturePresent value for
     # FMA/F16C/BMI2.  All mainstream AVX2 x86-64 CPUs implement these, but keep
     # the assumption explicit and conservative: only infer them from AVX2.
+    if "sse4_2" in features:
+        # Windows has no separate IsProcessorFeaturePresent value for POPCNT;
+        # every x86-64 CPU exposing SSE4.2 in practice implements POPCNT.
+        features.add("popcnt")
     if "avx2" in features:
         features.update({"fma", "f16c", "bmi2"})
     return features
